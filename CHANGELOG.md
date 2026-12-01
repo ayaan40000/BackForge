@@ -2,6 +2,11 @@
 
 All notable changes to BackForge. Versions follow the roadmap in `docs/ROADMAP.md`.
 
+## v4.8.6 — Phone audit covers every screen (2026-12-01)
+
+- The Desk reminder Start and End time pickers are now thumb-sized (44px; they were 30px).
+- `ui-check` now also opens the sub-screens no tab reaches (Learn and a lesson, Check-ups, Desk, Progress body and health, Kit, Privacy, a move page). It also catches squashed text (a sentence crushed into a narrow column), words broken a letter per line, and text running outside its box. BackForge had none of these.
+
 ## v4.8.5 — Fits every phone screen (2026-12-01)
 
 - **Fixed the whole app scrolling sideways on phones.** The 0–10 pain scale on Today was wider than the screen (the "9" and "10" buttons were cut off), which made every page 459px wide on a 390px phone and pushed the welcome sheet off the right edge. All 11 buttons now fit, even on a 320px phone, and stay 44px tall.

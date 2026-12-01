@@ -3,5 +3,57 @@
   "base": "/",
   "views": "auto",
   "tabSelector": "nav.tabbar a, nav.tabbar button",
-  "before": ["button:text-is(\"Skip\")"]
+  "before": [
+    "button:text-is(\"Skip\")"
+  ],
+  "extraViews": [
+    {
+      "name": "learn",
+      "hash": "#/learn"
+    },
+    {
+      "name": "learn-how",
+      "hash": "#/learn/how"
+    },
+    {
+      "name": "checkup",
+      "hash": "#/checkup"
+    },
+    {
+      "name": "checkup-posture",
+      "hash": "#/checkup/posture"
+    },
+    {
+      "name": "checkup-movement",
+      "hash": "#/checkup/movement"
+    },
+    {
+      "name": "checkup-photos",
+      "hash": "#/checkup/photos"
+    },
+    {
+      "name": "desk",
+      "hash": "#/desk"
+    },
+    {
+      "name": "progress-body",
+      "hash": "#/progress/body"
+    },
+    {
+      "name": "progress-health",
+      "hash": "#/progress/health"
+    },
+    {
+      "name": "you-kit",
+      "hash": "#/you/kit"
+    },
+    {
+      "name": "you-privacy",
+      "hash": "#/you/privacy"
+    },
+    {
+      "name": "moves-curlup",
+      "hash": "#/moves/curlup"
+    }
+  ]
 }

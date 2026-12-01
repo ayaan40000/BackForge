@@ -45,6 +45,7 @@ UI change as a separate, clearly labelled commit.
 2. Duplicate it whole, then change the values. Keep every attribute the original has (`data-price`, `data-grade` and so on), because filters and sorts read them.
 3. If counts are written anywhere ("Listings (44)", "1532 prices filed"), update them in the same edit.
 4. Check that it shows up in the list, that every filter that should match it does, and that its detail opens.
+5. If a value is much longer than the ones already there (a price with conditions, a long note), look at that screen at 390px. Long values are what break phone layouts, and `ui-check` will flag a squashed or spilled row.
 
 ### Add a field to every item
 1. Add it to the data first, with the same key in every record and `null` where it is unknown.
@@ -76,6 +77,7 @@ node docs/frontend-system/ui-check.cjs          # full: 360 + 390 px, light + da
 node docs/frontend-system/ui-check.cjs --quick  # 390 px dark, for data-only runs
 ```
 - It must end with `ui-check: all passed`. `WARN` lines are allowed, and `FAIL` lines are not.
+- It visits every tab plus the pages listed under `extraViews` in `ui-check.config.json` (deep links, detail sheets and extra HTML pages). **When you add a page or a detail view that no tab reaches, add it to `extraViews`** (`{"name":…, "hash":"#x"}`, `{"name":…, "click":[…]}` or `{"name":…, "path":"other.html"}`).
 - Open two or three screenshots from the folder it prints and look at them. Check for overlapping text, empty sections and anything that looks wrong.
 - If Playwright is not available on your machine, do the **manual minimum**: open the page at 390px wide in a browser, visit every tab, and confirm there is no sideways scroll and nothing is cut off. Then say in the CHANGELOG that `ui-check` was not run.
 - Then the app's own rules: CHANGELOG and README entries, version or cache bump, and that app's guards (named in its profile).
@@ -84,7 +86,9 @@ node docs/frontend-system/ui-check.cjs --quick  # 390 px dark, for data-only run
 
 | Symptom | Usual cause | Fix |
 |---|---|---|
-| page scrolls sideways | a table, long URL, fixed-width element or 11-column grid | wrap tables in `.table-scroll`; `overflow-wrap:anywhere` on long text; `minmax(0,1fr)` in grids |
+| page scrolls sideways | a table, long URL, fixed-width element or 11-column grid | wrap tables in `.table-scroll`; `overflow-wrap:break-word` on long text (never `anywhere` or `word-break:break-all`: inside tables and flex rows they let a column shrink to one letter wide); `minmax(0,1fr)` in grids |
+| a title one word per line, a price sticking out of its card | a long value beside it set to `white-space: nowrap` or `flex: none` | let the value wrap; on phones wrap or stack the row (COMPONENTS → List row) |
+| table text one letter per line | `overflow-wrap: anywhere` or `word-break: break-all` | `overflow-wrap: break-word`, plus a `min-width` on sentence columns |
 | tab bar covers the last item | view missing bottom padding | `padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 32px)` |
 | phone shows the old page | service-worker cache not bumped | bump the cache name in `sw.js` |
 | blank page | JSON in the DATA block is invalid (trailing comma, smart quotes) | validate the JSON; the starter shows a notice instead of a blank page |

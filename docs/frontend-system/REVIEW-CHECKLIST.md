@@ -20,6 +20,7 @@ style → layout → type/colour → motion → forms → navigation → data di
 
 ## 3. Layout and touch
 - [ ] There is no sideways page scroll at 360px or 390px (`ui-check`).
+- [ ] No text is squashed into a narrow column, broken a letter per line, or running outside its box. Look at the row with the **longest** value in the data, not a typical one (`ui-check`: no-squashed-text, no-broken-words, no-spilled-text).
 - [ ] Tap targets are 44px or more (chips 40px or more), with 8px or more between them.
 - [ ] Safe areas are respected: nothing sits under the notch or the home indicator, and the last item clears the tab bar.
 - [ ] Every tappable element gives press feedback.

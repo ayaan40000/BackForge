@@ -47,7 +47,7 @@ folder is the rulebook, and the profile is how this app applies it.
 
 1. **Content first.** The first screen shows the thing the app is for: the top picks, today's session, this week's deals. Status goes in one line in the app bar or footer, never in a banner.
 2. **Five tabs at most, in the bottom bar.** Each tab gets an icon and a short label of one word, two at most. With more destinations, use 4 tabs plus **More**, which opens a sheet. On desktop (900px+) the same tabs can become a top bar.
-3. **Nothing scrolls sideways.** The page width always equals the screen width. Wide tables scroll inside their own `.table-scroll` box or turn into cards.
+3. **Nothing scrolls sideways.** The page width always equals the screen width. Wide tables scroll inside their own `.table-scroll` box or turn into cards. Long text never squashes or spills either: anything a data run writes (prices with conditions, notes, addresses) is allowed to wrap, and a value beside a title drops to its own line on a phone rather than crushing the title.
 4. **Thumb-sized controls.** 44px is the minimum height for anything tappable. Primary actions sit in the bottom half of the screen. Inline text links are the only exception.
 5. **Readable text.** Body text is 16px, secondary text 14px, and 12px is the smallest (11px only for tab labels and badges). Avoid long runs of ALL CAPS and monospace labels. Use `tabular-nums` for numbers that get compared.
 6. **One accent and few badges.** Colour means something (good, warn or bad), and it always comes with a word as well. A card carries **2 badges at most** on its face, and the rest goes behind "Details".

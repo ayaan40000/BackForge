@@ -39,7 +39,8 @@ Face = title, one key line, **≤ 2 badges**, **one** primary action. Everything
   <span class="row-end"><b>$259,900</b><span class="row-sub">Score 70</span></span>
 </button>
 ```
-- The whole row is the tap target (64px or more). The title truncates with an ellipsis, and the number on the right never wraps.
+- The whole row is the tap target (64px or more). The title truncates with an ellipsis.
+- A short number on the right ("$259,900") may stay on one line. A value that data runs write and that can grow ("$5 off $25+ / $10 off $40+ (Sat)", "$284,990 → $269,990 · −$15,000") must be allowed to wrap. Give the row `flex-wrap: wrap`, give the main column a basis (`flex: 1 1 13em`) and give the end column `margin-left: auto`, so that on a phone a long value drops to its own line instead of squeezing the title to one word per line. Never put `white-space: nowrap` on data-written text unless it is also capped with `max-width` and `text-overflow: ellipsis`.
 - Use `<a class="row" href>` when the row navigates and `<button>` when it opens a sheet.
 
 ## Stat tile
@@ -67,7 +68,7 @@ Chips are at least 40px tall and toggle with `aria-pressed`. A single row may sc
 ```html
 <div class="table-scroll" role="region" aria-label="Price compare" tabindex="0"><table>…</table></div>
 ```
-On a phone, prefer list rows. When a table must stay, wrap it so that only the table scrolls, never the page. Keep the first column short.
+On a phone, prefer list rows. When a table must stay, wrap it so that only the table scrolls, never the page. Keep the first column short. Columns that hold sentences (notes, next steps, verdicts) get a `min-width` of about 8–13em so the table scrolls inside its box rather than squeezing them. Use `overflow-wrap: break-word`, never `anywhere` or `word-break: break-all`, because those let a table shrink a column to one letter wide.
 
 ## Clamp (long paragraphs)
 
