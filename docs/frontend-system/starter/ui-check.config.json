@@ -1,0 +1,6 @@
+{
+  "serve": ".",
+  "base": "/",
+  "views": "auto",
+  "tabSelector": ".tabbar .tab"
+}

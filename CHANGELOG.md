@@ -2,6 +2,12 @@
 
 All notable changes to BackForge. Versions follow the roadmap in `docs/ROADMAP.md`.
 
+## v4.8.5 — Fits every phone screen (2026-12-01)
+
+- **Fixed the whole app scrolling sideways on phones.** The 0–10 pain scale on Today was wider than the screen (the "9" and "10" buttons were cut off), which made every page 459px wide on a 390px phone and pushed the welcome sheet off the right edge. All 11 buttons now fit, even on a 320px phone, and stay 44px tall.
+- The Live "Custom" duration slider and the "Why this workout?" toggles have thumb-sized (44px) hit areas.
+- New shared frontend system in `docs/frontend-system/` (the same folder in every dashboard repo), with the app profile in `docs/APP-PROFILE.md`, the review in `docs/reviews/UI-REVIEW-2026-12.md`, a `ui-check` phone audit (`ui-check.config.json`) and a Claude Code skill. No behaviour or data changes beyond the fixes above.
+
 ## v4.8.4 — New logo (2026-11-27)
 
 - **New BackForge logo: the "Vertebra B".** The letter B is cut into vertebrae that get bigger toward the base, so the initial reads as a spine. It's lime on the navy tile and replaces the three-arch mark.

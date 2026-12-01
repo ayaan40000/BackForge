@@ -1,0 +1,7 @@
+{
+  "serve": ".",
+  "base": "/",
+  "views": "auto",
+  "tabSelector": "nav.tabbar a, nav.tabbar button",
+  "before": ["button:text-is(\"Skip\")"]
+}

@@ -40,6 +40,7 @@ All data is one localStorage object, `backforge_v1` (written whole, so unknown f
 npm test                 # node --test tests/*.test.mjs   (engine, live, data — no installs needed)
 cd backend && python3 -m pytest -q
 # optional, real browser:  npm run serve &  npm run test:browser
+node docs/frontend-system/ui-check.cjs   # phone UI audit — must end "ui-check: all passed" when UI changed
 ```
 
 Then: add a plain-English entry at the top of `CHANGELOG.md`, and update `README.md` if behaviour changed. Same push. Bump `VERSION` in `app/js/screens/you.js` and in `sw.js` when you ship.
@@ -92,7 +93,7 @@ Ayaan sends you `backforge-posture-request.json`, plus `side-right.jpg`, `side-l
 Add its text to `data/assessments/posture-tests.json` (`id`, `name`, `pattern` apt|hips|head|back|shoulders, `kind` band|bodyweight, `equipment`, `setup`, `inputs[{key,label,options}]`, `planChange` for all four grades, `evidence`). Add a grader with the same id to `GRADERS` in `app/js/engine/posture.js`. `npm test` checks that every input combination grades. Never rename an id or an option value: they are stored in the user's history.
 
 ### Change the look
-Only through tokens in `app/css/tokens.css`. No raw colours, no inline `style` colours outside tokens, no emoji as icons (use `app/js/ui/icons.js`). Glass is for controls and cards, never on list rows or long text. Check dark, light, "Solid surfaces" and reduced motion.
+Follow the shared **Pocket App System** (`docs/frontend-system/`, the same folder in every dashboard repo). BackForge's mapping is in `docs/APP-PROFILE.md`. Run `node docs/frontend-system/ui-check.cjs` before pushing any UI change (no sideways scroll, 44px targets, text 11px or larger, no JS errors, all 5 tabs at 360 and 390px in both themes). Only through tokens in `app/css/tokens.css`. No raw colours, no inline `style` colours outside tokens, no emoji as icons (use `app/js/ui/icons.js`). Glass is for controls and cards, never on list rows or long text. Check dark, light, "Solid surfaces" and reduced motion.
 
 ### Regenerate the demo
 `node tools/make_demo_data.mjs` (deterministic). It must never contain a banned move.

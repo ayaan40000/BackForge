@@ -85,6 +85,10 @@ Honest limits, by design:
 
 `app/voice/` holds one clip per sentence the coach can say, plus `manifest.json` (text → file and length), in switchable packs listed in `app/voice/index.json`. The default is `coach_nova/` ("Nova", an energetic female trainer voice; MP3 clips rendered with a neural text-to-speech engine to the spec in `docs/VOICE-PACK-FOR-MUSE.md`, loudness-matched at −16 LUFS). The original pack, `af_heart/`, holds AAC clips rendered on a computer with Kokoro-82M (Apache-2.0) via `kokoro-onnx`; see the header of `tools/render_voice.py`. Rebuild the Kokoro pack after changing voice lines, exercise names or cues: `node tools/voice_corpus.mjs > /tmp/corpus.json`, then run `render_voice.py`. It only renders new sentences. A line without a recording falls back to the device voice for safety and brief lines, and to captions only for small talk.
 
+## Frontend system
+
+The UI follows the shared **Pocket App System** (`docs/frontend-system/`): app shell, tokens, components, the maintenance zones agents respect, and the `ui-check` phone audit. BackForge's mapping is `docs/APP-PROFILE.md`, and the latest review is `docs/reviews/UI-REVIEW-2026-12.md`. Claude Code loads it via `.claude/skills/pocket-app-ui/`.
+
 ## Roadmap
 
 **[docs/ROADMAP.md](docs/ROADMAP.md)** — v4.5 Live Studio (shipping) → v4.7 The coach sees and hears (on-device form tracking, hands-free voice, live heart rate, classic retired) → v5.0 The platform (encrypted sync across devices, clinician mode, periodisation, open schema, published outcomes).

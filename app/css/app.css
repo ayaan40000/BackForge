@@ -211,8 +211,10 @@
   .banner { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 14px; border-radius: var(--r-md); font-size: 14px; font-weight: 550; margin-bottom: var(--sp-4); }
   .banner.demo { background: color-mix(in oklch, var(--c-reward) 16%, transparent); color: var(--c-ink); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--c-reward) 40%, transparent); }
 
-  .pain-scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
-  .pain-scale button { aspect-ratio: 1 / 1.15; min-height: 40px; border-radius: 12px; font-weight: 700; font-size: 15px; background: oklch(1 0 0 / .07); box-shadow: var(--g-border); transition: scale var(--d-instant), background var(--d-fast); }
+  .pain-scale { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+  /* minmax(0,1fr) + no aspect-ratio: 11 buttons must fit a 320px phone (they were pushing the page to 459px). */
+  @media (max-width: 380px) { .pain-scale { gap: 2px; } }
+  .pain-scale button { min-width: 0; min-height: 44px; padding: 0; border-radius: 12px; font-weight: 700; font-size: 15px; background: oklch(1 0 0 / .07); box-shadow: var(--g-border); transition: scale var(--d-instant), background var(--d-fast); }
   :root[data-theme-resolved="light"] .pain-scale button { background: oklch(0.2 0.02 262 / .05); }
   .pain-scale button[aria-checked="true"] { background: color-mix(in oklch, var(--viz-pain) calc(var(--i) * 9%), var(--c-calm)); color: var(--c-bg-deep); }
   .pain-scale button:active { scale: .93; }
@@ -223,7 +225,8 @@
   .mini-player .t { font-weight: 650; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .empty { text-align: center; padding: var(--sp-8) var(--sp-4); color: var(--c-ink-2); }
-  details.more summary { cursor: pointer; list-style: none; color: var(--c-info); font-weight: 600; font-size: 14px; padding: 6px 0; }
+  details.more summary { cursor: pointer; list-style: none; color: var(--c-info); font-weight: 600; font-size: 14px; padding: 6px 0; min-height: 44px; display: flex; align-items: center; }
+  input[type="range"] { min-height: 44px; flex: 1; min-width: 0; touch-action: manipulation; }
   details.more summary::-webkit-details-marker { display: none; }
   input[type="search"], input[type="text"], input[type="number"], input[type="password"], select, textarea {
     width: 100%; min-height: 48px; padding: 0 16px; border-radius: var(--r-md); border: 0; background: var(--c-surface-2); color: var(--c-ink); box-shadow: var(--g-border); font-size: 16px; }
