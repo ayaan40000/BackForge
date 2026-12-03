@@ -2,6 +2,41 @@
 
 All notable changes to BackForge. Versions follow the roadmap in `docs/ROADMAP.md`.
 
+## v4.9.0 — Whole body: Daily 30, Food, measured posture photos (2026-12-03)
+
+BackForge is now one place for your back, posture, food and weight, built around about 30 minutes a day.
+
+- **Daily 30 on Today.** One card lists the day: a 10-second check-in, the main session, an 8-minute posture block, logging food, a weigh-in and a 5-minute evening wind-down. Each item ticks itself from what you log. There's a ring for active minutes (goal 30) and a streak for days that reach 30 minutes. The check-in and weigh-in happen right in the card. The new **wind-down** is a gentle Live session (open book, hip-flexor and figure-4 stretches, upper-trap stretch, 360° breathing). It's safe for extension-intolerant backs, and a flare day turns it into relief.
+- **New Food tab (replaces Moves in the tab bar; Moves is on You → More, in the side menu and on the `/` key).** It works like an adaptive calorie coach:
+  - Set a goal once (lose, maintain or gain, and how fast). BackForge starts from a standard estimate of your burn (Mifflin-St Jeor × activity).
+  - Log food from 221 built-in foods, including Indian staples (roti, dal, paneer, idli, dosa, biryani…) with real serving sizes. You can also scan a barcode (Open Food Facts, opt-in: only the barcode or search words are sent), quick-add, create your own foods, copy yesterday's meal, or star favourites.
+  - **Trend weight** smooths water and salt swings. **Measured expenditure** compares what you ate with how the trend moved, so it learns your real burn. Days you mark as not fully logged are left out.
+  - The **weekly check-in** suggests new calorie, protein, carb, fat and fibre targets from your own data. Weight loss is capped at 1% of body weight a week and never goes below a safe calorie floor. Health Connect calories and weight still count when you haven't logged.
+- **Posture photos you can measure.** On any photo, tap Measure and place the landmarks (ear, base of neck, shoulder tip, hip bones, knee, ankle; eyes, shoulders, hips and ankles from the front and back). BackForge draws the plumb line and segment lines and measures:
+  - head angle (craniovertebral angle)
+  - shoulder angle
+  - pelvic tilt
+  - an upper-back rounding proxy
+  - ear-over-shoulder offset
+  - trunk lean
+  - knee position
+  - shoulder and pelvis level, and sideways shift
+
+  Each is graded against published reference ranges. **Then vs now** shows two photo sets side by side with their lines, plus a slider. Progress → Posture charts each angle over time. Changes of about 2° are treated as normal photo noise.
+- **An expert-physio AI anyone can run** (`agents/physio/`). It's a full brief (persona, capture standard, landmark definitions, metric references, grading, drawing rules, a JSON reply schema and an example) that any capable AI can adopt to review the four photos. "Send for physio review" now saves request v3 with the whole brief inside. The reply can include landmarks and the AI's own drawings (lines, angles, arrows, labels), which appear as a separate layer you can toggle. The app re-measures from the landmarks itself, and anything you adjust is marked as yours. It is screening only: it never diagnoses, and photos never change the plan.
+- **Weekly review (Progress → Week, now the default).** It scores five pillars: Train, Posture, Fuel, Body and Recover. Missing data shows as missing, never as zero. It also has a this-week-vs-last table (sessions, minutes, posture blocks, pain, food days, calories, protein days, trend-weight change, steps, sleep), the angle changes from your photos, and one suggestion for next week. Today shows a small version of it.
+- **Progress → Body rebuilt:**
+  - scale weigh-ins with the trend line over 120 days, and a weigh-in box
+  - calories eaten against measured burn
+  - a weekly waist entry (it replaces the old "use the classic app" note)
+  - protein from your food log
+  - progress-photo timeline with the trend weight on each date.
+- Progress segments are now Week · Trends · Body · Posture · Health, and they fit a 360px phone.
+- New Learn lessons: "Food and the adaptive coach" and "Posture photos and measuring".
+- The demo now has 6 weeks of food logs, weekly targets, morning weigh-ins, posture blocks, wind-downs and three measured photo sets.
+- Fixed: the "Loading BackForge…" text stayed in the page below the app.
+- Tests: `npm test` now runs 70 tests, up from 47. New tests cover the nutrition engine (TDEE convergence on simulated data, clamps, sparse data, targets safety, food database validity), landmark geometry (every angle in both facing directions), the physio contract, Daily 30, streaks, the scorecard, and wind-down safety. Browser smoke covers the new routes (89 checks). `ui-check` covers Food, its setup and coach screens, and Progress → Trends and Posture.
+
 ## v4.8.6 — Phone audit covers every screen (2026-12-01)
 
 - The Desk reminder Start and End time pickers are now thumb-sized (44px; they were 30px).

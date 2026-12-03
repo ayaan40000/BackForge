@@ -5,14 +5,19 @@ import { dayStr, addDays, daysBetween, parseDay } from './engine/dates.js';
 import { state } from './store.js';
 
 export const BASE = new URL('../../', import.meta.url).href; // repo root (works on GitHub Pages sub-path)
-let LIB = null, LINES = null, MTESTS = null, PTESTS = null, MEDIA = {}, DESK = null;
+let LIB = null, LINES = null, MTESTS = null, PTESTS = null, MEDIA = {}, DESK = null, FOODS = null;
 export async function loadData() {
   const get = p => fetch(BASE + p).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
   const opt = p => get(p).catch(() => null);
   const [ex, desk, extra, coaching, lines, mt, pt, media, deskDoc] = await Promise.all([get('backend/data/exercises.json'), get('data/exercises-desk.json'), opt('data/exercises-extra.json'), get('data/coaching.json'), get('data/voice-lines.json'), get('data/assessments/movement-tests.json'), get('data/assessments/posture-tests.json'), opt('data/media.json'), opt('data/desk.json')]);
   LIB = new Library([...ex, ...desk, ...(extra || [])], coaching.exercises);
   MEDIA = media?.photos || {}; DESK = deskDoc; LINES = lines; MTESTS = mt; PTESTS = pt;
+  opt('data/foods.json').then(f => { FOODS = f; }); // the food database loads in the background
 }
+/** The food database (data/foods.json) plus your own foods. */
+export const foodDb = () => FOODS;
+export const allFoods = () => [...(state().nutrition?.custom || []), ...(FOODS?.foods || [])];
+export const foodById = id => allFoods().find(f => f.id === id) || null;
 export const lib = () => LIB;
 export const voiceLines = () => LINES;
 export const deskDoc = () => DESK;

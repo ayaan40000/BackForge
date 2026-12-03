@@ -1,0 +1,44 @@
+{
+  "kind": "backforge-posture-result",
+  "version": 3,
+  "requestId": "pos_2026-12-03_ab12",
+  "views": {
+    "side-right": {
+      "quality": { "usable": true, "issues": ["Camera a little low (chest height)"] },
+      "imageSize": { "w": 960, "h": 1280 },
+      "landmarks": {
+        "tragus": [0.552, 0.118], "c7": [0.497, 0.168], "acromion": [0.528, 0.212],
+        "thoracicApex": { "x": 0.470, "y": 0.262, "confidence": 0.6 },
+        "asis": [0.566, 0.452], "psis": [0.468, 0.432],
+        "trochanter": [0.508, 0.488], "knee": [0.512, 0.712], "malleolus": [0.494, 0.928]
+      },
+      "annotations": [
+        { "type": "line", "from": [0.494, 0.02], "to": [0.494, 0.98], "label": "Plumb line from the ankle" },
+        { "type": "arrow", "from": [0.50, 0.118], "to": [0.552, 0.118], "label": "Head sits forward" }
+      ]
+    },
+    "front": {
+      "quality": { "usable": true, "issues": [] },
+      "imageSize": { "w": 960, "h": 1280 },
+      "landmarks": {
+        "eyeR": [0.476, 0.092], "eyeL": [0.528, 0.093],
+        "acromionR": [0.392, 0.206], "acromionL": [0.612, 0.214],
+        "asisR": [0.446, 0.452], "asisL": [0.556, 0.455],
+        "ankleR": [0.462, 0.930], "ankleL": [0.540, 0.930]
+      },
+      "annotations": [ { "type": "point", "at": [0.612, 0.214], "label": "Left shoulder a touch lower" } ]
+    }
+  },
+  "patterns": {
+    "forwardHead": { "grade": "mild", "confidence": 0.75, "viewsUsed": ["side-right"], "observations": ["Ear sits slightly ahead of the shoulder line (side-right)"], "consistency": "agrees", "consistencyWhy": "Your chin-tuck test was Mild and the photo matches.", "progress": "not-assessable" },
+    "shoulderRound": { "grade": "mild", "confidence": 0.65, "viewsUsed": ["side-right"], "observations": ["Shoulder tip slightly forward of the ear line (side-right)"], "consistency": "agrees", "consistencyWhy": "Matches your wall-angel test.", "progress": "not-assessable" },
+    "thoracicKyphosis": { "grade": "mild", "confidence": 0.55, "viewsUsed": ["side-right"], "observations": ["Gentle rounding between the shoulder blades (side-right)"], "consistency": "photo-shows-less", "consistencyWhy": "Your test graded Moderate; standing relaxed shows a little less.", "progress": "not-assessable" },
+    "pelvicTilt": { "grade": "moderate", "confidence": 0.6, "viewsUsed": ["side-right"], "observations": ["Front of the pelvis sits lower than the back (side-right)"], "consistency": "agrees", "consistencyWhy": "Your pelvic-tilt tests were Moderate.", "progress": "not-assessable" },
+    "shoulderAsymmetry": { "grade": "mild", "confidence": 0.6, "viewsUsed": ["front"], "observations": ["Left shoulder slightly lower (front)"] },
+    "pelvicObliquity": { "grade": "clear", "confidence": 0.6, "viewsUsed": ["front"], "observations": ["Hip bones level (front)"] },
+    "lateralShift": { "grade": "clear", "confidence": 0.7, "viewsUsed": ["front"], "observations": ["Trunk centred over the feet (front)"] }
+  },
+  "summary": "Your stance is balanced side to side, with the head and shoulders drifting a little forward. Your pelvic tilt matches your tests, so the plan's glute and core work is aimed at the right place.",
+  "suggestedFocus": ["Chin tucks through the day", "Upper-back extension over a towel", "Glute bridges"],
+  "notes": "Retake the side photo with the camera at waist height for the cleanest comparison next time."
+}

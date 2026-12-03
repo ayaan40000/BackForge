@@ -69,8 +69,8 @@ export function Bars({ data, colors = ['var(--c-accent)'], labels = [], h = 150,
   </svg>`;
 }
 
-export function Seg({ options, value, onChange, label }) {
-  return html`<div class="seg glass-thin" role="tablist" aria-label=${label} onKeyDown=${e => {
+export function Seg({ options, value, onChange, label, fit = false }) {
+  return html`<div class=${`seg glass-thin${fit ? ' fit' : ''}`} role="tablist" aria-label=${label} onKeyDown=${e => {
     const i = options.findIndex(o => o[0] === value);
     if (e.key === 'ArrowRight') onChange(options[(i + 1) % options.length][0]);
     if (e.key === 'ArrowLeft') onChange(options[(i - 1 + options.length) % options.length][0]);

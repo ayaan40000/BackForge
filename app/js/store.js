@@ -20,6 +20,14 @@ export function normalise(raw) {
   if (!S.posture || typeof S.posture !== 'object') S.posture = {};
   for (const k of ['bandChecks', 'findings', 'captures', 'assessments', 'formLog']) if (!Array.isArray(S.posture[k])) S.posture[k] = [];
   if (!S.posture.cues || typeof S.posture.cues !== 'object') S.posture.cues = {};
+  // v4.9: food log + nutrition coach, manual weigh-ins
+  if (!S.nutrition || typeof S.nutrition !== 'object' || Array.isArray(S.nutrition)) S.nutrition = {};
+  const N = S.nutrition;
+  for (const k of ['profile', 'days']) if (!N[k] || typeof N[k] !== 'object' || Array.isArray(N[k])) N[k] = {};
+  for (const k of ['custom', 'recent', 'fav', 'history']) if (!Array.isArray(N[k])) N[k] = [];
+  if (N.targets && typeof N.targets !== 'object') N.targets = null;
+  if (!S.body || typeof S.body !== 'object' || Array.isArray(S.body)) S.body = {};
+  if (!S.body.weights || typeof S.body.weights !== 'object' || Array.isArray(S.body.weights)) S.body.weights = {};
   // v4.7: direction intolerance is sticky. Carry an existing finding onto the profile once.
   const found = t => Array.isArray(S.results) && S.results.some(f => (f.t || '').startsWith(t) || (f.t || '').startsWith('Both directions'));
   const since = (S.assessHistory || []).at(-1)?.date || null;
@@ -78,6 +86,32 @@ export function logSession({ kind = 'live', title, pain = null, mins, exerciseId
     S.log.push({ date: d, kind, title, pain, mins });
     exerciseIds.forEach(id => S.exLog.push({ date: d, id }));
   });
+}
+
+// ---- v4.9: food log, weigh-ins ----------------------------------------------
+const nid = () => 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+/** Add a food entry (macros are a snapshot, so later database edits never rewrite history). */
+export function addFood(date, entry) {
+  update(S => {
+    const day = (S.nutrition.days[date] ||= { entries: [] });
+    if (!Array.isArray(day.entries)) day.entries = [];
+    day.entries.push({ id: nid(), t: Date.now(), ...entry });
+    if (entry.foodId) S.nutrition.recent = [entry.foodId, ...S.nutrition.recent.filter(x => x !== entry.foodId)].slice(0, 40);
+  });
+}
+export function editFood(date, id, patch) { update(S => { const e = S.nutrition.days[date]?.entries?.find(x => x.id === id); if (e) Object.assign(e, patch); }); }
+export function removeFood(date, id) { update(S => { const d = S.nutrition.days[date]; if (d) d.entries = d.entries.filter(x => x.id !== id); }); }
+export function setDayComplete(date, complete) { update(S => { (S.nutrition.days[date] ||= { entries: [] }).complete = complete; }); }
+export function toggleFav(foodId) { update(S => { const f = S.nutrition.fav; S.nutrition.fav = f.includes(foodId) ? f.filter(x => x !== foodId) : [foodId, ...f].slice(0, 60); }); }
+export function saveCustomFood(food) { update(S => { S.nutrition.custom = [food, ...S.nutrition.custom.filter(f => f.id !== food.id)].slice(0, 300); }); }
+/** Copy one meal (or the whole day) from another date. */
+export function copyMeal(from, to, meal = null) {
+  update(S => { const src = S.nutrition.days[from]?.entries || []; const day = (S.nutrition.days[to] ||= { entries: [] }); for (const e of src) if (!meal || e.meal === meal) day.entries.push({ ...e, id: nid(), t: Date.now() }); });
+}
+export function weighIn(date, kg) { update(S => { if (kg == null) delete S.body.weights[date]; else S.body.weights[date] = Math.round(kg * 10) / 10; S.bodyweightKg = S.body.weights[date] ?? S.bodyweightKg; }); }
+/** Accept new nutrition targets (from setup or the weekly check-in). */
+export function applyTargets(t, today) {
+  update(S => { S.nutrition.targets = { kcal: t.kcal, p: t.p, c: t.c, f: t.f, fiber: t.fiber, tdee: t.tdee, setOn: today }; S.nutrition.history.push({ date: today, kcal: t.kcal, p: t.p, c: t.c, f: t.f, tdee: t.tdee }); S.nutrition.history = S.nutrition.history.slice(-120); });
 }
 
 // ---- health import (Muse's Health Connect sync file) ------------------------

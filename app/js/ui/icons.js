@@ -21,6 +21,11 @@ const P = {
   chevron: 'M9 6l6 6-6 6', chevdown: 'M6 9l6 6 6-6', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
   z2: 'M4 18c2-8 5-12 8-12s6 4 8 12', sync: 'M20 11a8 8 0 0 0-14.3-4.6L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.6L20 16M20 20v-4h-4',
   video: 'M4 6h11v12H4zM15 10l5-3v10l-5-3z', spark: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z', calendar: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  food: 'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1-3 4-3 8h3', camera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',
+  ruler: 'M4 16 16 4l4 4L8 20zM8 12l2 2M11 9l2 2M14 6l2 2', target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 11.5v1',
+  scan: 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 8v8M10 8v8M13 8v8M17 8v8',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1', trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3', edit: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
+  star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z', minus: 'M5 12h14', week: 'M4 5h16v15H4zM4 10h16M9 14h2M13 14h2M9 17h2',
   // category glyphs (until per-exercise pose glyphs are drawn)
   core: 'M12 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 20l3-7h8l3 7M8 13l4-3 4 3', hip: 'M7 4c0 5 2 7 5 7s5-2 5-7M12 11v9M8 20h8',
   glute: 'M6 9c0-3 3-5 6-5s6 2 6 5-2 6-6 11C8 15 6 12 6 9z', strength: 'M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12', mobility: 'M4 16c4 0 4-8 8-8s4 8 8 8',

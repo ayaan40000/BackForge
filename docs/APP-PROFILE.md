@@ -23,8 +23,10 @@ bg `--c-bg` (`--c-bg-deep`) · surface `--c-surface` plus the glass tokens `--g-
 
 ## Views (5 tabs, which is the maximum)
 
-Today `#/today` · Live `#/live` · Moves `#/moves` · Progress `#/progress` ·
-You `#/you`. Sub-routes such as `#/learn/…` and `#/checkup/…` open inside a
+Today `#/today` · Live `#/live` · Food `#/food` · Progress `#/progress` ·
+You `#/you` (v4.9: Food replaced Moves as a tab; Moves `#/moves` is in the side
+menu, on You → More, and on the `/` key). Sub-routes such as `#/learn/…`,
+`#/checkup/…`, `#/checkup/measure/…` and `#/food/setup` open inside a
 tab. A new destination becomes a sub-route or a section of an existing tab.
 Never add a sixth tab.
 

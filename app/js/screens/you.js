@@ -13,7 +13,7 @@ import { Privacy } from './privacy.js';
 import { KitScreen } from './kit.js';
 import { dayStr } from '../engine/dates.js';
 
-export const VERSION = '4.8.6';
+export const VERSION = '4.9.0';
 
 export function You() {
   const S = state(), p = uiPrefs(), sub = route().parts[1];
@@ -37,6 +37,12 @@ export function You() {
     </section>
     <section class="card glass"><div class="kicker mb-3">Equipment on hand</div><a class="row between" href="#/you/kit"><span><span class="headline">Bands, rollers, weights…</span><br/><span class="caption">Plans use only what you have — and use all of it.</span></span><${Icon} n="chevron" /></a></section>
     <section class="card glass"><div class="kicker mb-3">Check-ups</div><a class="row between" href="#/checkup"><span><span class="headline">Assessments, posture & photos</span><br/><span class="caption">Last movement check: ${last(S.assessHistory?.at(-1)?.date)}</span></span><${Icon} n="chevron" /></a></section>
+    <section class="card glass"><div class="kicker mb-2">More</div><div class="list">
+      <a href="#/moves"><span class="glyph"><${Icon} n="moves" s=${20} /></span><span class="grow"><span class="t">Moves library</span><br/><span class="d">Every exercise, with cues and demos</span></span><${Icon} n="chevron" /></a>
+      <a href="#/food/setup"><span class="glyph"><${Icon} n="target" s=${20} /></span><span class="grow"><span class="t">Nutrition goal</span><br/><span class="d">Calories, protein and pace</span></span><${Icon} n="chevron" /></a>
+      <a href="#/desk"><span class="glyph"><${Icon} n="desk" s=${20} /></span><span class="grow"><span class="t">Desk</span><br/><span class="d">Break reminders and setup</span></span><${Icon} n="chevron" /></a>
+      <a href="#/learn"><span class="glyph"><${Icon} n="info" s=${20} /></span><span class="grow"><span class="t">Learn</span><br/><span class="d">How BackForge works</span></span><${Icon} n="chevron" /></a>
+    </div></section>
     <section class="card glass"><div class="kicker mb-3">Coach</div>
       <div class="list">
         <label><span class="grow t">Voice coach</span><input type="checkbox" class="toggle" checked=${p.voice !== false} onChange=${e => setUi({ voice: e.target.checked })} /></label>

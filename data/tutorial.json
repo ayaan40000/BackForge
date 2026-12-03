@@ -3,7 +3,7 @@
  "lessons": [
   { "id": "how", "title": "How BackForge works", "minutes": 2, "screens": ["today"], "steps": [
     { "title": "Assess, then train what's weak", "body": "BackForge starts with check-ups: a movement assessment and a posture check. Their results decide your plan — not the calendar." },
-    { "title": "Every day: check in, press Start", "body": "One tap on the 0–10 pain scale each morning. Today shows how ready you are and one session sized to your time. Press Start and the coach runs it." },
+    { "title": "Every day: Daily 30", "body": "Today lists about 30 minutes that cover everything: a 10-second check-in, the main session, an 8-minute posture block, logging food, a weigh-in and a 5-minute wind-down. Each ticks itself as you go." },
     { "title": "It adjusts to you", "body": "Pain and how your form feels decide when moves get harder. Flare days switch to gentle relief automatically — and still count for your streak." },
     { "title": "Retest every 4 weeks", "body": "Retests move each area to its next phase when it has improved.", "action": { "label": "Open check-ups", "href": "#/checkup" } } ] },
   { "id": "setup", "title": "Set up in 5 minutes", "minutes": 5, "screens": ["you"], "steps": [
@@ -30,6 +30,7 @@
     { "title": "Reminders during work hours", "body": "Turn on Desk reminders and pick your hours. Every 30–90 minutes you get a 1–2 minute break the coach runs." },
     { "title": "Add them to your calendar", "body": "Web pages can't remind you when they're closed. Add to calendar puts the breaks on your phone.", "action": { "label": "Open Desk", "href": "#/desk" } } ] },
   { "id": "progress", "title": "Progress and health data", "minutes": 2, "screens": ["progress"], "steps": [
+    { "title": "Week first", "body": "The Week view scores training, posture, food, body and recovery side by side, compares with last week, and names the one thing to lift next. Missing data is shown as missing, never as zero." },
     { "title": "What to look at", "body": "Pain trend (fixed 0–10 scale), consistency, and the progression gate: pain ≤ 3 on average and 8+ sessions in 14 days earns the next band level." },
     { "title": "Google Fit / Samsung Health", "body": "Muse reads Health Connect and gives you one sync file. Import it under Progress → Health. It never changes your plan by itself.", "action": { "label": "Health", "href": "#/progress/health" } } ] },
   { "id": "safety", "title": "Safety rules", "minutes": 1, "screens": ["checkup", "live"], "steps": [
@@ -39,6 +40,16 @@
   { "id": "privacy", "title": "Your data stays yours", "minutes": 1, "screens": ["you"], "steps": [
     { "title": "On this device", "body": "Everything lives in this browser. Nothing is uploaded. Export a backup weekly." },
     { "title": "Encrypted photo vault", "body": "Turn a photo set into encrypted files only your passphrase opens.", "action": { "label": "Privacy & data", "href": "#/you/privacy" } },
-    { "title": "Demo mode", "body": "Want to see the app full of data? Preview with demo data — it's kept separate from yours." } ] }
+    { "title": "Demo mode", "body": "Want to see the app full of data? Preview with demo data — it's kept separate from yours." } ] },
+  { "id": "food", "title": "Food and the adaptive coach", "minutes": 2, "screens": ["food"], "steps": [
+    { "title": "Set a goal once", "body": "Lose, maintain or gain, and how fast. BackForge starts from a standard estimate of what you burn (age, height, weight, activity)." },
+    { "title": "Log what you eat, weigh most mornings", "body": "Search 200+ foods (Indian staples included), scan a barcode, copy yesterday's meal, or quick-add calories. Missed a meal? Turn off 'fully logged' and that day is left out of the maths." },
+    { "title": "It measures your real burn", "body": "Your trend weight smooths out water and salt swings. Comparing what you ate with how the trend moved gives your actual expenditure — no activity tracker guessing." },
+    { "title": "Weekly check-in", "body": "Every 7 days the coach suggests new calorie and macro targets from your own data. You accept them or keep the old ones. Losses never go faster than 1% of body weight a week.", "action": { "label": "Open the coach", "href": "#/food/coach" } } ] },
+  { "id": "photos", "title": "Posture photos and measuring", "minutes": 2, "screens": ["checkup", "progress"], "steps": [
+    { "title": "Four photos, same way each time", "body": "Side right, side left, front, back. Same spot, same light, camera at hip height, relaxed stance. Every 4 weeks is enough." },
+    { "title": "Place the landmarks", "body": "Tap Measure on a photo, then tap the ear, base of the neck, shoulder tip, hip bones and ankle. BackForge draws the plumb line and measures head angle, shoulder angle, pelvic tilt and level lines." },
+    { "title": "Or send it for a physio review", "body": "'Send for physio review' saves a request with a full expert-physio brief. Any capable AI (or Muse) reads it with the photos, places the points, draws its own lines, and replies with JSON you import here." },
+    { "title": "Track the change", "body": "Then vs now puts two sets side by side with their lines, and Progress → Posture charts each angle. About 2° between sets is normal noise. Photos never change your plan — only your tests do.", "action": { "label": "Open photo check", "href": "#/checkup/photos" } } ] }
  ]
 }

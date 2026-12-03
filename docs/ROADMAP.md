@@ -48,7 +48,13 @@
 
 The classic app retired, a natural neural voice for the coach, equipment-aware plans, a 124-exercise physio-syllabus library (incl. duck feet / hip IR, stretching, desk), the Desk section with reminders, the Learn tutorial, demos and video links for every move, and a new icon. Details: `CHANGELOG.md`. This delivers the "classic app retires" item that was planned for the next release.
 
-## v4.9 — THE COACH SEES AND HEARS *(target: Mar 2027)*
+## v4.9 — WHOLE BODY *(shipped 3 Dec 2026)*
+
+BackForge becomes the one place for back, posture, food and weight. **Daily 30** on Today (check-in, session, posture block, food, weigh-in, wind-down, about 30 minutes, ticking itself); a **Food** tab with an adaptive calorie and macro coach (trend weight, measured expenditure, weekly check-ins, 221 foods incl. Indian staples, barcode scan); **posture photos you can measure** (landmarks, plumb line, head/shoulder/pelvic angles, then-vs-now with lines); an **expert-physio AI brief** in `agents/physio/` any AI can run; and a **weekly scorecard** that puts training, posture, food, body and recovery side by side. Details: `CHANGELOG.md`.
+
+## v4.10 — THE COACH SEES AND HEARS *(target: Mar 2027)*
+
+*(Was v4.9; moved back one release. Photo landmarks from v4.9 are the base for camera-guided check-ups.)*
 
 **The jump: the coach stops being a script and starts *responding*. It watches your form, hears you and reads your heart, all on the device.**
 
@@ -98,5 +104,6 @@ The classic app retired, a natural neural voice for the coach, equipment-aware p
 | v4.5 | Live Studio | Press play: a real-time, voice-coached session fitted to your minutes, in a UI that works everywhere |
 | v4.6 | Assess & correct | Band + bodyweight posture check → phased corrective plan → form ratings → Muse photo confirmation |
 | v4.8 | One app, natural voice | Neural coach voice, equipment-aware plans, 124-move syllabus library, Desk, Learn |
-| v4.9 | The coach sees and hears | On-device form tracking, hands-free voice, live heart rate; classic retired |
+| v4.9 | Whole body | Daily 30, adaptive calorie coach, measured posture photos + physio AI brief, weekly scorecard |
+| v4.10 | The coach sees and hears | On-device form tracking, hands-free voice, live heart rate |
 | v5.0 | The platform | Encrypted sync across devices, clinician mode, periodisation, open schema, published outcomes |

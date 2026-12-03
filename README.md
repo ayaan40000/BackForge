@@ -2,7 +2,9 @@
 
 **Live:** https://ayaan40000.github.io/BackForge/ · **Demo with 120 days of data:** https://ayaan40000.github.io/BackForge/?demo=1 · **Classic v4.0 app:** `/classic/`
 
-**Latest (v4.8, 2026-11-23):** the classic app has retired (PIN, encrypted vault and erase-everything moved into the app). The coach has a natural, pre-recorded neural voice (Kokoro, open source). Plans use only the equipment you tick, and use all of it. 68 new exercises came from a physiotherapy syllabus pass: advanced and door-anchored band work, stretching, desk moves, and hip internal-rotation work for duck feet. There are two new hip tests, a Desk section with break reminders and a calendar export, a Learn tutorial, stop-motion photo demos plus video links for every move, and a new icon.
+**Latest (v4.9, 2026-12-03): whole body.** Today opens on **Daily 30**: a check-in, a session, a posture block, food, a weigh-in and a wind-down, about 30 minutes in all. A new **Food** tab is an adaptive calorie and macro coach (trend weight, measured expenditure, weekly target check-ins, 221 foods, barcode scan). **Posture photos can now be measured**: you place landmarks, and BackForge draws the lines and measures head, shoulder and pelvic angles, then compares them over time. `agents/physio/` is an expert-physio brief any AI can run on your photos. **Progress → Week** scores training, posture, food, body and recovery together.
+
+**v4.8 (2026-11-23):** the classic app has retired (PIN, encrypted vault and erase-everything moved into the app). The coach has a natural, pre-recorded neural voice (Kokoro, open source). Plans use only the equipment you tick, and use all of it. 68 new exercises came from a physiotherapy syllabus pass: advanced and door-anchored band work, stretching, desk moves, and hip internal-rotation work for duck feet. There are two new hip tests, a Desk section with break reminders and a calendar export, a Learn tutorial, stop-motion photo demos plus video links for every move, and a new icon.
 
 **v4.6.1 (2026-11-23): physio-reviewed scoring.** A physiotherapist review (`docs/reviews/PHYSIO-REVIEW-2026-11.md`) recalibrated the tests, made the extension-intolerant flag stay on after a single good retest, added leg-spread, arm-symptom and dizziness stops, and added a hips & glutes area to the plan.
 
@@ -12,15 +14,16 @@
 
 An assessment-led, resistance-band-first back-strength trainer. No account, no server, no build step: everything lives on your device.
 
-## The app (v4.5)
+## The app (v4.9)
 
 | Place | What you do there |
 |---|---|
-| **Today** | Readiness ring with its reasons · one-tap pain check-in · today's session with one **Start** · posture cues · health strip (steps, sleep stages, resting HR, HRV, Zone 2, weight) · your week |
+| **Today** | **Daily 30** checklist (check-in, session, posture block, food, weigh-in, wind-down; minutes ring and 30-minute streak) · readiness · today's session with one **Start** · food today · posture cues · health strip · this week's scorecard |
 | **Live** | Three pre-filled choices (length, energy, adjustments) → a preview of the timeline → **Start** → the full-screen player |
-| **Moves** | 56 exercises, search and filters, a detail sheet with the exact setup and focus cues the coach speaks, easier/harder versions, videos, "Preview voice" |
-| **Progress** | Overview (pain trend, 17-week consistency map, sessions per week, progression gate, insights, what the coach learned) · Health · Body · Posture |
-| **Check-ups** (`#/checkup`) | Movement assessment (13 tests) · posture check (8 band + 5 bodyweight tests, graded per area) · your posture plan (phase per weak area, Start posture session) · photo check with Muse (consistency with your tests, then vs now) |
+| **Food** | The day's calories and macros, meals (search 221 foods, scan a barcode, quick add, your own foods, copy yesterday), weigh-in, weekly check-in with new targets · `#/food/setup` goal · `#/food/coach` expenditure, trend weight, history |
+| **Moves** (`#/moves`, You → More) | 124 exercises, search and filters, a detail sheet with the exact setup and focus cues the coach speaks, easier/harder versions, videos, "Preview voice" |
+| **Progress** | **Week** (5-pillar scorecard, this week vs last, photo-angle changes) · Trends (pain, consistency map, sessions, progression gate, insights) · Body (trend weight, eaten vs burned, waist, protein, progress photos) · Posture (angles measured from photos, grades over time, findings) · Health |
+| **Check-ups** (`#/checkup`) | Movement assessment (13 tests) · posture check (8 band + 5 bodyweight tests, graded per area) · your posture plan (phase per weak area, Start posture session) · photo check: measure each photo (`#/checkup/measure/<set>/<view>`), send it for a physio-AI review (`agents/physio/`), compare then vs now with lines |
 | **Desk** (`#/desk`) | Sitting/slouching problems with one-tap fixes, 1–2 min coached breaks, a setup checklist, work-hours reminders and a calendar export |
 | **Learn** (`#/learn`) | Nine short lessons; every screen's ? opens its lesson |
 | **You** | Name, equipment on hand, coach voice, theme, privacy & data (PIN, encrypted vault, erase), demo data, backup |
@@ -35,6 +38,12 @@ An assessment-led, resistance-band-first back-strength trainer. No account, no s
 ### Demo data
 **You → Data → Preview with demo data** (or `?demo=1`) loads `data/demo/demo-state.json`: 120 days of check-ins, sessions, assessments and Health Connect data (Google Fit / Samsung Health / Galaxy Watch). It covers steps, sleep stages, resting HR, HRV, SpO₂, VO₂ max, weight, body fat, calories and workouts. It is stored under its own key (`backforge_demo`) and your data is never touched. Regenerate it with `node tools/make_demo_data.mjs`.
 
+### Food coach — how the numbers work
+`app/js/engine/nutrition.js` (pure, tested). **Trend weight** = exponentially smoothed weigh-ins (α 0.1; scale entries and Health Connect weight). **Expenditure** = mean calories eaten over fully-logged days in the last 21 days − (trend change × 7,700 kcal/kg ÷ days), blended into the previous estimate and limited to ±40 kcal a day so one odd week can't swing it. It starts from Mifflin-St Jeor × activity. **Targets** = expenditure ± the pace you chose (loss ≤ 1 %/week, gain ≤ 0.5 %/week), never under 1,500 kcal (men) / 1,200 (women) or your BMR. Protein is g/kg, fat by style, carbs the rest. Foods: `data/foods.json` (regenerate with `node tools/make_foods.mjs data/foods.json`).
+
+### Posture photos — how measuring works
+Landmarks are stored per photo as fractions of the image (`capture.marks[view] = {points, w, h, by}`), and `app/js/engine/landmarks.js` computes every angle from them. The physio AI (`agents/physio/README.md`) returns the same landmarks plus its own drawings, and the app measures again rather than trusting the AI's numbers. Screening only, and photos never change the plan.
+
 ## Architecture
 
 - **No build step.** Native ES modules, Preact + htm vendored in `app/vendor/`, modern CSS (oklch tokens, `@layer`, nesting, container queries, View Transitions, `@starting-style`, scroll-driven animations, `backdrop-filter` glass). Installable PWA (`manifest.webmanifest`, `sw.js`, offline fonts).
@@ -45,8 +54,8 @@ An assessment-led, resistance-band-first back-strength trainer. No account, no s
 ## Tests
 
 ```bash
-npm test               # 47 tests: safety for every Live build, duration fit, coach timing and wording rules, data files, health import (no installs)
-npm run test:browser   # 74 real-browser checks at phone / tablet / desktop (needs Playwright; serve the repo on :8765 first)
+npm test               # 70 tests: nutrition engine, photo landmarks, Daily 30, safety for every Live build, duration fit, coach timing and wording rules, data files, health import (no installs)
+npm run test:browser   # 89 real-browser checks at phone / tablet / desktop (needs Playwright; serve the repo on :8765 first)
 cd backend && python3 -m pytest -q   # 81 backend tests
 ```
 

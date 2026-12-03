@@ -3,7 +3,7 @@
 import { html, useState, useEffect } from '../../vendor/htm-preact.mjs';
 import { HelpFor } from './learn.js';
 import { Icon, glyphFor } from '../ui/icons.js';
-import { Sheet } from '../ui/kit.js';
+import { Sheet, Seg } from '../ui/kit.js';
 import { state, update, isDemo } from '../store.js';
 import { ctx, lib, movementTests, postureTests, postureDoc, BASE } from '../data.js';
 import { route, go } from '../router.js';
@@ -14,6 +14,9 @@ import { flareActive } from '../engine/plan.js';
 import { dayStr, daysBetween } from '../engine/dates.js';
 import { VIEWS, STANCE, buildRequest, parseResult, consistency, PHOTO_LABEL, VERDICT_TEXT, TO_TEST } from '../engine/photo.js';
 import * as media from '../media.js';
+import { Measure, GradeTag } from './measure.js';
+import { PhotoMarks } from '../ui/overlay.js';
+import { measure, METRIC, change } from '../engine/landmarks.js';
 
 const GCLS = { Clear: 'good', Mild: 'calm', Moderate: 'warn', Priority: 'att' };
 export const GradeChip = ({ g }) => (g ? html`<span class=${`tag ${GCLS[g] || ''}`}>${g}</span>` : html`<span class="caption">not tested</span>`);
@@ -26,6 +29,7 @@ export function Checkups() {
   if (sub === 'movement') return html`<${MovementWizard} />`;
   if (sub === 'posture') return html`<${PostureWizard} />`;
   if (sub === 'photos') return html`<${PhotoCheck} />`;
+  if (sub === 'measure') return html`<${Measure} />`;
   return html`<${Hub} />`;
 }
 
@@ -46,8 +50,8 @@ function Hub() {
     <section class="card glass"><div class="row between"><div><div class="kicker">Movement assessment · 13 tests</div><div class="headline">Direction, glutes, hips, core</div></div><span class="caption">${fmtD(S.assessHistory.at(-1)?.date)}</span></div>
       <p class="callout mt-2">${S.results?.length ? `${S.results.filter(f => f.sev !== 'ok').length} findings shape every session.` : 'Finds your direction preference, glute firing, hip rotation and endurance gaps — the plan is built from these.'}</p>
       <a class="btn ${S.results?.length ? 'ghost' : 'primary'} mt-3" href="#/checkup/movement">${S.results?.length ? 'Retake' : 'Start'} · ~12 min</a></section>
-    <section class="card glass"><div class="row between"><div><div class="kicker">Photo check · read by Muse</div><div class="headline">Four standing photos</div></div><span class="caption">${fmtD(photo?.date)}</span></div>
-      <p class="callout mt-2">Photos confirm what the tests found and show change over time. They stay on this device until you send them to Muse.</p>
+    <section class="card glass"><div class="row between"><div><div class="kicker">Photo check · physio review</div><div class="headline">Four photos, measured</div></div><span class="caption">${fmtD(photo?.date)}</span></div>
+      <p class="callout mt-2">An AI physio (Muse or any AI you use) places landmarks; BackForge draws the lines, measures head, shoulder and pelvis angles, and tracks them photo set to photo set. Photos stay on this device until you send them.</p>
       ${cons.length > 0 && html`<div class="list mt-3">${cons.map(x => html`<div><span class="grow"><span class="t">${PHOTO_LABEL[x.pattern]}</span><br/><span class="d">${VERDICT_TEXT[x.verdict]}</span></span><${Verdict} v=${x.verdict} /></div>`)}</div>`}
       <a class="btn ${photo ? 'ghost' : 'primary'} mt-3" href="#/checkup/photos">Open photo check</a></section>
     <section class="card glass-thin"><p class="caption">Encrypt photo sets for backup in <a href="#/you/privacy">You → Privacy & data</a>.</p></section>
@@ -207,9 +211,9 @@ function PhotoCheck() {
     for (const v of VIEWS) { const id = cap.views[v.id]; if (id) files.push(new File([await media.get(id)], v.id + '.jpg', { type: 'image/jpeg' })); }
     if (prev) for (const v of VIEWS) { const id = prev.views?.[v.id]; if (id) { const b = await media.get(id); if (b) files.push(new File([b], 'prev-' + v.id + '.jpg', { type: 'image/jpeg' })); } }
     try { await navigator.clipboard?.writeText(req.prompt); } catch {}
-    if (navigator.canShare?.({ files })) { try { await navigator.share({ files, title: 'BackForge posture check', text: 'Muse: please run this BackForge posture check (request file + photos attached) and reply with the result JSON.' }); setMsg('Shared. When Muse replies, tap "Record Muse’s result".'); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    if (navigator.canShare?.({ files })) { try { await navigator.share({ files, title: 'BackForge posture review', text: 'Please run this BackForge posture review as the BackForge Posture Physio: follow the "prompt" in backforge-posture-request.json, use the attached photos, and reply with the result JSON only.' }); setMsg('Shared. When the reply comes back, tap "Record physio result".'); return; } catch (e) { if (e.name === 'AbortError') return; } }
     for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); await new Promise(r => setTimeout(r, 250)); }
-    setMsg(`Downloaded ${files.length} files and copied the prompt. Send them all to Muse, then record the reply here.`);
+    setMsg(`Downloaded ${files.length} files and copied the physio prompt. Paste the prompt into Muse or any AI, attach the files, then record the reply here.`);
   };
   const lastA = S.posture.assessments.at(-1), lastCheck = S.posture.bandChecks.at(-1);
   const cons = lastA ? consistency(lastA, lastCheck) : [];
@@ -225,26 +229,31 @@ function PhotoCheck() {
           <div class="photo-frame">${id && urls[id] ? html`<img src=${urls[id]} alt=${v.label + ' photo'} />` : ghost && urls[ghost] ? html`<img src=${urls[ghost]} style="opacity:.35" alt="Last time — line up with this" /><span class="caption ghost-note">Last time — line up with this</span>` : html`<${Icon} n="you" s=${40} />`}</div>
           <b>${v.label}</b>
           ${!id && html`<div class="mt-2">${v.checks.map((ch, i) => html`<label class="row caption" style="gap:8px;padding:3px 0"><input type="checkbox" checked=${checks.includes(i)} onChange=${e => mut(c => { const cur = new Set(c.checks?.[v.id] || []); e.target.checked ? cur.add(i) : cur.delete(i); c.checks = { ...(c.checks || {}), [v.id]: [...cur] }; })} />${ch}</label>`)}</div>`}
-          <label class=${`btn ${id ? 'ghost' : allTicked ? 'primary' : 'ghost'} mt-2`} style="min-height:40px;font-size:14px">${id ? 'Retake' : allTicked ? 'Take photo' : 'Take anyway'}<input type="file" accept="image/*" capture="environment" hidden onChange=${e => { onFile(v.id, e.target.files?.[0]); e.target.value = ''; }} /></label>
+          ${id && html`<a class="btn primary mt-2" style="min-height:44px;font-size:14px" href=${`#/checkup/measure/${cap.id}/${v.id}`}><${Icon} n="ruler" s=${16} /> ${cap.marks?.[v.id] ? `Measured · ${measure(v.id, cap.marks[v.id]).length}` : 'Measure'}</a>`}
+          <label class=${`btn ${id ? 'ghost' : allTicked ? 'primary' : 'ghost'} mt-2`} style="min-height:44px;font-size:14px">${id ? 'Retake' : allTicked ? 'Take photo' : 'Take anyway'}<input type="file" accept="image/*" capture="environment" hidden onChange=${e => { onFile(v.id, e.target.files?.[0]); e.target.value = ''; }} /></label>
         </div>`; })}</div>
       ${msg && html`<p class="caption mt-2" role="status">${msg}</p>`}
-      <button class="btn primary big mt-4" disabled=${!ready} onClick=${sendToMuse}><${Icon} n="spark" s=${18} /> Send to Muse for review</button>
+      <button class="btn primary big mt-4" disabled=${!ready} onClick=${sendToMuse}><${Icon} n="spark" s=${18} /> Send for physio review</button>
       <p class="caption mt-2">${ready ? `Shares the photos${prev ? ', your previous set' : ''} and a request with your test grades, so Muse can say whether the photos agree and what changed.` : 'Needs the front view and at least one side view.'}</p>
-      <div class="row wrap mt-3"><button class="btn ghost" onClick=${() => setSheet('import')}>Record Muse’s result</button>
+      <div class="row wrap mt-3"><button class="btn ghost" onClick=${() => setSheet('import')}>Record physio result</button>
         <button class="btn text" style="color:var(--c-attention)" onClick=${async () => { for (const id of Object.values(cap.views)) await media.del(id); mut(c => { c.status = 'discarded'; c.views = {}; }); }}>Discard set</button></div>
     </section>`}
     ${caps.filter(c => Object.keys(c.views || {}).length).length >= 2 && html`<${Compare} caps=${caps.filter(c => Object.keys(c.views || {}).length)} urls=${urls} />`}
+    ${caps.filter(c => c !== cap && Object.keys(c.views || {}).length).length > 0 && html`<section class="card glass"><div class="kicker mb-3">Photo sets</div><div class="list">${[...caps].reverse().filter(c => c !== cap && Object.keys(c.views || {}).length).slice(0, 8).map(c => html`<div style="flex-wrap:wrap">
+      <span class="grow"><span class="t">${fmtD(c.date)}</span><br/><span class="d">${Object.keys(c.marks || {}).length} of ${Object.keys(c.views).length} measured${c.status === 'waiting' ? ' · waiting for the physio reply' : ''}</span></span>
+      <span class="chips">${VIEWS.filter(v => c.views[v.id]).map(v => html`<a class="chip sm" href=${`#/checkup/measure/${c.id}/${v.id}`}>${c.marks?.[v.id] ? html`<${Icon} n="check" s=${14} />` : html`<${Icon} n="ruler" s=${14} />`}${v.label}</a>`)}</span></div>`)}</div></section>`}
   </div><div class="col">
-    ${lastA ? html`<section class="card glass"><div class="row between"><div class="kicker">Muse's read · ${fmtD(lastA.date)}</div>${lastCheck && html`<span class="caption">vs tests ${fmtD(lastCheck.date)}</span>`}</div>
+    ${lastA ? html`<section class="card glass"><div class="row between"><div class="kicker">Physio read · ${fmtD(lastA.date)}</div>${lastCheck && html`<span class="caption">vs tests ${fmtD(lastCheck.date)}</span>`}</div>
       ${lastA.summary && html`<p class="mt-2">${lastA.summary}</p>`}
-      ${cons.length > 0 && html`<div class="kicker mt-4 mb-2">Photos vs your tests</div><div class="list">${cons.map(x => html`<div style="align-items:flex-start"><span class="grow"><span class="t">${PHOTO_LABEL[x.pattern]}</span><br/><span class="d">Photo: ${x.photo || '—'} · Tests: ${x.test || '—'}${x.progress ? ` · ${x.progress === 'better' ? 'better than last photos' : x.progress === 'worse' ? 'worse than last photos' : x.progress === 'same' ? 'no visible change' : ''}` : ''}</span>${x.muse && x.muse !== x.verdict && html`<br/><span class="d" style="color:var(--c-warn)">Muse's read: ${VERDICT_TEXT[x.muse]?.toLowerCase()}</span>`}${x.why && html`<br/><span class="d" style="color:var(--c-ink-2)">${x.why}</span>`}</span><${Verdict} v=${x.verdict} /></div>`)}</div>
+      ${cons.length > 0 && html`<div class="kicker mt-4 mb-2">Photos vs your tests</div><div class="list">${cons.map(x => html`<div style="align-items:flex-start"><span class="grow"><span class="t">${PHOTO_LABEL[x.pattern]}</span><br/><span class="d">Photo: ${x.photo || '—'} · Tests: ${x.test || '—'}${x.progress ? ` · ${x.progress === 'better' ? 'better than last photos' : x.progress === 'worse' ? 'worse than last photos' : x.progress === 'same' ? 'no visible change' : ''}` : ''}</span>${x.muse && x.muse !== x.verdict && html`<br/><span class="d" style="color:var(--c-warn)">Physio's read: ${VERDICT_TEXT[x.muse]?.toLowerCase()}</span>`}${x.why && html`<br/><span class="d" style="color:var(--c-ink-2)">${x.why}</span>`}</span><${Verdict} v=${x.verdict} /></div>`)}</div>
         <p class="caption mt-2">"Agrees" = within one grade. When photos show more than the tests, retake the tests; when they show less, your stance may have been posed. Photos are observations — your plan changes only from the tests.</p>`}
-      <details class="more mt-3"><summary>All patterns Muse graded</summary><div class="list">${Object.entries(lastA.patterns).map(([k, p]) => html`<div style="align-items:flex-start"><span class="grow"><span class="t">${PHOTO_LABEL[k]}</span><br/><span class="d">${p.observations.join(' · ')}</span></span><span class="tag">${p.grade}${p.confidence != null ? ` · ${Math.round(p.confidence * 100)}%` : ''}</span></div>`)}</div></details>
-      ${lastA.suggestedFocus?.length > 0 && html`<p class="caption mt-2">Muse suggests focusing on: ${lastA.suggestedFocus.join(', ')} (observation only).</p>`}
-    </section>` : html`<section class="card glass-thin"><div class="headline">How the Muse review works</div><ol class="callout mt-2" style="padding-left:18px;display:grid;gap:6px"><li>Take the four photos above (ticking the stance checks).</li><li>Send to Muse — the share sheet opens on your phone; pick your chat with Muse. The request carries your test grades.</li><li>Muse replies with a result JSON. Paste it in "Record Muse’s result".</li><li>BackForge compares the photos with your tests and with last time.</li></ol></section>`}
+      <details class="more mt-3"><summary>All patterns the physio graded</summary><div class="list">${Object.entries(lastA.patterns).map(([k, p]) => html`<div style="align-items:flex-start"><span class="grow"><span class="t">${PHOTO_LABEL[k]}</span><br/><span class="d">${p.observations.join(' · ')}</span></span><span class="tag">${p.grade}${p.confidence != null ? ` · ${Math.round(p.confidence * 100)}%` : ''}</span></div>`)}</div></details>
+      ${lastA.suggestedFocus?.length > 0 && html`<p class="caption mt-2">Suggested focus: ${lastA.suggestedFocus.join(', ')} (observation only).</p>`}
+      ${lastA.notes && html`<p class="caption mt-2">${lastA.notes}</p>`}
+    </section>` : html`<section class="card glass-thin"><div class="headline">How the physio review works</div><ol class="callout mt-2" style="padding-left:18px;display:grid;gap:6px"><li>Take the four photos (tick the stance checks; line up with last time's ghost).</li><li>Tap "Send for physio review". The request carries the full BackForge Posture Physio instructions, the landmark list and your test grades — send it to Muse, or to any AI with the photos.</li><li>Paste the JSON reply in "Record physio result". Its landmarks land on your photos.</li><li>Tap Measure on each photo: check the points, drag any that are off. BackForge draws the lines and measures the angles.</li><li>Every measured set joins Progress → Posture, so you can see change.</li></ol><p class="caption mt-2">No AI handy? Tap Measure and place the points yourself — the same measurements, the same tracking.</p></section>`}
     ${S.posture.assessments.length > 1 && html`<section class="card glass"><div class="kicker mb-3">Photo history</div><div class="list">${[...S.posture.assessments].reverse().map(a => html`<div><span class="grow"><span class="t">${fmtD(a.date)}</span><br/><span class="d">${Object.entries(TO_TEST).map(([k]) => a.patterns[k] ? `${PHOTO_LABEL[k]}: ${a.patterns[k].grade}` : null).filter(Boolean).join(' · ')}</span></span></div>`)}</div></section>`}
   </div></div>
-  <${Sheet} open=${sheet === 'import'} onClose=${() => setSheet(null)} label="Record Muse's result"><${ImportResult} onDone=${t => { setSheet(null); setMsg(t); refresh(); }} capId=${cap?.id} /></${Sheet}>`;
+  <${Sheet} open=${sheet === 'import'} onClose=${() => setSheet(null)} label="Record the physio result"><${ImportResult} onDone=${t => { setSheet(null); setMsg(t); refresh(); }} capId=${cap?.id} /></${Sheet}>`;
 }
 
 function ImportResult({ onDone, capId }) {
@@ -252,11 +261,23 @@ function ImportResult({ onDone, capId }) {
   const save = raw => {
     try {
       const r = parseResult(raw, dayStr());
-      update(x => { x.posture.assessments.push(r); const c = x.posture.captures.find(y => y.id === capId); if (c && c.status === 'waiting') c.status = 'done'; });
-      onDone(`Muse's result recorded${r.dropped ? ` (${r.dropped} pattern${r.dropped > 1 ? 's' : ''} had unknown grades and were dropped)` : ''}.`);
+      let placed = 0;
+      update(x => {
+        x.posture.assessments.push(r);
+        const c = x.posture.captures.find(y => r.requestId && y.requestId === r.requestId) || x.posture.captures.find(y => y.id === capId);
+        if (!c) return;
+        if (c.status === 'waiting') c.status = 'done';
+        for (const [view, v] of Object.entries(r.views || {})) {
+          if (!c.views?.[view] || !Object.keys(v.landmarks).length) continue;
+          if (c.marks?.[view] && c.marks[view].by !== 'ai') continue; // never overwrite your own placement
+          c.marks = { ...(c.marks || {}), [view]: { points: v.landmarks, w: c.viewMeta?.[view]?.widthPx || v.imageSize?.w || 900, h: c.viewMeta?.[view]?.heightPx || v.imageSize?.h || 1200, by: 'ai', at: new Date().toISOString() } };
+          placed++;
+        }
+      });
+      onDone(`Physio result recorded${placed ? ` — landmarks placed on ${placed} photo${placed > 1 ? 's' : ''}; tap Measure to check them` : ''}${r.dropped ? ` (${r.dropped} pattern${r.dropped > 1 ? 's' : ''} had unknown grades and were dropped)` : ''}.`);
     } catch (e) { setErr(e.message); }
   };
-  return html`<h2 class="title2">Record Muse's result</h2><p class="callout mt-2">Paste the JSON Muse sent back, or pick the file.</p>
+  return html`<h2 class="title2">Record the physio result</h2><p class="callout mt-2">Paste the JSON the physio AI sent back (Muse or any AI following agents/physio/PROMPT.md), or pick the file.</p>
     <textarea class="mt-3" rows="8" placeholder='{"kind":"backforge-posture-result","version":2,...}' value=${txt} onInput=${e => setTxt(e.target.value)}></textarea>
     ${err && html`<p class="caption mt-2" style="color:var(--c-attention)">${err}</p>`}
     <div class="row wrap mt-3"><button class="btn primary" onClick=${() => save(txt)}>Save</button><label class="btn ghost">Pick file<input type="file" accept="application/json,.json,.txt" hidden onChange=${async e => { const f = e.target.files?.[0]; if (f) save(await f.text()); }} /></label></div>`;
@@ -264,12 +285,18 @@ function ImportResult({ onDone, capId }) {
 
 function Compare({ caps, urls }) {
   const views = VIEWS.filter(v => caps.filter(c => c.views?.[v.id]).length >= 2);
-  const [view, setView] = useState(views[0]?.id), [pos, setPos] = useState(50);
+  const [view, setView] = useState(views[0]?.id), [pos, setPos] = useState(50), [mode, setMode] = useState('side'), [lines, setLines] = useState(true);
   if (!views.length) return null;
   const withV = caps.filter(c => c.views?.[view]);
   const a = withV[0], b = withV[withV.length - 1];
+  const ma = Object.fromEntries(measure(view, a.marks?.[view]).map(x => [x.id, x])), mb = measure(view, b.marks?.[view]);
   return html`<section class="card glass"><div class="row between wrap"><div class="kicker">Then vs now</div><div class="chips">${views.map(v => html`<button class="chip sm" aria-pressed=${v.id === view} onClick=${() => setView(v.id)}>${v.label}</button>`)}</div></div>
-    <div class="compare mt-3" style=${`--pos:${pos}%`}><img src=${urls[a.views[view]]} alt=${'First photo, ' + a.date} /><img class="after" src=${urls[b.views[view]]} alt=${'Latest photo, ' + b.date} /><i class="divider"></i>
+    <div class="row wrap mt-3" style="gap:8px"><${Seg} label="Compare mode" value=${mode} onChange=${setMode} options=${[['side', 'Side by side'], ['slide', 'Slider']]} />${mode === 'side' && html`<button class="chip sm" aria-pressed=${lines} onClick=${() => setLines(!lines)}>Lines</button>`}</div>
+    ${mode === 'side' ? html`<div class="pair mt-3">${[a, b].map(c => html`<figure><${PhotoMarks} src=${urls[c.views[view]]} view=${view} mark=${c.marks?.[view] || { w: c.viewMeta?.[view]?.widthPx, h: c.viewMeta?.[view]?.heightPx }} lines=${lines} compact label=${'Photo ' + c.date} /><figcaption class="caption">${fmtD(c.date)}</figcaption></figure>`)}</div>`
+    : html`<div class="compare mt-3" style=${`--pos:${pos}%`}><img src=${urls[a.views[view]]} alt=${'First photo, ' + a.date} /><img class="after" src=${urls[b.views[view]]} alt=${'Latest photo, ' + b.date} /><i class="divider"></i>
       <span class="tag" style="position:absolute;left:8px;top:8px">${fmtD(a.date)}</span><span class="tag" style="position:absolute;right:8px;top:8px">${fmtD(b.date)}</span></div>
-    <input type="range" min="0" max="100" value=${pos} onInput=${e => setPos(+e.target.value)} aria-label="Slide between first and latest photo" class="mt-3" /></section>`;
+    <input type="range" min="0" max="100" value=${pos} onInput=${e => setPos(+e.target.value)} aria-label="Slide between first and latest photo" class="mt-3" />`}
+    ${mb.length > 0 && Object.keys(ma).length > 0 ? html`<div class="list mt-3">${mb.filter(m => ma[m.id]).map(m => { const ch = change(m.id, ma[m.id].value, m.value); return html`<div><span class="grow"><span class="t">${m.short}</span><br/><span class="d">${ma[m.id].text} → ${m.text}</span></span><span class=${`tag ${ch === 'better' ? 'good' : ch === 'worse' ? 'warn' : ''}`}>${ch === 'better' ? 'Better' : ch === 'worse' ? 'Worse' : 'Same'}</span></div>`; })}</div>`
+      : html`<p class="caption mt-3">Measure the ${VIEWS.find(v => v.id === view)?.label.toLowerCase()} photo in both sets to see the angles change.</p>`}
+  </section>`;
 }

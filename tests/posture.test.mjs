@@ -124,7 +124,7 @@ test('posture findings reach the everyday Live builder (hunched upper back → t
 test('photo contract: request carries test grades; result validated; consistency computed on-device', () => {
   const S = stateWith({ apt: 'Mild', head: 'Moderate', back: 'Priority', shoulders: 'Clear' });
   const req = buildRequest({ capture: { views: { front: 'a', 'side-right': 'b' } }, prevCapture: { date: '2026-10-01', views: { front: 'c' } }, S, today: TODAY });
-  assert.equal(req.version, 2); assert.equal(req.assessment.patterns.thoracicKyphosis, 'Priority');
+  assert.equal(req.version, 3); assert.equal(req.assessment.patterns.thoracicKyphosis, 'Priority');
   assert.deepEqual(req.images.map(i => i.view), ['side-right', 'front']); assert.equal(req.previous.images[0].file, 'prev-front.jpg');
   assert.throws(() => parseResult({ kind: 'nope' }, TODAY)); assert.throws(() => parseResult({ kind: 'backforge-posture-result', version: 9 }, TODAY));
   const r = parseResult({ kind: 'backforge-posture-result', version: 2, patterns: { forwardHead: { grade: 'moderate', confidence: 3, viewsUsed: ['side-right', 'ceiling'], observations: ['x'], consistency: 'agrees' }, thoracicKyphosis: { grade: 'mild' }, pelvicTilt: { grade: 'huge' }, shoulderRound: { grade: 'marked' } } }, TODAY);

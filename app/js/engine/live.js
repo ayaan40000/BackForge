@@ -54,6 +54,7 @@ export function applyCaveats(lib, ctx, items, caveats, energy) {
   return { items: out, notes };
 }
 
+export const WIND_DOWN = ['openbook', 'hipflexorstretch', 'figure4', 'upper-trap-stretch', 'breathing360'];
 const named = (lib, ctx, items) => items.map(i => { const ex = lib.safeGet(i.id, ctx.flags); return ex && { ...i, name: ex.name }; }).filter(Boolean);
 
 /**
@@ -65,6 +66,11 @@ export function buildLive(lib, ctx, { mins, energy = 'ok', caveats = [], variant
       title: 'Relief session', kind: 'flare', mins, reasons: ['Pain is at flare level, so today is the relief protocol only. This is the plan working — and it still protects the streak.'],
       sections: [{ name: 'Relief', tag: 'cool', items: named(lib, ctx, FLARE_ITEMS.map(([id, dose]) => ({ id, dose }))) }],
     };
+  }
+  // v4.9: evening wind-down — unloaded mobility, stretches and breathing; one set each
+  if (variant === 'winddown') {
+    const items = fitToKit(lib, ctx, WIND_DOWN.filter(id => lib.get(id) && lib.safeGet(id, ctx.flags)).map(id => ({ id, dose: capSets(lib.get(id).dose, mins >= 10 ? 2 : 1) }))).items;
+    return { title: 'Evening wind-down', kind: 'winddown', mins, reasons: ['Gentle, unloaded moves and slow breathing to unwind the hips, upper back and neck before bed.'], sections: [{ name: 'Wind-down', tag: 'cool', items: named(lib, ctx, items) }] };
   }
   // a chosen list of moves (desk micro-breaks, tutorial demo): still safety- and kit-filtered
   if (variant === 'custom' && ids?.length) {

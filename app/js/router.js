@@ -1,5 +1,5 @@
 // Hash router with View Transitions (falls back to an instant swap).
-const ORDER = ['today', 'live', 'moves', 'progress', 'you'];
+const ORDER = ['today', 'live', 'food', 'progress', 'you', 'moves'];
 let current = parse(), listeners = new Set();
 function parse() {
   const raw = (location.hash || '#/today').slice(1);

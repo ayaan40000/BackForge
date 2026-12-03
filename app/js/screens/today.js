@@ -14,6 +14,9 @@ import { PlanCard } from './checkups.js';
 import { deskPrefs, inWorkHours, nextDueAt } from '../desk.js';
 import { buildCorrectivePlan } from '../engine/corrective.js';
 import { retestDue } from '../engine/posture.js';
+import { daily, streak30, days30, weekScore } from '../engine/daily.js';
+import { coach, entryTotals } from '../engine/nutrition.js';
+import { WeighIn, activeTargets } from './food.js';
 
 const STATE = { full: ['Ready', 'var(--c-good)'], trimmed: ['Steady', 'var(--c-info)'], micro: ['Easy', 'var(--c-warn)'], relief: ['Relief', 'var(--c-calm)'] };
 const CUES = [
@@ -44,19 +47,17 @@ export function Today() {
   ${isDemo() && html`<div class="banner demo"><${Icon} n="spark" s=${18} /> Demo data — 120 days of example history. Your real data is untouched. <a href="#/you" style="margin-left:auto">Exit</a></div>`}
   <div class="grid-today">
     <div class="col">
-      <section class="card glass lens" aria-label="Readiness">
-        ${ck || r ? html`<div class="row" style="gap:20px;align-items:center">
+      <${Daily30} opts=${opts} />
+      ${(ck || r) && html`<section class="card glass lens" aria-label="Readiness">
+        ${html`<div class="row" style="gap:20px;align-items:center">
           <${Ring} value=${r?.score || 0} color=${col} label=${`Readiness ${r?.score} of 100, ${sw}`}><b>${r?.score ?? '–'}</b><small>${sw}</small></${Ring}>
           <div style="min-width:0">
             <div class="kicker">Readiness${r?.stale ? ' · last check-in' : ''}</div>
             <div class="title2" style="margin:2px 0 6px">${READINESS_WORD[r.level]}</div>
             <div class="chips">${r.drivers.slice(0, 3).map(d => html`<span class="chip sm" title=${d.text}>${d.text.split(' (')[0]}${d.pts ? html`<b style=${`color:${d.pts > 0 ? 'var(--c-good)' : 'var(--c-warn)'}`}>${d.pts > 0 ? '+' : ''}${d.pts}</b>` : ''}</span>`)}</div>
           </div></div>
-          ${r.drivers.length > 3 && html`<details class="more mt-2"><summary>Why ${r.score}?</summary><ul class="callout" style="padding-left:18px">${r.drivers.map(d => html`<li>${d.text}${d.pts != null ? ` (${d.pts > 0 ? '+' : ''}${d.pts})` : ''}</li>`)}</ul></details>`}`
-        : html`<div class="kicker mb-2">Morning check-in</div><div class="headline mb-3">How's the back? 0–10</div>
-          <${PainScale} value=${null} onPick=${p => logCheckin({ pain: p, sleep: (lastNight()?.sleepMin ?? 420) < 360 ? 'poor' : (lastNight()?.sleepMin ?? 420) >= 450 ? 'great' : 'ok', where: 'back' })} />
-          <p class="caption mt-2">One tap saves it. Sleep comes from your synced data when you have it.</p>`}
-      </section>
+          ${r.drivers.length > 3 && html`<details class="more mt-2"><summary>Why ${r.score}?</summary><ul class="callout" style="padding-left:18px">${r.drivers.map(d => html`<li>${d.text}${d.pts != null ? ` (${d.pts > 0 ? '+' : ''}${d.pts})` : ''}</li>`)}</ul></details>`}`}
+      </section>`}
 
       ${resume && html`<section class="card glass row between"><div><div class="kicker">Paused session</div><div class="headline">Resume at ${resume.exName || 'your session'} · ${Math.round((resume.total - resume.elapsed) / 60)} min left</div></div><button class="btn primary" onClick=${() => go('/live/play?resume=1')}>Resume</button></section>`}
 
@@ -74,11 +75,13 @@ export function Today() {
     </div>
 
     <div class="col">
+      <${FuelCard} />
       <${HealthStrip} />
       <${Nudge} r=${r} />
     </div>
 
     <div class="col">
+      <${WeekTeaser} />
       <section class="card glass" aria-label="This week">
         <div class="row between"><div class="kicker">This week</div><span class="tag" style="color:var(--c-reward)"><${Icon} n="flame" s=${14} /> ${st}-day streak</span></div>
         <${WeekDots} />
@@ -142,7 +145,62 @@ function Nudge({ r }) {
   else if (!S.posture?.bandChecks?.length) n = ['info', 'Take the posture check', 'Band + bodyweight tests grade forward head, upper back, shoulders and pelvic tilt — and build your posture plan.', ['Start', '#/checkup/posture']];
   else if (retestDue(S.posture.bandChecks.at(-1)) <= dayStr()) n = ['info', 'Posture retest is due', 'Retesting moves each area to its next phase when it has improved.', ['Retest', '#/checkup/posture']];
   else if (S.backup?.lastExportAt && (Date.now() - new Date(S.backup.lastExportAt)) / 864e5 > 7) n = ['info', 'Weekly backup is due', 'One tap exports your data to where you keep backups.', ['Back up', '#/you']];
-  else if (!c.todaysCheckin()) n = ['info', 'No check-in yet today', 'A pain score keeps the plan honest.', null];
   if (!n) return null;
   return html`<section class="card glass-thin row" style="align-items:flex-start"><span class="glyph" style=${`color:var(--c-${n[0]})`}><${Icon} n="info" s=${20} /></span><div class="grow"><div class="headline">${n[1]}</div><div class="callout">${n[2]}</div>${n[3] && html`<a class="btn text" style="padding:0" href=${n[3][1]}>${n[3][0]} →</a>`}</div></section>`;
+}
+
+const checkin = p => logCheckin({ pain: p, sleep: (lastNight()?.sleepMin ?? 420) < 360 ? 'poor' : (lastNight()?.sleepMin ?? 420) >= 450 ? 'great' : 'ok', where: 'back' });
+
+/** Daily 30: the day's checklist — about 30 minutes that add up to the whole programme. */
+function Daily30({ opts }) {
+  const S = state(), today = dayStr(), tg = activeTargets(coach(S, today));
+  const d = daily(S, today, { hour: new Date().getHours(), liveMins: opts.mins, targets: tg });
+  const st = streak30(S, today), wk = days30(S, today);
+  const [weigh, setWeigh] = useState(false);
+  const act = {
+    checkin: null,
+    train: () => go(`/live/play?mins=${opts.mins}&energy=${opts.energy}`),
+    posture: () => go('/live/play?variant=posture&mins=8&energy=ok'),
+    fuel: () => go('/food'),
+    weigh: () => setWeigh(!weigh),
+    winddown: () => go('/live/play?variant=winddown&mins=6&energy=ok'),
+  };
+  const verb = { train: 'Start', posture: 'Start', fuel: 'Log', weigh: 'Add', winddown: 'Start' };
+  const pct = Math.min(1, d.minutes / d.goalMins);
+  return html`<section class="card glass lens daily" aria-label="Daily 30">
+    <div class="row" style="gap:16px;align-items:center">
+      <${Ring} value=${Math.round(pct * 100)} size=${96} stroke=${9} color=${pct >= 1 ? 'var(--c-reward)' : 'var(--c-accent)'} label=${`${d.minutes} of ${d.goalMins} active minutes today`}><b style="font-size:26px">${d.minutes}</b><small>of ${d.goalMins} min</small></${Ring}>
+      <div style="min-width:0"><div class="kicker">Daily 30</div><div class="title2" style="margin:2px 0 4px">${d.score >= 100 ? 'Full day done' : d.next ? `Next: ${d.next.title.toLowerCase()}` : 'Wind down tonight'}</div>
+        <div class="caption">${d.doneCount} of ${d.total} done · ${st ? `${st}-day 30-min streak` : `${wk} of 7 days hit 30 min`}</div></div>
+    </div>
+    <div class="list mt-4">${d.items.map(i => html`<div class=${`daily-row${i.done ? ' done' : ''}${i.skip ? ' skip' : ''}`} style="flex-wrap:wrap">
+      <span class="glyph">${i.done ? html`<${Icon} n="check" s=${20} />` : html`<${Icon} n=${{ checkin: 'pain', train: 'live', posture: 'you', fuel: 'food', weigh: 'scale', winddown: 'moon' }[i.id]} s=${20} />`}</span>
+      <span class="grow"><span class="t">${i.title}</span><br/><span class="d">${i.sub}</span></span>
+      ${!i.done && !i.skip && act[i.id] && html`<button class=${`btn ${i === d.next ? 'primary' : 'ghost'} sm`} onClick=${act[i.id]}>${verb[i.id]}</button>`}
+      ${i.id === 'checkin' && !i.done && html`<div class="w-full mt-2"><${PainScale} value=${null} onPick=${checkin} /><p class="caption mt-2">How's the back, 0–10? One tap saves it.</p></div>`}
+      ${i.id === 'weigh' && !i.done && weigh && html`<div class="w-full mt-2"><${WeighIn} compact /></div>`}
+    </div>`)}</div>
+  </section>`;
+}
+
+function FuelCard() {
+  const S = state(), today = dayStr(), c = coach(S, today), tg = activeTargets(c);
+  const t = entryTotals(S.nutrition?.days?.[today]?.entries || []);
+  if (!c.setUp && !t.kcal) return html`<a class="card glass row between" href="#/food/setup"><span><span class="kicker">Food</span><br/><span class="headline">Set a calorie goal</span><br/><span class="caption">Targets that adapt to what you eat and weigh</span></span><${Icon} n="food" s=${28} /></a>`;
+  const left = tg ? tg.kcal - Math.round(t.kcal) : null;
+  return html`<a class="card glass" href="#/food" style="display:block" aria-label="Food today">
+    <div class="row between"><div class="kicker">Food today</div><span class="caption">${c.kgNow ? `Trend ${c.kgNow.toFixed(1)} kg` : ''}</span></div>
+    <div class="row mt-3" style="gap:16px;align-items:center">
+      <${Ring} value=${Math.min(t.kcal, tg?.kcal || 1)} max=${tg?.kcal || 1} size=${84} stroke=${8} color=${left != null && left < 0 ? 'var(--c-warn)' : 'var(--c-accent)'} label=${`${Math.round(t.kcal)} calories eaten`}><b style="font-size:20px">${left != null ? fmtNum(Math.abs(left)) : fmtNum(t.kcal)}</b><small>${left == null ? 'kcal' : left >= 0 ? 'left' : 'over'}</small></${Ring}>
+      <div class="grow macros">${[['Protein', t.p, tg?.p, 'p'], ['Carbs', t.c, tg?.c, 'c'], ['Fat', t.f, tg?.f, 'f']].map(([l, v, g, k]) => html`<div class="macro"><div class="row between"><span class="caption">${l}</span><span class="caption">${Math.round(v)}${g ? ` / ${g}` : ''} g</span></div><span class="bar"><i class=${`m-${k}`} style=${`width:${g ? Math.min(100, (v / g) * 100) : 0}%`}></i></span></div>`)}</div>
+    </div></a>`;
+}
+
+function WeekTeaser() {
+  const S = state(), w = weekScore(S, dayStr());
+  return html`<a class="card glass" href="#/progress/week" style="display:block" aria-label="This week's score">
+    <div class="row between"><div class="kicker">Week score</div><span class="caption">${w.overall != null ? `${w.overall} / 100` : 'building'} <${Icon} n="chevron" s=${12} /></span></div>
+    <div class="pillars mt-3">${w.pillars.map(p => html`<div class="pillar"><span class="bar v"><i style=${`height:${p.score ?? 0}%`} class=${p.score == null ? 'none' : ''}></i></span><span class="caption">${p.label}</span></div>`)}</div>
+    ${w.weakest && w.weakest.score < 60 && html`<p class="caption mt-2">Biggest lift this week: ${w.weakest.label.toLowerCase()} — ${w.weakest.why}.</p>`}
+  </a>`;
 }

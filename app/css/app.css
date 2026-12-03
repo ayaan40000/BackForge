@@ -339,3 +339,82 @@
   .chip .figure-sm { width: 30px; padding: 1px; border-radius: 6px; }
   .player .figure { background: oklch(1 0 0 / .05); }
 }
+
+/* ---------- v4.9: Daily 30, Food, photo measuring, weekly review ---------- */
+@layer components {
+  .btn.sm { min-height: 44px; padding: 0 16px; font-size: 14px; gap: 6px; }
+  .rot-up { rotate: -90deg; } .rot-down { rotate: 90deg; } .rot-left { rotate: 180deg; }
+  .bar { display: block; height: 8px; border-radius: 4px; background: var(--c-surface-2); overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: inherit; background: var(--c-accent); transition: width var(--d-slow) var(--e-out), height var(--d-slow) var(--e-out); }
+  .bar > i.m-p { background: var(--viz-protein); } .bar > i.m-c { background: var(--viz-carbs); }
+  .bar > i.m-f { background: var(--viz-fat); } .bar > i.m-fiber { background: var(--viz-fiber); }
+  .macros { display: grid; gap: var(--sp-2); min-width: 0; }
+  .macro .bar { margin-top: 3px; }
+
+  /* Daily 30 checklist */
+  .daily-row .btn.sm { flex: none; }
+  .daily-row.done .glyph { color: var(--c-on-accent); background: var(--c-accent); }
+  .daily-row.done .t { color: var(--c-ink-2); }
+  .daily-row.skip { opacity: .6; }
+
+  /* weekly pillars (Today teaser) */
+  .pillars { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-2); text-align: center; }
+  .pillar { display: grid; justify-items: center; gap: 6px; }
+  .bar.v { width: 14px; height: 64px; display: flex; align-items: flex-end; }
+  .bar.v > i { width: 100%; }
+  .bar.v > i.none { background: transparent; }
+
+  /* Food */
+  .day-nav { display: flex; align-items: center; justify-content: space-between; border-radius: var(--r-pill); padding: 2px 4px; }
+  .day-nav b { font-size: 15px; font-weight: 650; }
+  .day-nav .icon-btn:disabled { opacity: .3; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .form-grid label { display: grid; gap: 4px; }
+  .bento.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+  .bento.four .tile { min-height: 0; padding: var(--sp-3) var(--sp-2); text-align: center; align-items: center; }
+  .bento.four .tile .v { font-size: 18px; line-height: 22px; }
+  .scan-video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); background: var(--c-bg-deep); }
+  .meal .list > button { cursor: pointer; }
+
+  /* photo measuring overlay */
+  .mark-frame { position: relative; margin-inline: auto; border-radius: var(--r-md); overflow: hidden; background: var(--c-bg-deep); touch-action: none; user-select: none; -webkit-user-select: none; }
+  .mark-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+  .mark-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .mark-frame svg.editable { cursor: crosshair; }
+  .mark-empty { position: absolute; inset: 0; display: grid; place-items: center; }
+  .mark-frame line, .mark-frame polyline { stroke-linecap: round; }
+  .ov-plumb { stroke: var(--c-info); }
+  .ov-ref { stroke: var(--ov-line); opacity: .75; }
+  .ov-seg { stroke: var(--c-accent); filter: drop-shadow(0 0 2px var(--ov-halo)); }
+  .ov-joint { stroke: var(--c-reward); filter: drop-shadow(0 0 2px var(--ov-halo)); }
+  .ov-ai line, .ov-ai polyline, .ov-ai circle { stroke: var(--c-calm); fill: none; }
+  .ov-ai text, .ov-label { font-family: var(--f-ui); font-weight: 700; paint-order: stroke; stroke: var(--ov-halo); stroke-linejoin: round; }
+  .ov-ai text { fill: var(--c-calm); }
+  .ov-pt circle { fill: var(--ov-point); stroke: var(--ov-halo); }
+  .ov-pt.sel circle { fill: var(--c-reward); }
+  .ov-pt circle.hit { fill: transparent; stroke: none; cursor: grab; }
+  .nudge { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+  .nudge .icon-btn:disabled, .nudge .btn:disabled { opacity: .35; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+  .pair figure { margin: 0; display: grid; gap: 4px; justify-items: center; min-width: 0; }
+
+  /* progress photos + this-vs-last table */
+  .thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+  .thumb { display: grid; gap: 4px; justify-items: center; min-height: 44px; }
+  .thumb img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-sm); background: var(--c-surface-2); }
+  .table-scroll { overflow-x: auto; max-width: 100%; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cmp th, .cmp td { padding: 8px 6px; text-align: right; border-top: 1px solid var(--c-line); font-variant-numeric: tabular-nums; }
+  .cmp thead th { border-top: 0; font-size: 12px; font-weight: 600; color: var(--c-ink-3); }
+  .cmp tbody th { text-align: left; font-weight: 500; color: var(--c-ink-2); }
+  .cmp td.good { color: var(--c-good); font-weight: 650; } .cmp td.warn { color: var(--c-warn); font-weight: 650; }
+}
+@layer components {
+  .seg.fit { display: grid; width: 100%; max-width: 560px; }
+  .seg.fit button { padding: 0 4px; font-size: 13px; min-width: 0; }
+}
+@layer components {
+  /* small header links ("All", "Coach") keep a 44px tap area without growing the row */
+  a.caption { display: inline-flex; align-items: center; min-height: 44px; margin-block: -13px; padding-inline: 4px; color: var(--c-info); font-weight: 600; }
+  .daily-row .pain-scale { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+}

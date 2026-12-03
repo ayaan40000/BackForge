@@ -54,6 +54,22 @@
     {
       "name": "moves-curlup",
       "hash": "#/moves/curlup"
+    },
+    {
+      "name": "food-setup",
+      "hash": "#/food/setup"
+    },
+    {
+      "name": "food-coach",
+      "hash": "#/food/coach"
+    },
+    {
+      "name": "progress-trends",
+      "hash": "#/progress/overview"
+    },
+    {
+      "name": "progress-posture",
+      "hash": "#/progress/posture"
     }
   ]
 }

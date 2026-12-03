@@ -12,7 +12,7 @@ for (const [vp, label] of [[{ width: 390, height: 844 }, 'phone'], [{ width: 118
   const ctx = await b.newContext({ viewport: vp, colorScheme: 'dark' });
   const p = await ctx.newPage(); const pe = [];
   p.on('pageerror', e => pe.push(e.message));
-  for (const r of ['today', 'live', 'moves', 'moves/birddog', 'progress/overview', 'progress/health', 'progress/body', 'progress/posture', 'you', 'checkup', 'checkup/movement', 'checkup/posture', 'checkup/photos', 'desk', 'learn', 'learn/live', 'you/kit', 'you/privacy']) {
+  for (const r of ['today', 'live', 'food', 'food/setup', 'food/coach', 'moves', 'moves/birddog', 'progress/week', 'progress/overview', 'progress/health', 'progress/body', 'progress/posture', 'you', 'checkup', 'checkup/movement', 'checkup/posture', 'checkup/photos', 'desk', 'learn', 'learn/live', 'you/kit', 'you/privacy']) {
     await p.goto(U + '#/' + r); await p.waitForTimeout(400);
     ok(`${label} #/${r} renders`, (await p.locator('main h1, dialog[open] h2').count()) > 0);
   }

@@ -1,0 +1,3833 @@
+{
+ "version": 1,
+ "note": "Per 100 g (or 100 ml for drinks). Approximate values from USDA FoodData Central and the Indian Food Composition Tables (IFCT 2017); home recipes vary — log what you see. Muse: data zone. Never rename an id (it keys your logs).",
+ "categories": {
+  "grains": "Grains & breads",
+  "legumes": "Dals & legumes",
+  "indian": "Indian dishes",
+  "protein": "Meat, fish & eggs",
+  "dairy": "Dairy",
+  "veg": "Vegetables",
+  "fruit": "Fruit",
+  "nuts": "Nuts & seeds",
+  "fats": "Oils, sauces & sugar",
+  "sweets": "Sweets & desserts",
+  "snacks": "Snacks",
+  "fastfood": "Fast food & takeaway",
+  "drinks": "Drinks",
+  "supplements": "Supplements"
+ },
+ "foods": [
+  {
+   "id": "roti",
+   "name": "Roti / chapati (no ghee)",
+   "cat": "grains",
+   "kcal": 264,
+   "p": 9,
+   "c": 52,
+   "f": 2.5,
+   "fiber": 7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 roti", "g": 40 },
+    { "label": "2 rotis", "g": 80 },
+    { "label": "3 rotis", "g": 120 }
+   ],
+   "aliases": [
+    "phulka",
+    "chapati",
+    "fulka"
+   ]
+  },
+  {
+   "id": "paratha",
+   "name": "Paratha, plain",
+   "cat": "grains",
+   "kcal": 326,
+   "p": 7.5,
+   "c": 45,
+   "f": 13,
+   "fiber": 5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 paratha", "g": 80 }
+   ],
+   "aliases": [
+    "parantha"
+   ]
+  },
+  {
+   "id": "aloo-paratha",
+   "name": "Aloo paratha",
+   "cat": "grains",
+   "kcal": 260,
+   "p": 5.5,
+   "c": 36,
+   "f": 10.5,
+   "fiber": 3.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 paratha", "g": 120 }
+   ],
+   "aliases": [
+    "potato paratha"
+   ]
+  },
+  {
+   "id": "naan",
+   "name": "Naan",
+   "cat": "grains",
+   "kcal": 290,
+   "p": 9.6,
+   "c": 50.5,
+   "f": 5.7,
+   "fiber": 2.2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 naan", "g": 90 }
+   ],
+   "aliases": [
+    "butter naan"
+   ]
+  },
+  {
+   "id": "bajra-roti",
+   "name": "Bajra / jowar roti",
+   "cat": "grains",
+   "kcal": 280,
+   "p": 8,
+   "c": 50,
+   "f": 5,
+   "fiber": 6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 roti", "g": 45 }
+   ],
+   "aliases": [
+    "millet roti",
+    "jowar",
+    "bhakri"
+   ]
+  },
+  {
+   "id": "rice-white",
+   "name": "Rice, white, cooked",
+   "cat": "grains",
+   "kcal": 130,
+   "p": 2.7,
+   "c": 28.2,
+   "f": 0.3,
+   "fiber": 0.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 cup", "g": 160 },
+    { "label": "1 plate", "g": 250 }
+   ],
+   "aliases": [
+    "chawal",
+    "steamed rice"
+   ]
+  },
+  {
+   "id": "rice-brown",
+   "name": "Rice, brown, cooked",
+   "cat": "grains",
+   "kcal": 123,
+   "p": 2.7,
+   "c": 25.6,
+   "f": 1,
+   "fiber": 1.6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 cup", "g": 160 }
+   ]
+  },
+  {
+   "id": "rice-basmati",
+   "name": "Basmati rice, cooked",
+   "cat": "grains",
+   "kcal": 121,
+   "p": 3.5,
+   "c": 25.2,
+   "f": 0.4,
+   "fiber": 0.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 cup", "g": 160 }
+   ]
+  },
+  {
+   "id": "jeera-rice",
+   "name": "Jeera rice",
+   "cat": "grains",
+   "kcal": 160,
+   "p": 3,
+   "c": 27,
+   "f": 4.5,
+   "fiber": 0.6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 plate", "g": 250 }
+   ],
+   "aliases": [
+    "cumin rice"
+   ]
+  },
+  {
+   "id": "pulao",
+   "name": "Veg pulao",
+   "cat": "grains",
+   "kcal": 150,
+   "p": 3,
+   "c": 25,
+   "f": 4.5,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 plate", "g": 250 }
+   ],
+   "aliases": [
+    "pilaf"
+   ]
+  },
+  {
+   "id": "curd-rice",
+   "name": "Curd rice",
+   "cat": "grains",
+   "kcal": 130,
+   "p": 3.5,
+   "c": 20,
+   "f": 4,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 plate", "g": 250 }
+   ],
+   "aliases": [
+    "thayir sadam"
+   ]
+  },
+  {
+   "id": "khichdi",
+   "name": "Khichdi",
+   "cat": "grains",
+   "kcal": 120,
+   "p": 4.5,
+   "c": 19,
+   "f": 3,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 plate", "g": 250 }
+   ]
+  },
+  {
+   "id": "oats",
+   "name": "Oats, dry",
+   "cat": "grains",
+   "kcal": 379,
+   "p": 13.2,
+   "c": 67.7,
+   "f": 6.5,
+   "fiber": 10.1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "40 g", "g": 40 },
+    { "label": "1/2 cup", "g": 40 }
+   ],
+   "aliases": [
+    "rolled oats",
+    "porridge oats"
+   ]
+  },
+  {
+   "id": "oatmeal",
+   "name": "Oatmeal, cooked in water",
+   "cat": "grains",
+   "kcal": 71,
+   "p": 2.5,
+   "c": 12,
+   "f": 1.5,
+   "fiber": 1.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bowl", "g": 240 }
+   ],
+   "aliases": [
+    "porridge"
+   ]
+  },
+  {
+   "id": "bread-white",
+   "name": "Bread, white",
+   "cat": "grains",
+   "kcal": 265,
+   "p": 9,
+   "c": 49,
+   "f": 3.2,
+   "fiber": 2.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 slice", "g": 28 },
+    { "label": "2 slices", "g": 56 }
+   ],
+   "aliases": [
+    "toast"
+   ]
+  },
+  {
+   "id": "bread-wheat",
+   "name": "Bread, whole wheat",
+   "cat": "grains",
+   "kcal": 247,
+   "p": 13,
+   "c": 41,
+   "f": 3.4,
+   "fiber": 7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 slice", "g": 32 },
+    { "label": "2 slices", "g": 64 }
+   ],
+   "aliases": [
+    "brown bread",
+    "toast"
+   ]
+  },
+  {
+   "id": "pav",
+   "name": "Pav / bun",
+   "cat": "grains",
+   "kcal": 270,
+   "p": 8.5,
+   "c": 48,
+   "f": 4.8,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 pav", "g": 40 },
+    { "label": "2 pav", "g": 80 }
+   ],
+   "aliases": [
+    "bun",
+    "roll"
+   ]
+  },
+  {
+   "id": "bagel",
+   "name": "Bagel",
+   "cat": "grains",
+   "kcal": 257,
+   "p": 10,
+   "c": 50,
+   "f": 1.6,
+   "fiber": 2.3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bagel", "g": 100 }
+   ]
+  },
+  {
+   "id": "tortilla",
+   "name": "Tortilla, wheat",
+   "cat": "grains",
+   "kcal": 304,
+   "p": 8,
+   "c": 50,
+   "f": 8,
+   "fiber": 3.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tortilla", "g": 45 }
+   ],
+   "aliases": [
+    "wrap"
+   ]
+  },
+  {
+   "id": "pasta",
+   "name": "Pasta, cooked",
+   "cat": "grains",
+   "kcal": 158,
+   "p": 5.8,
+   "c": 30.9,
+   "f": 0.9,
+   "fiber": 1.8,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 140 },
+    { "label": "1 plate", "g": 250 }
+   ],
+   "aliases": [
+    "spaghetti",
+    "penne"
+   ]
+  },
+  {
+   "id": "noodles-instant",
+   "name": "Instant noodles (dry block)",
+   "cat": "grains",
+   "kcal": 446,
+   "p": 9,
+   "c": 60,
+   "f": 18.5,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 pack", "g": 70 }
+   ],
+   "aliases": [
+    "maggi",
+    "ramen"
+   ]
+  },
+  {
+   "id": "quinoa",
+   "name": "Quinoa, cooked",
+   "cat": "grains",
+   "kcal": 120,
+   "p": 4.4,
+   "c": 21.3,
+   "f": 1.9,
+   "fiber": 2.8,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 185 },
+    { "label": "1 katori", "g": 150 }
+   ]
+  },
+  {
+   "id": "dalia",
+   "name": "Dalia / broken wheat, cooked",
+   "cat": "grains",
+   "kcal": 88,
+   "p": 3.1,
+   "c": 18.6,
+   "f": 0.2,
+   "fiber": 4.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bowl", "g": 200 }
+   ],
+   "aliases": [
+    "bulgur",
+    "cracked wheat"
+   ]
+  },
+  {
+   "id": "poha",
+   "name": "Poha",
+   "cat": "grains",
+   "kcal": 180,
+   "p": 3.5,
+   "c": 30,
+   "f": 5,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 plate", "g": 200 }
+   ],
+   "aliases": [
+    "flattened rice",
+    "aval"
+   ]
+  },
+  {
+   "id": "upma",
+   "name": "Upma",
+   "cat": "grains",
+   "kcal": 190,
+   "p": 4.5,
+   "c": 27,
+   "f": 7,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 plate", "g": 200 }
+   ],
+   "aliases": [
+    "rava upma"
+   ]
+  },
+  {
+   "id": "idli",
+   "name": "Idli",
+   "cat": "grains",
+   "kcal": 130,
+   "p": 4,
+   "c": 27,
+   "f": 0.5,
+   "fiber": 1.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 idli", "g": 40 },
+    { "label": "2 idlis", "g": 80 },
+    { "label": "4 idlis", "g": 160 }
+   ]
+  },
+  {
+   "id": "dosa",
+   "name": "Dosa, plain",
+   "cat": "grains",
+   "kcal": 168,
+   "p": 3.9,
+   "c": 28,
+   "f": 4.4,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 dosa", "g": 80 }
+   ]
+  },
+  {
+   "id": "masala-dosa",
+   "name": "Masala dosa",
+   "cat": "grains",
+   "kcal": 190,
+   "p": 4,
+   "c": 27,
+   "f": 7.2,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 dosa", "g": 180 }
+   ]
+  },
+  {
+   "id": "uttapam",
+   "name": "Uttapam",
+   "cat": "grains",
+   "kcal": 170,
+   "p": 4.5,
+   "c": 27,
+   "f": 5,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 uttapam", "g": 120 }
+   ]
+  },
+  {
+   "id": "cornflakes",
+   "name": "Cornflakes",
+   "cat": "grains",
+   "kcal": 370,
+   "p": 7.5,
+   "c": 84,
+   "f": 0.4,
+   "fiber": 3.3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bowl", "g": 30 },
+    { "label": "1 cup", "g": 28 }
+   ],
+   "aliases": [
+    "cereal"
+   ]
+  },
+  {
+   "id": "muesli",
+   "name": "Muesli",
+   "cat": "grains",
+   "kcal": 362,
+   "p": 10,
+   "c": 66,
+   "f": 6.5,
+   "fiber": 8,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bowl", "g": 45 }
+   ],
+   "aliases": [
+    "granola"
+   ]
+  },
+  {
+   "id": "potato",
+   "name": "Potato, boiled",
+   "cat": "grains",
+   "kcal": 88,
+   "p": 1.9,
+   "c": 20,
+   "f": 0.1,
+   "fiber": 1.8,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 medium", "g": 150 }
+   ],
+   "aliases": [
+    "aloo"
+   ]
+  },
+  {
+   "id": "sweet-potato",
+   "name": "Sweet potato, baked",
+   "cat": "grains",
+   "kcal": 92,
+   "p": 2,
+   "c": 20.7,
+   "f": 0.2,
+   "fiber": 3.3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 medium", "g": 130 }
+   ],
+   "aliases": [
+    "shakarkandi"
+   ]
+  },
+  {
+   "id": "dal-tadka",
+   "name": "Dal tadka (toor)",
+   "cat": "legumes",
+   "kcal": 120,
+   "p": 6.5,
+   "c": 15,
+   "f": 4,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 bowl", "g": 250 }
+   ],
+   "aliases": [
+    "dal fry",
+    "arhar dal",
+    "lentil curry"
+   ]
+  },
+  {
+   "id": "moong-dal",
+   "name": "Moong dal, cooked",
+   "cat": "legumes",
+   "kcal": 106,
+   "p": 7,
+   "c": 15,
+   "f": 2,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "yellow dal"
+   ]
+  },
+  {
+   "id": "dal-makhani",
+   "name": "Dal makhani",
+   "cat": "legumes",
+   "kcal": 160,
+   "p": 6.5,
+   "c": 14,
+   "f": 8.5,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "black dal"
+   ]
+  },
+  {
+   "id": "chole",
+   "name": "Chole / chana masala",
+   "cat": "legumes",
+   "kcal": 150,
+   "p": 7,
+   "c": 18,
+   "f": 5.5,
+   "fiber": 6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "chickpea curry",
+    "chana"
+   ]
+  },
+  {
+   "id": "rajma",
+   "name": "Rajma curry",
+   "cat": "legumes",
+   "kcal": 140,
+   "p": 6.5,
+   "c": 17,
+   "f": 5,
+   "fiber": 5.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "kidney bean curry"
+   ]
+  },
+  {
+   "id": "sambar",
+   "name": "Sambar",
+   "cat": "legumes",
+   "kcal": 64,
+   "p": 3,
+   "c": 8.5,
+   "f": 2,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 bowl", "g": 250 }
+   ]
+  },
+  {
+   "id": "rasam",
+   "name": "Rasam",
+   "cat": "legumes",
+   "kcal": 35,
+   "p": 1,
+   "c": 5,
+   "f": 1.2,
+   "fiber": 0.8,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ]
+  },
+  {
+   "id": "kadhi",
+   "name": "Kadhi",
+   "cat": "legumes",
+   "kcal": 90,
+   "p": 3,
+   "c": 8,
+   "f": 5,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "kadhi pakora"
+   ]
+  },
+  {
+   "id": "chickpeas",
+   "name": "Chickpeas, boiled",
+   "cat": "legumes",
+   "kcal": 164,
+   "p": 8.9,
+   "c": 27.4,
+   "f": 2.6,
+   "fiber": 7.6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 165 },
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "kabuli chana",
+    "garbanzo"
+   ]
+  },
+  {
+   "id": "kala-chana",
+   "name": "Kala chana, boiled",
+   "cat": "legumes",
+   "kcal": 163,
+   "p": 9,
+   "c": 26,
+   "f": 2.6,
+   "fiber": 8,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "black chickpeas"
+   ]
+  },
+  {
+   "id": "kidney-beans",
+   "name": "Kidney beans, boiled",
+   "cat": "legumes",
+   "kcal": 127,
+   "p": 8.7,
+   "c": 22.8,
+   "f": 0.5,
+   "fiber": 6.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 177 }
+   ],
+   "aliases": [
+    "rajma"
+   ]
+  },
+  {
+   "id": "lentils",
+   "name": "Lentils, boiled",
+   "cat": "legumes",
+   "kcal": 116,
+   "p": 9,
+   "c": 20,
+   "f": 0.4,
+   "fiber": 7.9,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 198 }
+   ],
+   "aliases": [
+    "masoor"
+   ]
+  },
+  {
+   "id": "black-beans",
+   "name": "Black beans, boiled",
+   "cat": "legumes",
+   "kcal": 132,
+   "p": 8.9,
+   "c": 23.7,
+   "f": 0.5,
+   "fiber": 8.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 172 }
+   ]
+  },
+  {
+   "id": "sprouts",
+   "name": "Sprouts salad",
+   "cat": "legumes",
+   "kcal": 97,
+   "p": 7,
+   "c": 15,
+   "f": 1,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bowl", "g": 150 }
+   ],
+   "aliases": [
+    "moong sprouts"
+   ]
+  },
+  {
+   "id": "tofu",
+   "name": "Tofu, firm",
+   "cat": "legumes",
+   "kcal": 144,
+   "p": 17.3,
+   "c": 2.8,
+   "f": 8.7,
+   "fiber": 2.3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "100 g", "g": 100 },
+    { "label": "1/2 block", "g": 200 }
+   ]
+  },
+  {
+   "id": "soya-chunks",
+   "name": "Soya chunks, dry",
+   "cat": "legumes",
+   "kcal": 345,
+   "p": 52,
+   "c": 33,
+   "f": 0.5,
+   "fiber": 13,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "30 g dry", "g": 30 },
+    { "label": "50 g dry", "g": 50 }
+   ],
+   "aliases": [
+    "nutrela",
+    "tvp",
+    "meal maker"
+   ]
+  },
+  {
+   "id": "hummus",
+   "name": "Hummus",
+   "cat": "legumes",
+   "kcal": 166,
+   "p": 7.9,
+   "c": 14.3,
+   "f": 9.6,
+   "fiber": 6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "2 tbsp", "g": 30 },
+    { "label": "1/4 cup", "g": 60 }
+   ]
+  },
+  {
+   "id": "besan-chilla",
+   "name": "Besan chilla",
+   "cat": "legumes",
+   "kcal": 190,
+   "p": 9,
+   "c": 22,
+   "f": 7.5,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 chilla", "g": 80 },
+    { "label": "2 chillas", "g": 160 }
+   ],
+   "aliases": [
+    "gram flour pancake"
+   ]
+  },
+  {
+   "id": "paneer",
+   "name": "Paneer",
+   "cat": "dairy",
+   "kcal": 280,
+   "p": 18,
+   "c": 3.5,
+   "f": 22,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "50 g", "g": 50 },
+    { "label": "100 g", "g": 100 },
+    { "label": "1 cube", "g": 15 }
+   ],
+   "aliases": [
+    "cottage cheese indian"
+   ]
+  },
+  {
+   "id": "paneer-butter-masala",
+   "name": "Paneer butter masala",
+   "cat": "indian",
+   "kcal": 200,
+   "p": 8,
+   "c": 8,
+   "f": 15.5,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "paneer makhani",
+    "shahi paneer"
+   ]
+  },
+  {
+   "id": "palak-paneer",
+   "name": "Palak paneer",
+   "cat": "indian",
+   "kcal": 144,
+   "p": 7.5,
+   "c": 6,
+   "f": 10,
+   "fiber": 2.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "saag paneer"
+   ]
+  },
+  {
+   "id": "butter-chicken",
+   "name": "Butter chicken",
+   "cat": "indian",
+   "kcal": 180,
+   "p": 13,
+   "c": 6,
+   "f": 11.5,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 bowl", "g": 250 }
+   ],
+   "aliases": [
+    "murgh makhani"
+   ]
+  },
+  {
+   "id": "chicken-curry",
+   "name": "Chicken curry",
+   "cat": "indian",
+   "kcal": 150,
+   "p": 14,
+   "c": 4.5,
+   "f": 8.5,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 bowl", "g": 250 }
+   ],
+   "aliases": [
+    "chicken masala"
+   ]
+  },
+  {
+   "id": "chicken-tikka",
+   "name": "Chicken tikka",
+   "cat": "indian",
+   "kcal": 166,
+   "p": 25,
+   "c": 3,
+   "f": 6,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "6 pieces", "g": 150 },
+    { "label": "100 g", "g": 100 }
+   ]
+  },
+  {
+   "id": "tandoori-chicken",
+   "name": "Tandoori chicken (meat)",
+   "cat": "indian",
+   "kcal": 151,
+   "p": 24,
+   "c": 2.5,
+   "f": 5,
+   "fiber": 0.3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 leg", "g": 120 },
+    { "label": "half chicken", "g": 250 }
+   ]
+  },
+  {
+   "id": "chicken-biryani",
+   "name": "Chicken biryani",
+   "cat": "indian",
+   "kcal": 182,
+   "p": 9,
+   "c": 22,
+   "f": 6.5,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 plate", "g": 300 },
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "biryani"
+   ]
+  },
+  {
+   "id": "veg-biryani",
+   "name": "Veg biryani",
+   "cat": "indian",
+   "kcal": 159,
+   "p": 3.5,
+   "c": 25,
+   "f": 5,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 plate", "g": 300 }
+   ]
+  },
+  {
+   "id": "mutton-curry",
+   "name": "Mutton curry",
+   "cat": "indian",
+   "kcal": 202,
+   "p": 15,
+   "c": 4,
+   "f": 14,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "goat curry",
+    "gosht"
+   ]
+  },
+  {
+   "id": "keema",
+   "name": "Keema",
+   "cat": "indian",
+   "kcal": 219,
+   "p": 16,
+   "c": 5,
+   "f": 15,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "mince curry"
+   ]
+  },
+  {
+   "id": "egg-curry",
+   "name": "Egg curry",
+   "cat": "indian",
+   "kcal": 148,
+   "p": 8.5,
+   "c": 5,
+   "f": 10.5,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori (2 eggs)", "g": 150 }
+   ]
+  },
+  {
+   "id": "egg-bhurji",
+   "name": "Egg bhurji",
+   "cat": "indian",
+   "kcal": 182,
+   "p": 11,
+   "c": 3,
+   "f": 14,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "2-egg serving", "g": 130 }
+   ],
+   "aliases": [
+    "scrambled eggs indian"
+   ]
+  },
+  {
+   "id": "fish-curry",
+   "name": "Fish curry",
+   "cat": "indian",
+   "kcal": 122,
+   "p": 13,
+   "c": 4,
+   "f": 6,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ]
+  },
+  {
+   "id": "fish-fry",
+   "name": "Fish fry",
+   "cat": "indian",
+   "kcal": 229,
+   "p": 20,
+   "c": 8,
+   "f": 13,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 piece", "g": 100 }
+   ]
+  },
+  {
+   "id": "mixed-veg",
+   "name": "Mixed veg sabzi",
+   "cat": "indian",
+   "kcal": 91,
+   "p": 2.5,
+   "c": 9,
+   "f": 5,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "sabji",
+    "vegetable curry"
+   ]
+  },
+  {
+   "id": "aloo-gobi",
+   "name": "Aloo gobi",
+   "cat": "indian",
+   "kcal": 103,
+   "p": 2.5,
+   "c": 11,
+   "f": 5.5,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ]
+  },
+  {
+   "id": "aloo-sabzi",
+   "name": "Aloo sabzi",
+   "cat": "indian",
+   "kcal": 122,
+   "p": 2,
+   "c": 15,
+   "f": 6,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "potato curry"
+   ]
+  },
+  {
+   "id": "bhindi",
+   "name": "Bhindi masala",
+   "cat": "indian",
+   "kcal": 113,
+   "p": 2.5,
+   "c": 9,
+   "f": 7.5,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "okra"
+   ]
+  },
+  {
+   "id": "raita",
+   "name": "Raita",
+   "cat": "indian",
+   "kcal": 59,
+   "p": 3,
+   "c": 5,
+   "f": 3,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 100 }
+   ]
+  },
+  {
+   "id": "samosa",
+   "name": "Samosa",
+   "cat": "indian",
+   "kcal": 310,
+   "p": 5,
+   "c": 32,
+   "f": 18,
+   "fiber": 2.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 samosa", "g": 80 }
+   ]
+  },
+  {
+   "id": "pakora",
+   "name": "Pakora / bhaji",
+   "cat": "indian",
+   "kcal": 315,
+   "p": 7,
+   "c": 28,
+   "f": 19.5,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "4 pieces", "g": 80 }
+   ],
+   "aliases": [
+    "pakoda",
+    "bhajji"
+   ]
+  },
+  {
+   "id": "dhokla",
+   "name": "Dhokla",
+   "cat": "indian",
+   "kcal": 160,
+   "p": 6,
+   "c": 25,
+   "f": 4,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "2 pieces", "g": 80 }
+   ]
+  },
+  {
+   "id": "medu-vada",
+   "name": "Medu vada",
+   "cat": "indian",
+   "kcal": 291,
+   "p": 9,
+   "c": 30,
+   "f": 15,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 vada", "g": 50 }
+   ]
+  },
+  {
+   "id": "vada-pav",
+   "name": "Vada pav",
+   "cat": "indian",
+   "kcal": 288,
+   "p": 6,
+   "c": 38,
+   "f": 12.5,
+   "fiber": 2.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 vada pav", "g": 130 }
+   ]
+  },
+  {
+   "id": "pav-bhaji",
+   "name": "Pav bhaji (bhaji only)",
+   "cat": "indian",
+   "kcal": 122,
+   "p": 3,
+   "c": 14,
+   "f": 6,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 plate bhaji", "g": 200 }
+   ]
+  },
+  {
+   "id": "bhatura",
+   "name": "Bhatura",
+   "cat": "indian",
+   "kcal": 331,
+   "p": 7,
+   "c": 42,
+   "f": 15,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bhatura", "g": 80 }
+   ]
+  },
+  {
+   "id": "momos-veg",
+   "name": "Momos, veg (steamed)",
+   "cat": "indian",
+   "kcal": 156,
+   "p": 5,
+   "c": 25,
+   "f": 4,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "6 pieces", "g": 150 }
+   ]
+  },
+  {
+   "id": "momos-chicken",
+   "name": "Momos, chicken (steamed)",
+   "cat": "indian",
+   "kcal": 178,
+   "p": 9,
+   "c": 22,
+   "f": 6,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "6 pieces", "g": 150 }
+   ]
+  },
+  {
+   "id": "hakka-noodles",
+   "name": "Hakka noodles",
+   "cat": "indian",
+   "kcal": 183,
+   "p": 4,
+   "c": 26,
+   "f": 7,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 plate", "g": 250 }
+   ],
+   "aliases": [
+    "chowmein"
+   ]
+  },
+  {
+   "id": "fried-rice",
+   "name": "Fried rice",
+   "cat": "indian",
+   "kcal": 170,
+   "p": 4,
+   "c": 26,
+   "f": 5.5,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 plate", "g": 250 }
+   ]
+  },
+  {
+   "id": "pani-puri",
+   "name": "Pani puri",
+   "cat": "indian",
+   "kcal": 180,
+   "p": 3.5,
+   "c": 30,
+   "f": 5,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "6 puris", "g": 90 }
+   ],
+   "aliases": [
+    "golgappa",
+    "puchka"
+   ]
+  },
+  {
+   "id": "gulab-jamun",
+   "name": "Gulab jamun",
+   "cat": "sweets",
+   "kcal": 326,
+   "p": 4.5,
+   "c": 50,
+   "f": 12,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 piece", "g": 40 }
+   ]
+  },
+  {
+   "id": "rasgulla",
+   "name": "Rasgulla",
+   "cat": "sweets",
+   "kcal": 186,
+   "p": 4,
+   "c": 38,
+   "f": 2,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 piece", "g": 50 }
+   ]
+  },
+  {
+   "id": "jalebi",
+   "name": "Jalebi",
+   "cat": "sweets",
+   "kcal": 383,
+   "p": 2,
+   "c": 60,
+   "f": 15,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "2 pieces", "g": 50 }
+   ]
+  },
+  {
+   "id": "kheer",
+   "name": "Kheer",
+   "cat": "sweets",
+   "kcal": 149,
+   "p": 4,
+   "c": 22,
+   "f": 5,
+   "fiber": 0.3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 }
+   ],
+   "aliases": [
+    "rice pudding",
+    "payasam"
+   ]
+  },
+  {
+   "id": "suji-halwa",
+   "name": "Suji halwa",
+   "cat": "sweets",
+   "kcal": 331,
+   "p": 4,
+   "c": 45,
+   "f": 15,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 100 }
+   ],
+   "aliases": [
+    "sheera"
+   ]
+  },
+  {
+   "id": "chikki",
+   "name": "Peanut chikki",
+   "cat": "sweets",
+   "kcal": 497,
+   "p": 13,
+   "c": 55,
+   "f": 25,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 piece", "g": 25 }
+   ]
+  },
+  {
+   "id": "ladoo",
+   "name": "Besan ladoo",
+   "cat": "sweets",
+   "kcal": 480,
+   "p": 9,
+   "c": 50,
+   "f": 27,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 ladoo", "g": 35 }
+   ],
+   "aliases": [
+    "laddu"
+   ]
+  },
+  {
+   "id": "barfi",
+   "name": "Barfi",
+   "cat": "sweets",
+   "kcal": 420,
+   "p": 9,
+   "c": 55,
+   "f": 18,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 piece", "g": 30 }
+   ],
+   "aliases": [
+    "kaju katli"
+   ]
+  },
+  {
+   "id": "cake",
+   "name": "Cake",
+   "cat": "sweets",
+   "kcal": 373,
+   "p": 5,
+   "c": 50,
+   "f": 17,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 slice", "g": 80 }
+   ]
+  },
+  {
+   "id": "donut",
+   "name": "Donut",
+   "cat": "sweets",
+   "kcal": 449,
+   "p": 5,
+   "c": 51,
+   "f": 25,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 donut", "g": 60 }
+   ],
+   "aliases": [
+    "doughnut"
+   ]
+  },
+  {
+   "id": "cookie",
+   "name": "Chocolate chip cookie",
+   "cat": "sweets",
+   "kcal": 494,
+   "p": 5.5,
+   "c": 64,
+   "f": 24,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cookie", "g": 15 },
+    { "label": "3 cookies", "g": 45 }
+   ],
+   "aliases": [
+    "biscuit"
+   ]
+  },
+  {
+   "id": "ice-cream",
+   "name": "Ice cream, vanilla",
+   "cat": "sweets",
+   "kcal": 209,
+   "p": 3.5,
+   "c": 24,
+   "f": 11,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 scoop", "g": 65 },
+    { "label": "1 cup", "g": 130 }
+   ]
+  },
+  {
+   "id": "dark-chocolate",
+   "name": "Dark chocolate 70%",
+   "cat": "sweets",
+   "kcal": 602,
+   "p": 7.8,
+   "c": 46,
+   "f": 43,
+   "fiber": 11,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 square", "g": 10 },
+    { "label": "1/4 bar", "g": 25 }
+   ]
+  },
+  {
+   "id": "milk-chocolate",
+   "name": "Milk chocolate",
+   "cat": "sweets",
+   "kcal": 536,
+   "p": 7.6,
+   "c": 59,
+   "f": 30,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bar", "g": 40 },
+    { "label": "1 square", "g": 6 }
+   ],
+   "aliases": [
+    "dairy milk"
+   ]
+  },
+  {
+   "id": "chicken-breast",
+   "name": "Chicken breast, cooked",
+   "cat": "protein",
+   "kcal": 165,
+   "p": 31,
+   "c": 0,
+   "f": 3.6,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "100 g", "g": 100 },
+    { "label": "150 g", "g": 150 },
+    { "label": "1 breast", "g": 170 }
+   ],
+   "aliases": [
+    "grilled chicken"
+   ]
+  },
+  {
+   "id": "chicken-breast-raw",
+   "name": "Chicken breast, raw",
+   "cat": "protein",
+   "kcal": 120,
+   "p": 22.5,
+   "c": 0,
+   "f": 2.6,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "100 g", "g": 100 },
+    { "label": "200 g", "g": 200 }
+   ]
+  },
+  {
+   "id": "chicken-thigh",
+   "name": "Chicken thigh, cooked, skinless",
+   "cat": "protein",
+   "kcal": 209,
+   "p": 26,
+   "c": 0,
+   "f": 10.9,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 thigh", "g": 110 },
+    { "label": "100 g", "g": 100 }
+   ]
+  },
+  {
+   "id": "egg",
+   "name": "Egg, whole",
+   "cat": "protein",
+   "kcal": 143,
+   "p": 12.6,
+   "c": 0.7,
+   "f": 9.5,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 egg", "g": 50 },
+    { "label": "2 eggs", "g": 100 },
+    { "label": "3 eggs", "g": 150 }
+   ],
+   "aliases": [
+    "anda",
+    "boiled egg"
+   ]
+  },
+  {
+   "id": "egg-white",
+   "name": "Egg white",
+   "cat": "protein",
+   "kcal": 52,
+   "p": 10.9,
+   "c": 0.7,
+   "f": 0.2,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 white", "g": 33 },
+    { "label": "4 whites", "g": 132 }
+   ]
+  },
+  {
+   "id": "omelette",
+   "name": "Omelette (2 eggs, oil)",
+   "cat": "protein",
+   "kcal": 153,
+   "p": 10.6,
+   "c": 0.6,
+   "f": 12,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 omelette", "g": 120 }
+   ]
+  },
+  {
+   "id": "goat",
+   "name": "Goat / mutton, cooked",
+   "cat": "protein",
+   "kcal": 143,
+   "p": 27,
+   "c": 0,
+   "f": 3,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "100 g", "g": 100 }
+   ]
+  },
+  {
+   "id": "beef-mince",
+   "name": "Beef mince 85% lean, cooked",
+   "cat": "protein",
+   "kcal": 250,
+   "p": 26,
+   "c": 0,
+   "f": 15,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "100 g", "g": 100 }
+   ],
+   "aliases": [
+    "ground beef"
+   ]
+  },
+  {
+   "id": "steak",
+   "name": "Steak, sirloin, cooked",
+   "cat": "protein",
+   "kcal": 206,
+   "p": 29,
+   "c": 0,
+   "f": 9.6,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 steak", "g": 200 },
+    { "label": "100 g", "g": 100 }
+   ],
+   "aliases": [
+    "beef"
+   ]
+  },
+  {
+   "id": "salmon",
+   "name": "Salmon, cooked",
+   "cat": "protein",
+   "kcal": 206,
+   "p": 22,
+   "c": 0,
+   "f": 12.4,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 fillet", "g": 150 },
+    { "label": "100 g", "g": 100 }
+   ]
+  },
+  {
+   "id": "tuna",
+   "name": "Tuna, canned in water",
+   "cat": "protein",
+   "kcal": 116,
+   "p": 25.5,
+   "c": 0,
+   "f": 0.8,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 can drained", "g": 120 }
+   ]
+  },
+  {
+   "id": "prawns",
+   "name": "Prawns, cooked",
+   "cat": "protein",
+   "kcal": 99,
+   "p": 24,
+   "c": 0.2,
+   "f": 0.3,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "100 g", "g": 100 }
+   ],
+   "aliases": [
+    "shrimp"
+   ]
+  },
+  {
+   "id": "white-fish",
+   "name": "White fish / rohu, cooked",
+   "cat": "protein",
+   "kcal": 110,
+   "p": 21,
+   "c": 0,
+   "f": 2.5,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 fillet", "g": 120 },
+    { "label": "100 g", "g": 100 }
+   ],
+   "aliases": [
+    "fish"
+   ]
+  },
+  {
+   "id": "turkey",
+   "name": "Turkey breast",
+   "cat": "protein",
+   "kcal": 134,
+   "p": 30,
+   "c": 0,
+   "f": 1.5,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "100 g", "g": 100 },
+    { "label": "3 slices", "g": 60 }
+   ]
+  },
+  {
+   "id": "ham",
+   "name": "Ham",
+   "cat": "protein",
+   "kcal": 145,
+   "p": 21,
+   "c": 1.5,
+   "f": 6,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "2 slices", "g": 40 }
+   ]
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon, cooked",
+   "cat": "protein",
+   "kcal": 541,
+   "p": 37,
+   "c": 1.4,
+   "f": 42,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 slice", "g": 8 },
+    { "label": "3 slices", "g": 24 }
+   ]
+  },
+  {
+   "id": "sausage",
+   "name": "Sausage, pork",
+   "cat": "protein",
+   "kcal": 303,
+   "p": 13,
+   "c": 2,
+   "f": 27,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 sausage", "g": 50 }
+   ]
+  },
+  {
+   "id": "milk-full",
+   "name": "Milk, full cream",
+   "cat": "dairy",
+   "kcal": 61,
+   "p": 3.2,
+   "c": 4.8,
+   "f": 3.3,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 250 },
+    { "label": "1 cup", "g": 240 },
+    { "label": "splash", "g": 30 }
+   ],
+   "aliases": [
+    "doodh",
+    "whole milk"
+   ]
+  },
+  {
+   "id": "milk-toned",
+   "name": "Milk, toned / 1.5 %",
+   "cat": "dairy",
+   "kcal": 47,
+   "p": 3.4,
+   "c": 4.9,
+   "f": 1.5,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 250 },
+    { "label": "1 cup", "g": 240 }
+   ],
+   "aliases": [
+    "semi skimmed"
+   ]
+  },
+  {
+   "id": "milk-skim",
+   "name": "Milk, skimmed",
+   "cat": "dairy",
+   "kcal": 35,
+   "p": 3.4,
+   "c": 5,
+   "f": 0.1,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 250 },
+    { "label": "1 cup", "g": 240 }
+   ]
+  },
+  {
+   "id": "soy-milk",
+   "name": "Soy milk, unsweetened",
+   "cat": "dairy",
+   "kcal": 40,
+   "p": 3.3,
+   "c": 2,
+   "f": 1.8,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 250 }
+   ]
+  },
+  {
+   "id": "curd",
+   "name": "Curd / dahi, full fat",
+   "cat": "dairy",
+   "kcal": 62,
+   "p": 3.5,
+   "c": 4.7,
+   "f": 3.3,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 katori", "g": 150 },
+    { "label": "1 cup", "g": 245 }
+   ],
+   "aliases": [
+    "yogurt",
+    "dahi"
+   ]
+  },
+  {
+   "id": "greek-yogurt",
+   "name": "Greek yogurt, nonfat",
+   "cat": "dairy",
+   "kcal": 59,
+   "p": 10.3,
+   "c": 3.6,
+   "f": 0.4,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 pot", "g": 170 },
+    { "label": "1 cup", "g": 245 }
+   ],
+   "aliases": [
+    "hung curd"
+   ]
+  },
+  {
+   "id": "greek-yogurt-full",
+   "name": "Greek yogurt, full fat",
+   "cat": "dairy",
+   "kcal": 97,
+   "p": 9,
+   "c": 4,
+   "f": 5,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 pot", "g": 170 }
+   ]
+  },
+  {
+   "id": "cottage-cheese",
+   "name": "Cottage cheese, low fat",
+   "cat": "dairy",
+   "kcal": 69,
+   "p": 12.4,
+   "c": 2.7,
+   "f": 1,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1/2 cup", "g": 113 }
+   ]
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar cheese",
+   "cat": "dairy",
+   "kcal": 402,
+   "p": 25,
+   "c": 1.3,
+   "f": 33,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 slice", "g": 20 },
+    { "label": "30 g", "g": 30 }
+   ],
+   "aliases": [
+    "cheese"
+   ]
+  },
+  {
+   "id": "mozzarella",
+   "name": "Mozzarella",
+   "cat": "dairy",
+   "kcal": 277,
+   "p": 28,
+   "c": 3,
+   "f": 17,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "30 g", "g": 30 },
+    { "label": "1 cup grated", "g": 110 }
+   ]
+  },
+  {
+   "id": "cream-cheese",
+   "name": "Cream cheese",
+   "cat": "dairy",
+   "kcal": 346,
+   "p": 6,
+   "c": 4,
+   "f": 34,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 15 }
+   ]
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "cat": "fats",
+   "kcal": 733,
+   "p": 0.9,
+   "c": 0.1,
+   "f": 81,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tsp", "g": 5 },
+    { "label": "1 tbsp", "g": 14 }
+   ],
+   "aliases": [
+    "makhan"
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee",
+   "cat": "fats",
+   "kcal": 900,
+   "p": 0,
+   "c": 0,
+   "f": 100,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tsp", "g": 5 },
+    { "label": "1 tbsp", "g": 14 }
+   ]
+  },
+  {
+   "id": "olive-oil",
+   "name": "Olive oil",
+   "cat": "fats",
+   "kcal": 884,
+   "p": 0,
+   "c": 0,
+   "f": 100,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tsp", "g": 5 },
+    { "label": "1 tbsp", "g": 14 }
+   ]
+  },
+  {
+   "id": "cooking-oil",
+   "name": "Cooking oil (vegetable)",
+   "cat": "fats",
+   "kcal": 884,
+   "p": 0,
+   "c": 0,
+   "f": 100,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tsp", "g": 5 },
+    { "label": "1 tbsp", "g": 14 }
+   ],
+   "aliases": [
+    "sunflower oil",
+    "mustard oil"
+   ]
+  },
+  {
+   "id": "coconut-oil",
+   "name": "Coconut oil",
+   "cat": "fats",
+   "kcal": 892,
+   "p": 0,
+   "c": 0,
+   "f": 99,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tsp", "g": 5 },
+    { "label": "1 tbsp", "g": 14 }
+   ]
+  },
+  {
+   "id": "mayonnaise",
+   "name": "Mayonnaise",
+   "cat": "fats",
+   "kcal": 681,
+   "p": 1,
+   "c": 0.6,
+   "f": 75,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 14 }
+   ]
+  },
+  {
+   "id": "ketchup",
+   "name": "Ketchup",
+   "cat": "fats",
+   "kcal": 112,
+   "p": 1,
+   "c": 27,
+   "f": 0.1,
+   "fiber": 0.3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 17 }
+   ]
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "cat": "fats",
+   "kcal": 304,
+   "p": 0.3,
+   "c": 82,
+   "f": 0,
+   "fiber": 0.2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tsp", "g": 7 },
+    { "label": "1 tbsp", "g": 21 }
+   ]
+  },
+  {
+   "id": "sugar",
+   "name": "Sugar",
+   "cat": "fats",
+   "kcal": 387,
+   "p": 0,
+   "c": 100,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tsp", "g": 4 },
+    { "label": "1 tbsp", "g": 12 }
+   ],
+   "aliases": [
+    "cheeni"
+   ]
+  },
+  {
+   "id": "jam",
+   "name": "Jam",
+   "cat": "fats",
+   "kcal": 278,
+   "p": 0.4,
+   "c": 69,
+   "f": 0.1,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 20 }
+   ]
+  },
+  {
+   "id": "coconut-chutney",
+   "name": "Coconut chutney",
+   "cat": "fats",
+   "kcal": 213,
+   "p": 2.5,
+   "c": 8,
+   "f": 19,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "2 tbsp", "g": 30 }
+   ]
+  },
+  {
+   "id": "green-chutney",
+   "name": "Green chutney",
+   "cat": "fats",
+   "kcal": 60,
+   "p": 2,
+   "c": 8,
+   "f": 2.5,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 15 }
+   ],
+   "aliases": [
+    "mint chutney",
+    "pudina"
+   ]
+  },
+  {
+   "id": "pickle",
+   "name": "Pickle (achar)",
+   "cat": "fats",
+   "kcal": 181,
+   "p": 1,
+   "c": 6,
+   "f": 17,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 15 }
+   ],
+   "aliases": [
+    "achaar"
+   ]
+  },
+  {
+   "id": "whey",
+   "name": "Whey protein powder",
+   "cat": "supplements",
+   "kcal": 398,
+   "p": 78,
+   "c": 8,
+   "f": 6,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 scoop", "g": 30 },
+    { "label": "2 scoops", "g": 60 }
+   ],
+   "aliases": [
+    "protein powder"
+   ]
+  },
+  {
+   "id": "plant-protein",
+   "name": "Plant protein powder",
+   "cat": "supplements",
+   "kcal": 386,
+   "p": 75,
+   "c": 8,
+   "f": 6,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 scoop", "g": 30 }
+   ]
+  },
+  {
+   "id": "mass-gainer",
+   "name": "Mass gainer",
+   "cat": "supplements",
+   "kcal": 387,
+   "p": 15,
+   "c": 75,
+   "f": 3,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 serving", "g": 100 }
+   ]
+  },
+  {
+   "id": "creatine",
+   "name": "Creatine monohydrate",
+   "cat": "supplements",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 scoop", "g": 5 }
+   ]
+  },
+  {
+   "id": "protein-bar",
+   "name": "Protein bar",
+   "cat": "supplements",
+   "kcal": 380,
+   "p": 33,
+   "c": 35,
+   "f": 12,
+   "fiber": 5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bar", "g": 60 }
+   ]
+  },
+  {
+   "id": "protein-shake",
+   "name": "Protein shake, ready to drink",
+   "cat": "supplements",
+   "kcal": 61,
+   "p": 10,
+   "c": 3,
+   "f": 1,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 bottle", "g": 330 }
+   ]
+  },
+  {
+   "id": "spinach",
+   "name": "Spinach",
+   "cat": "veg",
+   "kcal": 23,
+   "p": 2.9,
+   "c": 3.6,
+   "f": 0.4,
+   "fiber": 2.2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup raw", "g": 30 },
+    { "label": "1 katori cooked", "g": 150 }
+   ],
+   "aliases": [
+    "palak"
+   ]
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "cat": "veg",
+   "kcal": 34,
+   "p": 2.8,
+   "c": 6.6,
+   "f": 0.4,
+   "fiber": 2.6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 90 }
+   ]
+  },
+  {
+   "id": "tomato",
+   "name": "Tomato",
+   "cat": "veg",
+   "kcal": 18,
+   "p": 0.9,
+   "c": 3.9,
+   "f": 0.2,
+   "fiber": 1.2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 medium", "g": 120 }
+   ],
+   "aliases": [
+    "tamatar"
+   ]
+  },
+  {
+   "id": "onion",
+   "name": "Onion",
+   "cat": "veg",
+   "kcal": 42,
+   "p": 1.1,
+   "c": 9.3,
+   "f": 0.1,
+   "fiber": 1.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 medium", "g": 110 }
+   ],
+   "aliases": [
+    "pyaz"
+   ]
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "cat": "veg",
+   "kcal": 15,
+   "p": 0.7,
+   "c": 3.6,
+   "f": 0.1,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 120 },
+    { "label": "1 whole", "g": 300 }
+   ],
+   "aliases": [
+    "kheera"
+   ]
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "cat": "veg",
+   "kcal": 44,
+   "p": 0.9,
+   "c": 9.6,
+   "f": 0.2,
+   "fiber": 2.8,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 medium", "g": 60 }
+   ],
+   "aliases": [
+    "gajar"
+   ]
+  },
+  {
+   "id": "salad",
+   "name": "Green salad",
+   "cat": "veg",
+   "kcal": 17,
+   "p": 1.2,
+   "c": 3.3,
+   "f": 0.2,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bowl", "g": 100 }
+   ]
+  },
+  {
+   "id": "bell-pepper",
+   "name": "Bell pepper",
+   "cat": "veg",
+   "kcal": 26,
+   "p": 1,
+   "c": 6,
+   "f": 0.3,
+   "fiber": 2.1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 medium", "g": 120 }
+   ],
+   "aliases": [
+    "capsicum"
+   ]
+  },
+  {
+   "id": "cauliflower",
+   "name": "Cauliflower",
+   "cat": "veg",
+   "kcal": 25,
+   "p": 1.9,
+   "c": 5,
+   "f": 0.3,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 100 }
+   ],
+   "aliases": [
+    "gobi"
+   ]
+  },
+  {
+   "id": "mushrooms",
+   "name": "Mushrooms",
+   "cat": "veg",
+   "kcal": 22,
+   "p": 3.1,
+   "c": 3.3,
+   "f": 0.3,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 70 }
+   ]
+  },
+  {
+   "id": "peas",
+   "name": "Green peas",
+   "cat": "veg",
+   "kcal": 83,
+   "p": 5.4,
+   "c": 14.5,
+   "f": 0.4,
+   "fiber": 5.1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1/2 cup", "g": 80 }
+   ],
+   "aliases": [
+    "matar"
+   ]
+  },
+  {
+   "id": "corn",
+   "name": "Sweet corn",
+   "cat": "veg",
+   "kcal": 101,
+   "p": 3.3,
+   "c": 19,
+   "f": 1.4,
+   "fiber": 2.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cob", "g": 100 },
+    { "label": "1/2 cup", "g": 80 }
+   ],
+   "aliases": [
+    "bhutta"
+   ]
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "cat": "veg",
+   "kcal": 174,
+   "p": 2,
+   "c": 8.5,
+   "f": 14.7,
+   "fiber": 6.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1/2 avocado", "g": 70 }
+   ]
+  },
+  {
+   "id": "beans-green",
+   "name": "Green beans",
+   "cat": "veg",
+   "kcal": 31,
+   "p": 1.8,
+   "c": 7,
+   "f": 0.2,
+   "fiber": 2.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 100 }
+   ],
+   "aliases": [
+    "french beans"
+   ]
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "cat": "veg",
+   "kcal": 25,
+   "p": 1.3,
+   "c": 5.8,
+   "f": 0.1,
+   "fiber": 2.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 90 }
+   ],
+   "aliases": [
+    "patta gobi"
+   ]
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "cat": "fruit",
+   "kcal": 89,
+   "p": 1.1,
+   "c": 22.8,
+   "f": 0.3,
+   "fiber": 2.6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 medium", "g": 118 },
+    { "label": "1 small", "g": 90 }
+   ],
+   "aliases": [
+    "kela"
+   ]
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "cat": "fruit",
+   "kcal": 52,
+   "p": 0.3,
+   "c": 13.8,
+   "f": 0.2,
+   "fiber": 2.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 medium", "g": 180 }
+   ],
+   "aliases": [
+    "seb"
+   ]
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "cat": "fruit",
+   "kcal": 47,
+   "p": 0.9,
+   "c": 11.8,
+   "f": 0.1,
+   "fiber": 2.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 orange", "g": 130 }
+   ],
+   "aliases": [
+    "santra"
+   ]
+  },
+  {
+   "id": "mango",
+   "name": "Mango",
+   "cat": "fruit",
+   "kcal": 60,
+   "p": 0.8,
+   "c": 15,
+   "f": 0.4,
+   "fiber": 1.6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 165 },
+    { "label": "1 mango", "g": 200 }
+   ],
+   "aliases": [
+    "aam"
+   ]
+  },
+  {
+   "id": "grapes",
+   "name": "Grapes",
+   "cat": "fruit",
+   "kcal": 69,
+   "p": 0.7,
+   "c": 18,
+   "f": 0.2,
+   "fiber": 0.9,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 150 }
+   ],
+   "aliases": [
+    "angoor"
+   ]
+  },
+  {
+   "id": "papaya",
+   "name": "Papaya",
+   "cat": "fruit",
+   "kcal": 43,
+   "p": 0.5,
+   "c": 10.8,
+   "f": 0.3,
+   "fiber": 1.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 145 }
+   ],
+   "aliases": [
+    "papita"
+   ]
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "cat": "fruit",
+   "kcal": 30,
+   "p": 0.6,
+   "c": 7.6,
+   "f": 0.2,
+   "fiber": 0.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 150 },
+    { "label": "1 slice", "g": 280 }
+   ],
+   "aliases": [
+    "tarbooz"
+   ]
+  },
+  {
+   "id": "strawberries",
+   "name": "Strawberries",
+   "cat": "fruit",
+   "kcal": 32,
+   "p": 0.7,
+   "c": 7.7,
+   "f": 0.3,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 150 }
+   ]
+  },
+  {
+   "id": "blueberries",
+   "name": "Blueberries",
+   "cat": "fruit",
+   "kcal": 57,
+   "p": 0.7,
+   "c": 14.5,
+   "f": 0.3,
+   "fiber": 2.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 150 }
+   ]
+  },
+  {
+   "id": "pomegranate",
+   "name": "Pomegranate",
+   "cat": "fruit",
+   "kcal": 83,
+   "p": 1.7,
+   "c": 18.7,
+   "f": 1.2,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup seeds", "g": 175 }
+   ],
+   "aliases": [
+    "anar"
+   ]
+  },
+  {
+   "id": "guava",
+   "name": "Guava",
+   "cat": "fruit",
+   "kcal": 68,
+   "p": 2.6,
+   "c": 14.3,
+   "f": 1,
+   "fiber": 5.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 guava", "g": 100 }
+   ],
+   "aliases": [
+    "amrood"
+   ]
+  },
+  {
+   "id": "pineapple",
+   "name": "Pineapple",
+   "cat": "fruit",
+   "kcal": 50,
+   "p": 0.5,
+   "c": 13,
+   "f": 0.1,
+   "fiber": 1.4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 165 }
+   ]
+  },
+  {
+   "id": "pear",
+   "name": "Pear",
+   "cat": "fruit",
+   "kcal": 57,
+   "p": 0.4,
+   "c": 15,
+   "f": 0.1,
+   "fiber": 3.1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 medium", "g": 180 }
+   ]
+  },
+  {
+   "id": "dates",
+   "name": "Dates",
+   "cat": "fruit",
+   "kcal": 282,
+   "p": 2.5,
+   "c": 75,
+   "f": 0.4,
+   "fiber": 8,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 date", "g": 8 },
+    { "label": "3 dates", "g": 24 },
+    { "label": "1 medjool", "g": 24 }
+   ],
+   "aliases": [
+    "khajur"
+   ]
+  },
+  {
+   "id": "raisins",
+   "name": "Raisins",
+   "cat": "fruit",
+   "kcal": 299,
+   "p": 3.1,
+   "c": 79,
+   "f": 0.5,
+   "fiber": 3.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 10 },
+    { "label": "small box", "g": 40 }
+   ],
+   "aliases": [
+    "kishmish"
+   ]
+  },
+  {
+   "id": "almonds",
+   "name": "Almonds",
+   "cat": "nuts",
+   "kcal": 579,
+   "p": 21,
+   "c": 21.6,
+   "f": 49.9,
+   "fiber": 12.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "10 almonds", "g": 12 },
+    { "label": "1 handful", "g": 28 }
+   ],
+   "aliases": [
+    "badam"
+   ]
+  },
+  {
+   "id": "peanuts",
+   "name": "Peanuts, roasted",
+   "cat": "nuts",
+   "kcal": 585,
+   "p": 24,
+   "c": 21,
+   "f": 50,
+   "fiber": 8.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 handful", "g": 28 },
+    { "label": "1/4 cup", "g": 36 }
+   ],
+   "aliases": [
+    "moongphali"
+   ]
+  },
+  {
+   "id": "peanut-butter",
+   "name": "Peanut butter",
+   "cat": "nuts",
+   "kcal": 588,
+   "p": 25,
+   "c": 20,
+   "f": 50,
+   "fiber": 6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 16 },
+    { "label": "2 tbsp", "g": 32 }
+   ]
+  },
+  {
+   "id": "cashews",
+   "name": "Cashews",
+   "cat": "nuts",
+   "kcal": 553,
+   "p": 18,
+   "c": 30,
+   "f": 44,
+   "fiber": 3.3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "10 cashews", "g": 15 },
+    { "label": "1 handful", "g": 28 }
+   ],
+   "aliases": [
+    "kaju"
+   ]
+  },
+  {
+   "id": "walnuts",
+   "name": "Walnuts",
+   "cat": "nuts",
+   "kcal": 654,
+   "p": 15,
+   "c": 14,
+   "f": 65,
+   "fiber": 6.7,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "5 halves", "g": 10 },
+    { "label": "1 handful", "g": 28 }
+   ],
+   "aliases": [
+    "akhrot"
+   ]
+  },
+  {
+   "id": "chia",
+   "name": "Chia seeds",
+   "cat": "nuts",
+   "kcal": 486,
+   "p": 17,
+   "c": 42,
+   "f": 31,
+   "fiber": 34,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 12 }
+   ]
+  },
+  {
+   "id": "flax",
+   "name": "Flax seeds",
+   "cat": "nuts",
+   "kcal": 534,
+   "p": 18,
+   "c": 29,
+   "f": 42,
+   "fiber": 27,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 10 }
+   ],
+   "aliases": [
+    "alsi"
+   ]
+  },
+  {
+   "id": "pumpkin-seeds",
+   "name": "Pumpkin seeds",
+   "cat": "nuts",
+   "kcal": 559,
+   "p": 30,
+   "c": 11,
+   "f": 49,
+   "fiber": 6,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 tbsp", "g": 10 },
+    { "label": "1 handful", "g": 28 }
+   ]
+  },
+  {
+   "id": "makhana",
+   "name": "Makhana (fox nuts), roasted",
+   "cat": "nuts",
+   "kcal": 347,
+   "p": 9.7,
+   "c": 77,
+   "f": 0.1,
+   "fiber": 14,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bowl", "g": 25 }
+   ],
+   "aliases": [
+    "lotus seeds"
+   ]
+  },
+  {
+   "id": "trail-mix",
+   "name": "Trail mix",
+   "cat": "nuts",
+   "kcal": 462,
+   "p": 14,
+   "c": 45,
+   "f": 29,
+   "fiber": 5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 handful", "g": 30 }
+   ]
+  },
+  {
+   "id": "chips",
+   "name": "Potato chips",
+   "cat": "snacks",
+   "kcal": 536,
+   "p": 7,
+   "c": 53,
+   "f": 34.6,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "small pack", "g": 28 },
+    { "label": "pack", "g": 52 }
+   ],
+   "aliases": [
+    "crisps",
+    "lays"
+   ]
+  },
+  {
+   "id": "namkeen",
+   "name": "Namkeen / bhujia",
+   "cat": "snacks",
+   "kcal": 550,
+   "p": 12,
+   "c": 40,
+   "f": 38,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bowl", "g": 30 }
+   ],
+   "aliases": [
+    "mixture",
+    "chivda"
+   ]
+  },
+  {
+   "id": "marie-biscuit",
+   "name": "Marie biscuit",
+   "cat": "snacks",
+   "kcal": 436,
+   "p": 7,
+   "c": 75,
+   "f": 12,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 biscuit", "g": 7 },
+    { "label": "4 biscuits", "g": 28 }
+   ]
+  },
+  {
+   "id": "digestive",
+   "name": "Digestive biscuit",
+   "cat": "snacks",
+   "kcal": 473,
+   "p": 7,
+   "c": 64,
+   "f": 21,
+   "fiber": 3.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 biscuit", "g": 15 },
+    { "label": "2 biscuits", "g": 30 }
+   ]
+  },
+  {
+   "id": "popcorn",
+   "name": "Popcorn, air-popped",
+   "cat": "snacks",
+   "kcal": 387,
+   "p": 13,
+   "c": 78,
+   "f": 4.5,
+   "fiber": 14.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cup", "g": 8 },
+    { "label": "1 bowl", "g": 25 }
+   ]
+  },
+  {
+   "id": "granola-bar",
+   "name": "Granola bar",
+   "cat": "snacks",
+   "kcal": 463,
+   "p": 8,
+   "c": 65,
+   "f": 19,
+   "fiber": 4,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bar", "g": 40 }
+   ]
+  },
+  {
+   "id": "rice-cake",
+   "name": "Rice cake",
+   "cat": "snacks",
+   "kcal": 387,
+   "p": 8,
+   "c": 82,
+   "f": 2.8,
+   "fiber": 4.2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 cake", "g": 9 },
+    { "label": "2 cakes", "g": 18 }
+   ]
+  },
+  {
+   "id": "pizza",
+   "name": "Pizza, margherita",
+   "cat": "fastfood",
+   "kcal": 250,
+   "p": 11,
+   "c": 30,
+   "f": 9.5,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 slice", "g": 107 },
+    { "label": "2 slices", "g": 214 }
+   ]
+  },
+  {
+   "id": "pizza-pepperoni",
+   "name": "Pizza, pepperoni",
+   "cat": "fastfood",
+   "kcal": 290,
+   "p": 12.5,
+   "c": 30,
+   "f": 13,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 slice", "g": 110 }
+   ]
+  },
+  {
+   "id": "burger",
+   "name": "Burger, beef",
+   "cat": "fastfood",
+   "kcal": 254,
+   "p": 13,
+   "c": 28,
+   "f": 10,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 burger", "g": 150 }
+   ]
+  },
+  {
+   "id": "chicken-burger",
+   "name": "Burger, chicken",
+   "cat": "fastfood",
+   "kcal": 249,
+   "p": 12.5,
+   "c": 25,
+   "f": 11,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 burger", "g": 180 }
+   ]
+  },
+  {
+   "id": "fries",
+   "name": "French fries",
+   "cat": "fastfood",
+   "kcal": 312,
+   "p": 3.4,
+   "c": 41,
+   "f": 15,
+   "fiber": 3.8,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "small", "g": 71 },
+    { "label": "medium", "g": 117 },
+    { "label": "large", "g": 154 }
+   ],
+   "aliases": [
+    "chips"
+   ]
+  },
+  {
+   "id": "fried-chicken",
+   "name": "Fried chicken",
+   "cat": "fastfood",
+   "kcal": 260,
+   "p": 20,
+   "c": 9,
+   "f": 16,
+   "fiber": 0.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 piece", "g": 120 }
+   ]
+  },
+  {
+   "id": "sandwich-veg",
+   "name": "Sandwich, veg",
+   "cat": "fastfood",
+   "kcal": 199,
+   "p": 6,
+   "c": 28,
+   "f": 7,
+   "fiber": 2.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 sandwich", "g": 150 }
+   ]
+  },
+  {
+   "id": "sandwich-chicken",
+   "name": "Sandwich, chicken",
+   "cat": "fastfood",
+   "kcal": 221,
+   "p": 13,
+   "c": 22,
+   "f": 9,
+   "fiber": 2,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 sandwich", "g": 180 }
+   ]
+  },
+  {
+   "id": "burrito",
+   "name": "Burrito, chicken",
+   "cat": "fastfood",
+   "kcal": 191,
+   "p": 10,
+   "c": 22,
+   "f": 7,
+   "fiber": 3,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 burrito", "g": 300 }
+   ]
+  },
+  {
+   "id": "wrap-shawarma",
+   "name": "Shawarma / chicken wrap",
+   "cat": "fastfood",
+   "kcal": 230,
+   "p": 13,
+   "c": 22,
+   "f": 10,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 roll", "g": 250 }
+   ],
+   "aliases": [
+    "kathi roll",
+    "frankie"
+   ]
+  },
+  {
+   "id": "sushi",
+   "name": "Sushi roll",
+   "cat": "fastfood",
+   "kcal": 146,
+   "p": 6,
+   "c": 25,
+   "f": 2.5,
+   "fiber": 1,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "6 pieces", "g": 150 }
+   ]
+  },
+  {
+   "id": "caesar-salad",
+   "name": "Caesar salad with chicken",
+   "cat": "fastfood",
+   "kcal": 132,
+   "p": 10,
+   "c": 5,
+   "f": 8,
+   "fiber": 1.5,
+   "per": 100,
+   "unit": "g",
+   "servings": [
+    { "label": "1 bowl", "g": 250 }
+   ]
+  },
+  {
+   "id": "soup-tomato",
+   "name": "Tomato soup",
+   "cat": "fastfood",
+   "kcal": 40,
+   "p": 1,
+   "c": 7,
+   "f": 1,
+   "fiber": 1,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 bowl", "g": 250 }
+   ]
+  },
+  {
+   "id": "chai",
+   "name": "Masala chai (milk, sugar)",
+   "cat": "drinks",
+   "kcal": 50,
+   "p": 1.5,
+   "c": 7.5,
+   "f": 1.5,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 cup", "g": 150 },
+    { "label": "1 mug", "g": 250 }
+   ],
+   "aliases": [
+    "tea",
+    "cha"
+   ]
+  },
+  {
+   "id": "coffee-black",
+   "name": "Coffee, black",
+   "cat": "drinks",
+   "kcal": 2,
+   "p": 0.3,
+   "c": 0,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 cup", "g": 240 }
+   ]
+  },
+  {
+   "id": "latte",
+   "name": "Latte (whole milk)",
+   "cat": "drinks",
+   "kcal": 57,
+   "p": 3,
+   "c": 4.5,
+   "f": 3,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "small", "g": 240 },
+    { "label": "medium", "g": 350 },
+    { "label": "large", "g": 470 }
+   ],
+   "aliases": [
+    "cappuccino",
+    "coffee with milk"
+   ]
+  },
+  {
+   "id": "filter-coffee",
+   "name": "Filter coffee (milk, sugar)",
+   "cat": "drinks",
+   "kcal": 60,
+   "p": 1.8,
+   "c": 8.5,
+   "f": 2,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 tumbler", "g": 150 }
+   ]
+  },
+  {
+   "id": "tea-plain",
+   "name": "Tea / green tea, no sugar",
+   "cat": "drinks",
+   "kcal": 1,
+   "p": 0,
+   "c": 0.2,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 cup", "g": 240 }
+   ],
+   "aliases": [
+    "green tea"
+   ]
+  },
+  {
+   "id": "cola",
+   "name": "Cola / soft drink",
+   "cat": "drinks",
+   "kcal": 42,
+   "p": 0,
+   "c": 10.6,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 can", "g": 330 },
+    { "label": "1 glass", "g": 250 }
+   ],
+   "aliases": [
+    "coke",
+    "pepsi",
+    "soda"
+   ]
+  },
+  {
+   "id": "diet-cola",
+   "name": "Diet soft drink",
+   "cat": "drinks",
+   "kcal": 1,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 can", "g": 330 }
+   ],
+   "aliases": [
+    "zero"
+   ]
+  },
+  {
+   "id": "orange-juice",
+   "name": "Orange juice",
+   "cat": "drinks",
+   "kcal": 46,
+   "p": 0.7,
+   "c": 10.4,
+   "f": 0.2,
+   "fiber": 0.2,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 250 }
+   ]
+  },
+  {
+   "id": "sugarcane-juice",
+   "name": "Sugarcane juice",
+   "cat": "drinks",
+   "kcal": 72,
+   "p": 0.2,
+   "c": 18,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 250 }
+   ],
+   "aliases": [
+    "ganne ka ras"
+   ]
+  },
+  {
+   "id": "coconut-water",
+   "name": "Coconut water",
+   "cat": "drinks",
+   "kcal": 19,
+   "p": 0.7,
+   "c": 3.7,
+   "f": 0.2,
+   "fiber": 1.1,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 coconut", "g": 300 },
+    { "label": "1 glass", "g": 250 }
+   ],
+   "aliases": [
+    "nariyal pani"
+   ]
+  },
+  {
+   "id": "lassi",
+   "name": "Lassi, sweet",
+   "cat": "drinks",
+   "kcal": 90,
+   "p": 3,
+   "c": 14,
+   "f": 2.5,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 250 }
+   ]
+  },
+  {
+   "id": "chaas",
+   "name": "Buttermilk / chaas",
+   "cat": "drinks",
+   "kcal": 25,
+   "p": 1.5,
+   "c": 2.5,
+   "f": 1,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 250 }
+   ],
+   "aliases": [
+    "mattha",
+    "buttermilk"
+   ]
+  },
+  {
+   "id": "smoothie",
+   "name": "Fruit smoothie",
+   "cat": "drinks",
+   "kcal": 63,
+   "p": 1,
+   "c": 14,
+   "f": 0.3,
+   "fiber": 1.2,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 300 }
+   ]
+  },
+  {
+   "id": "energy-drink",
+   "name": "Energy drink",
+   "cat": "drinks",
+   "kcal": 45,
+   "p": 0,
+   "c": 11,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 can", "g": 250 }
+   ]
+  },
+  {
+   "id": "beer",
+   "name": "Beer",
+   "cat": "drinks",
+   "kcal": 43,
+   "p": 0.5,
+   "c": 3.6,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 bottle", "g": 330 },
+    { "label": "1 pint", "g": 500 }
+   ],
+   "tags": [
+    "alcohol"
+   ]
+  },
+  {
+   "id": "wine",
+   "name": "Wine",
+   "cat": "drinks",
+   "kcal": 85,
+   "p": 0.1,
+   "c": 2.6,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 glass", "g": 150 }
+   ],
+   "tags": [
+    "alcohol"
+   ]
+  },
+  {
+   "id": "spirits",
+   "name": "Whisky / vodka / rum",
+   "cat": "drinks",
+   "kcal": 231,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "fiber": 0,
+   "per": 100,
+   "unit": "ml",
+   "servings": [
+    { "label": "1 peg", "g": 30 },
+    { "label": "large peg", "g": 60 },
+    { "label": "1 shot", "g": 30 }
+   ],
+   "aliases": [
+    "whiskey",
+    "vodka",
+    "rum",
+    "gin"
+   ],
+   "tags": [
+    "alcohol"
+   ]
+  }
+ ]
+}

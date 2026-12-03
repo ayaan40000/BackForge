@@ -1,24 +1,30 @@
-// Progress: Overview · Health · Body · Posture.
-import { html, useState } from '../../vendor/htm-preact.mjs';
+// Progress: Week · Trends · Body · Posture · Health.
+import { html, useState, useEffect } from '../../vendor/htm-preact.mjs';
 import { HelpFor } from './learn.js';
 import { Icon } from '../ui/icons.js';
-import { Seg, LineChart, Bars, fmtNum } from '../ui/kit.js';
-import { state, importHealth } from '../store.js';
+import { Seg, LineChart, Bars, fmtNum, Ring } from '../ui/kit.js';
+import { state, importHealth, update } from '../store.js';
+import { weekScore } from '../engine/daily.js';
+import { coach } from '../engine/nutrition.js';
+import { metricHistory, change, METRIC } from '../engine/landmarks.js';
+import { WeighIn } from './food.js';
+import { GradeTag } from './measure.js';
+import * as media from '../media.js';
 import { ctx, series, dayLabels, mean, sd, insights, healthDays, lib, hasHealth } from '../data.js';
 import { gate, weeklySessions, exerciseResponse, streak } from '../engine/progress.js';
 import { dayStr, addDays, daysBetween, weekday } from '../engine/dates.js';
 import { route, go } from '../router.js';
 
 export function Progress() {
-  const seg = route().parts[1] || 'overview';
-  return html`<header class="screen-head"><div><div class="sub">Pain, consistency, health</div><h1>Progress</h1></div><${HelpFor} screen="progress" /></header>
-  <div style="position:sticky;top:8px;z-index:4;margin-bottom:16px"><${Seg} label="Progress sections" value=${seg} onChange=${v => go('/progress/' + v, { replace: true })} options=${[['overview', 'Overview'], ['health', 'Health'], ['body', 'Body'], ['posture', 'Posture']]} /></div>
-  ${seg === 'overview' ? html`<${Overview} />` : seg === 'health' ? html`<${Health} />` : seg === 'body' ? html`<${Body} />` : html`<${Posture} />`}`;
+  const seg = route().parts[1] || 'week';
+  return html`<header class="screen-head"><div><div class="sub">Training, body, posture, health</div><h1>Progress</h1></div><${HelpFor} screen="progress" /></header>
+  <div style="position:sticky;top:8px;z-index:4;margin-bottom:16px"><${Seg} fit label="Progress sections" value=${seg} onChange=${v => go('/progress/' + v, { replace: true })} options=${[['week', 'Week'], ['overview', 'Trends'], ['body', 'Body'], ['posture', 'Posture'], ['health', 'Health']]} /></div>
+  ${seg === 'week' ? html`<${Week} />` : seg === 'overview' ? html`<${Overview} />` : seg === 'health' ? html`<${Health} />` : seg === 'body' ? html`<${Body} />` : html`<${Posture} />`}`;
 }
 
 function Heatmap() {
   const S = state(), byDay = {};
-  for (const l of S.log) byDay[l.date] = Math.max(byDay[l.date] || 0, l.kind === 'micro' || l.kind === 'repair' ? 1 : (l.mins || 20) >= 30 ? 3 : 2);
+  for (const l of S.log) byDay[l.date] = Math.max(byDay[l.date] || 0, l.kind === 'micro' || l.kind === 'repair' || l.kind === 'winddown' ? 1 : (l.mins || 20) >= 30 ? 3 : 2);
   const weeks = 17, t = dayStr(), start = addDays(t, -weekday(t) - (weeks - 1) * 7);
   const cells = Array.from({ length: weeks * 7 }, (_, i) => { const d = addDays(start, i); return d > t ? null : { d, l: byDay[d] || 0 }; });
   const active = Object.keys(byDay).filter(d => daysBetween(d, t) < weeks * 7).length;
@@ -86,22 +92,71 @@ function Health() {
 }
 
 function Body() {
-  const S = state(), N = 120;
-  const w = series('weightKg', N), wl = dayLabels(N);
-  let e = null; const ewma = w.map(v => (v == null ? e : (e = e == null ? v : e * 0.85 + v * 0.15)));
-  const kcalIn = series('caloriesIn', 28), kcalOut = series('caloriesOut', 28);
-  const bal = kcalIn.map((v, i) => (v != null && kcalOut[i] != null ? kcalOut[i] - v : null));
+  const S = state(), N = 120, today = dayStr(), c = coach(S, today);
+  const days = Array.from({ length: N }, (_, i) => addDays(today, i - N + 1)), by = Object.fromEntries(c.series.map(x => [x.date, x]));
+  const scale = days.map(d => by[d]?.scale ?? null), trend = days.map(d => by[d]?.trend ?? null), wl = dayLabels(N);
+  const first = c.series.find(x => x.scale != null), now = c.series.at(-1);
+  const D = 42, dl = dayLabels(D), dd = days.slice(-D);
+  const expBy = Object.fromEntries(c.exp.series.map(x => [x.date, x.tdee]));
+  const eaten = dd.map(d => (c.intake[d]?.complete ? c.intake[d].kcal : null)), burn = dd.map(d => expBy[d] ?? null);
   const waist = (S.waist || []).slice(-16);
-  const prot = Array.from({ length: 28 }, (_, i) => S.protein?.[addDays(dayStr(), i - 27)] ?? null);
-  const floor = S.bodyweightKg ? Math.round(S.bodyweightKg * 1.6) : null;
-  const first = w.find(v => v != null), last = [...w].reverse().find(v => v != null);
+  const [wcm, setW] = useState('');
+  const prot = Array.from({ length: 28 }, (_, i) => { const d = addDays(today, i - 27); return c.intake[d]?.source === 'log' ? Math.round(c.intake[d].p) : S.protein?.[d] ?? null; });
+  const floor = S.nutrition?.targets?.p || (c.kgNow ? Math.round(c.kgNow * 1.6) : null);
   return html`<div class="grid-2"><div class="col">
-    <section class="card glass"><div class="row between"><div class="kicker" style="color:var(--viz-weight)">Weight · 120 days</div>${first != null && html`<span class="caption">${last.toFixed(1)} kg · ${(last - first > 0 ? '+' : '') + (last - first).toFixed(1)}</span>`}</div>
-      ${w.some(v => v != null) ? html`<${LineChart} data=${w} trend=${ewma} labels=${wl} color="var(--viz-weight)" dots label="Weigh-ins over 120 days with smoothed trend" /><p class="caption">Dots = weigh-ins; line = smoothed trend.</p>` : html`<p class="callout">No weigh-ins synced yet.</p>`}</section>
-    <section class="card glass"><div class="kicker">Energy balance · 28 days (kcal out − in)</div>${bal.some(v => v != null) ? html`<${Bars} data=${bal.map(v => Math.max(0, v || 0))} colors=${['var(--viz-weight)']} labels=${dayLabels(28)} label="Daily calorie deficit on days with food logged" /><p class="caption">Only days you logged food. Never zero-filled.</p>` : html`<p class="callout">No food logs synced.</p>`}</section>
+    <section class="card glass"><div class="row between"><div class="kicker" style="color:var(--viz-weight)">Weight · 120 days</div>${now && first && html`<span class="caption">${now.trend.toFixed(1)} kg · ${(now.trend - first.trend > 0 ? '+' : '') + (now.trend - first.trend).toFixed(1)} since ${new Date(first.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>`}</div>
+      ${scale.some(v => v != null) ? html`<${LineChart} data=${scale} trend=${trend} labels=${wl} color="var(--viz-weight)" dots label="Weigh-ins over 120 days with the trend weight" /><p class="caption">Dots = weigh-ins (scale and Health Connect). Line = trend weight.${c.weekChange != null ? ` This week: ${c.weekChange > 0 ? '+' : ''}${c.weekChange.toFixed(2)} kg.` : ''}</p>` : html`<p class="callout">No weigh-ins yet.</p>`}
+      <div class="mt-3"><${WeighIn} compact /></div></section>
+    <section class="card glass"><div class="row between"><div class="kicker">Eaten vs burned · 6 weeks</div><a class="caption" href="#/food/coach">Coach</a></div>
+      ${eaten.some(v => v != null) ? html`<${LineChart} data=${eaten} trend=${burn} labels=${dl} color="var(--c-accent)" dots label="Calories eaten per logged day, with estimated expenditure as a line" /><p class="caption">Dots = calories eaten (fully logged days). Line = your measured expenditure (${fmtNum(c.exp.tdee)} kcal now).</p>`
+        : html`<p class="callout">Log food in the Food tab and this shows how eating compares with what you burn.</p><a class="btn ghost mt-3" href="#/food">Open Food</a>`}</section>
+    <${PhotoTimeline} c=${c} />
   </div><div class="col">
-    <section class="card glass"><div class="kicker">Waist · weekly (manual)</div>${waist.length > 1 ? html`<${LineChart} data=${waist.map(x => x.cm)} labels=${waist.map(x => new Date(x.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))} color="var(--viz-weight)" dots label="Waist in cm" />` : html`<p class="callout">Add one number a week in the classic Progress → Weight panel.</p>`}</section>
-    <section class="card glass"><div class="row between"><div class="kicker">Protein · 28 days</div>${floor && html`<span class="caption">floor ${floor} g</span>`}</div>${prot.some(v => v != null) ? html`<${Bars} data=${prot.map(v => v || 0)} colors=${['var(--c-good)']} labels=${dayLabels(28)} goal=${floor} refLabel="1.6 g/kg" label="Protein grams per day" />` : html`<p class="callout">No protein logged.</p>`}</section>
+    <section class="card glass"><div class="kicker">Waist · weekly</div>${waist.length > 1 ? html`<${LineChart} data=${waist.map(x => x.cm)} labels=${waist.map(x => new Date(x.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))} color="var(--viz-weight)" dots label="Waist in cm" />` : html`<p class="callout mt-2">${waist.length ? `${waist[0].cm} cm on ${waist[0].date}. ` : ''}One number a week, at the navel, relaxed, after breathing out.</p>`}
+      <div class="row mt-3" style="gap:8px"><input type="number" inputmode="decimal" step="0.5" min="40" max="200" placeholder="cm" aria-label="Waist in centimetres" value=${wcm} onInput=${e => setW(e.target.value)} style="max-width:140px" /><button class="btn ghost" onClick=${() => { const v = parseFloat(wcm); if (!(v > 40 && v < 200)) return; update(x => { x.waist = (x.waist || []).filter(w => w.date !== today); x.waist.push({ date: today, cm: v }); }); setW(''); }}>Save waist</button></div></section>
+    <section class="card glass"><div class="row between"><div class="kicker">Protein · 28 days</div>${floor && html`<span class="caption">target ${floor} g</span>`}</div>${prot.some(v => v != null) ? html`<${Bars} data=${prot.map(v => v || 0)} colors=${['var(--c-good)']} labels=${dayLabels(28)} goal=${floor} refLabel="target" label="Protein grams per day" />` : html`<p class="callout">No protein logged yet.</p>`}</section>
+  </div></div>`;
+}
+
+/** Progress photos next to the trend weight on the day they were taken. */
+function PhotoTimeline({ c }) {
+  const S = state(), caps = (S.posture?.captures || []).filter(x => x.status !== 'discarded' && Object.keys(x.views || {}).length).slice(-6).reverse();
+  const [urls, setUrls] = useState({});
+  useEffect(() => { (async () => { const o = {}; for (const x of caps) { const id = x.views.front || x.views['side-right'] || x.views['side-left'] || x.views.back; o[x.id] = await media.url(id).catch(() => null); } setUrls(o); })(); }, [caps.length]);
+  const kgOn = d => { const pts = c.series.filter(x => x.date <= d); return pts.at(-1)?.trend ?? null; };
+  return html`<section class="card glass"><div class="row between"><div class="kicker">Progress photos</div><a class="caption" href="#/checkup/photos">Photo check</a></div>
+    ${caps.length ? html`<div class="thumbs mt-3">${caps.map(x => html`<a href="#/checkup/photos" class="thumb">${urls[x.id] ? html`<img src=${urls[x.id]} alt=${'Photo set ' + x.date} loading="lazy" />` : html`<span class="caption">${Object.keys(x.views).length} photos</span>`}<span class="caption">${new Date(x.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}${kgOn(x.date) ? ` · ${kgOn(x.date).toFixed(1)} kg` : ''}</span></a>`)}</div>`
+      : html`<p class="callout mt-2">The four posture photos double as progress photos. Take a set every 4 weeks — same spot, same light — and they line up here with your weight.</p><a class="btn ghost mt-3" href="#/checkup/photos">Take photos</a>`}</section>`;
+}
+
+/** The integrated weekly review: every pillar, this week vs last, and what to lift next. */
+function Week() {
+  const S = state(), today = dayStr(), w = weekScore(S, today), n = w.now, p = w.prev, c = w.coach;
+  const tr = k => { const s = c.series, a = s.find(x => x.date === addDays(today, -7 * k)), b = s.find(x => x.date === addDays(today, -7 * (k + 1))); return a && b ? a.trend - b.trend : null; };
+  const f1 = (v, d = 0) => (v == null ? '—' : typeof v === 'number' ? v.toFixed(d) : v);
+  const rows = [
+    ['Sessions', n.sessions, p.sessions, 'up'], ['Active minutes', n.minutes, p.minutes, 'up'], ['Posture blocks', n.posture, p.posture, 'up'],
+    ['Average pain', n.avgPain, p.avgPain, 'down', 1], ['Days food logged', n.foodDays, p.foodDays, 'up'], ['Average calories', n.avgKcal, p.avgKcal, null],
+    ['Protein target days', n.proteinHit, p.proteinHit, 'up'], ['Trend weight change (kg)', tr(0), tr(1), c.profile.goal === 'gain' ? 'up' : c.profile.goal === 'lose' ? 'down' : null, 2],
+    ['Steps / day', n.steps, p.steps, 'up'], ['Sleep (h)', n.sleepH, p.sleepH, 'up', 1],
+  ];
+  const caps = S.posture?.captures || [];
+  const ms = ['cva', 'fsa', 'pelvicTilt', 'upperBack'].map(id => ({ id, h: metricHistory(caps, id) })).filter(x => x.h.length >= 2);
+  const tips = { train: 'Book five sessions in your calendar — even 10-minute ones count.', posture: 'Add the 8-minute posture block after your main session.', fuel: 'Log breakfast first thing; protein at every meal.', body: 'Stay with your targets — the trend needs two steady weeks to read.', recover: 'Protect sleep, and use the wind-down on high-pain evenings.' };
+  return html`<div class="grid-2"><div class="col">
+    <section class="card glass"><div class="row" style="gap:18px;align-items:center">
+      <${Ring} value=${w.overall ?? 0} size=${108} stroke=${10} color="var(--c-accent)" label=${`Week score ${w.overall ?? 'not enough data'}`}><b style="font-size:30px">${w.overall ?? '–'}</b><small>week</small></${Ring}>
+      <div style="min-width:0"><div class="kicker">Last 7 days</div><div class="title2 mt-1">${w.overall == null ? 'Building your baseline' : w.overall >= 80 ? 'A strong week' : w.overall >= 55 ? 'Solid — one thing to lift' : 'Restart small'}</div><p class="caption mt-1">Training, posture, food, body and recovery, side by side. Missing data isn't counted as zero.</p></div></div>
+      <div class="list mt-4">${w.pillars.map(x => html`<div><span class="glyph"><${Icon} n=${x.icon} s=${20} /></span><span class="grow"><span class="t">${x.label}</span><br/><span class="d">${x.why}</span><span class="bar mt-1"><i style=${`width:${x.score ?? 0}%`}></i></span></span><span class="t no-wrap">${x.score ?? '—'}</span></div>`)}</div>
+      ${w.weakest && w.weakest.score < 70 && html`<p class="callout mt-3"><b>Next week:</b> ${tips[w.weakest.id]}</p>`}</section>
+    ${c.checkinDue && html`<a class="card glass row between" href="#/food"><span><span class="kicker" style="color:var(--c-accent)">Weekly nutrition check-in</span><br/><span class="headline">New targets are ready</span></span><${Icon} n="chevron" /></a>`}
+  </div><div class="col">
+    <section class="card glass"><div class="kicker mb-3">This week vs last</div><div class="table-scroll"><table class="cmp"><thead><tr><th></th><th>This week</th><th>Last week</th></tr></thead><tbody>
+      ${rows.map(([l, a, b, good, d]) => { const better = a != null && b != null && good && a !== b ? (good === 'up' ? a > b : a < b) : null; return html`<tr><th>${l}</th><td class=${better === true ? 'good' : better === false ? 'warn' : ''}>${typeof a === 'number' && d ? f1(a, d) : a == null ? '—' : typeof a === 'number' ? fmtNum(a) : a}</td><td>${typeof b === 'number' && d ? f1(b, d) : b == null ? '—' : typeof b === 'number' ? fmtNum(b) : b}</td></tr>`; })}
+    </tbody></table></div></section>
+    <section class="card glass"><div class="row between"><div class="kicker">Posture from photos</div><a class="caption" href="#/progress/posture">All</a></div>
+      ${ms.length ? html`<div class="list mt-3">${ms.map(({ id, h }) => { const a = h[0], b = h.at(-1), ch = change(id, a.value, b.value); return html`<div><span class="grow"><span class="t">${METRIC[id].short}</span><br/><span class="d">${a.value}${METRIC[id].unit} → ${b.value}${METRIC[id].unit} since ${new Date(a.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span></span><span class=${`tag ${ch === 'better' ? 'good' : ch === 'worse' ? 'warn' : ''}`}>${ch}</span></div>`; })}</div>`
+        : html`<p class="callout mt-2">Measure two photo sets (Check-ups → Photo check) and the angle changes show here.</p>`}</section>
   </div></div>`;
 }
 
@@ -110,7 +165,13 @@ function Posture() {
   const pats = [['apt', 'Pelvic tilt'], ['hips', 'Hips & glutes'], ['head', 'Forward head'], ['back', 'Hunched upper back'], ['shoulders', 'Rounded shoulders']];
   const gOf = (c, k) => c.summary?.[k] || ((k === 'head' || k === 'shoulders') && !c.v ? c.summary?.upper : null) || (k === 'hips' && c.grades ? [c.grades['hip-ir-band'], c.grades['glutemed-wall']].filter(Boolean).sort((a, b) => SEV[b] - SEV[a])[0] : null);
   const SEV = { Clear: 0, Mild: 1, Moderate: 2, Priority: 3 };
+  const MS = ['cva', 'fsa', 'pelvicTilt', 'upperBack', 'shoulderLevel', 'shoulderLevelB', 'pelvicLevel', 'pelvicLevelB', 'lateralShift', 'lateralShiftB'].map(id => ({ id, h: metricHistory(S.posture?.captures || [], id) })).filter(x => x.h.length);
   return html`<div class="grid-2"><div class="col">
+    <section class="card glass"><div class="row between"><div class="kicker">Measured from your photos</div><a class="caption" href="#/checkup/photos">Measure</a></div>
+      ${MS.length ? html`${MS.filter(x => x.h.length >= 2 && ['cva', 'fsa', 'pelvicTilt'].includes(x.id)).map(({ id, h }) => html`<div class="mt-3"><div class="caption">${METRIC[id].label} · reference ${METRIC[id].normal}</div><${LineChart} data=${h.map(x => x.value)} labels=${h.map(x => new Date(x.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))} color="var(--c-accent)" dots label=${METRIC[id].label + " over photo sets"} /></div>`)}
+        <div class="list mt-3">${MS.map(({ id, h }) => { const a = h[0], b = h.at(-1), ch = h.length > 1 ? change(id, a.value, b.value) : null; return html`<div><span class="grow"><span class="t">${METRIC[id].short}</span><br/><span class="d">${b.value}${METRIC[id].unit}${h.length > 1 ? ` · was ${a.value}${METRIC[id].unit} (${ch})` : ''}</span></span><${GradeTag} g=${b.grade} /></div>`; })}</div>
+        <p class="caption mt-2">Screening measurements; ±2° is normal photo-to-photo noise.</p>`
+      : html`<p class="callout mt-2">Take the four photos, then tap Measure (or let a physio AI place the points). Head angle, shoulder angle, pelvic tilt and level lines are tracked here.</p><a class="btn ghost mt-3" href="#/checkup/photos">Photo check</a>`}</section>
     <section class="card glass"><div class="row between"><div class="kicker">Posture grades over time</div><a class="caption" href="#/checkup/posture">Retest</a></div>
       ${checks.length ? html`<div style="overflow-x:auto"><table class="grade-table mt-3"><thead><tr><th></th>${checks.slice(-6).map(c => html`<th>${new Date(c.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</th>`)}</tr></thead>
         <tbody>${pats.map(([k, l]) => html`<tr><th>${l}</th>${checks.slice(-6).map(c => { const g = gOf(c, k); return html`<td>${g ? html`<span class=${`tag ${{ Clear: 'good', Mild: 'calm', Moderate: 'warn', Priority: 'att' }[g]}`}>${g}</span>` : '—'}</td>`; })}</tr>`)}</tbody></table></div>
@@ -118,7 +179,7 @@ function Posture() {
     <section class="card glass"><div class="kicker">Current findings</div>${[...(S.results || []), ...(S.posture?.findings || [])].length ? html`<div class="list mt-3">${[...(S.results || []), ...(S.posture?.findings || [])].map(f => html`<div><span class=${`tag ${f.sev === 'high' ? 'att' : f.sev === 'mod' ? 'warn' : 'good'}`}>${f.sev === 'high' ? 'Priority' : f.sev === 'mod' ? 'Watch' : 'Clear'}</span><span class="grow"><span class="t">${f.t}</span>${f.fix && html`<br/><span class="d">In your plan: ${f.fix}</span>`}</span></div>`)}</div>` : html`<p class="callout mt-2">No assessment yet.</p>`}
       <a class="btn ghost mt-4" href="#/checkup">All check-ups</a></section>
   </div><div class="col">
-    <section class="card glass"><div class="row between"><div class="kicker">Photo checks (Muse)</div><a class="caption" href="#/checkup/photos">Open</a></div>${photos.length ? html`<div class="list mt-3">${[...photos].reverse().slice(0, 5).map(a => html`<div><span class="grow"><span class="t">${new Date(a.date).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}</span><br/><span class="d">${a.summary || Object.entries(a.patterns).slice(0, 3).map(([k, p]) => k + ': ' + p.grade).join(' · ')}</span></span></div>`)}</div>` : html`<p class="callout mt-2">No photo checks yet. Photos confirm the tests and show change over time.</p>`}</section>
+    <section class="card glass"><div class="row between"><div class="kicker">Physio photo reviews</div><a class="caption" href="#/checkup/photos">Open</a></div>${photos.length ? html`<div class="list mt-3">${[...photos].reverse().slice(0, 5).map(a => html`<div><span class="grow"><span class="t">${new Date(a.date).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}</span><br/><span class="d">${a.summary || Object.entries(a.patterns).slice(0, 3).map(([k, p]) => k + ': ' + p.grade).join(' · ')}</span></span></div>`)}</div>` : html`<p class="callout mt-2">No photo checks yet. Photos confirm the tests and show change over time.</p>`}</section>
     <section class="card glass"><div class="kicker">Movement assessment history</div>${hist.length ? html`<div class="list mt-3">${[...hist].reverse().map(h => html`<div><span class="grow"><span class="t">${new Date(h.date).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</span><br/><span class="d">${h.flags.length} finding${h.flags.length === 1 ? '' : 's'}: ${h.flags.slice(0, 3).join(', ')}${h.flags.length > 3 ? '…' : ''}</span></span></div>`)}</div>` : html`<p class="callout mt-2">Nothing yet.</p>`}</section>
   </div></div>`;
 }

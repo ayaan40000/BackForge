@@ -136,8 +136,8 @@ export function finish({ pain = null, leg = null } = {}) {
   if (!run) return null;
   const ids = run.player.completedIds();
   const mins = Math.max(1, Math.round(run.player.elapsed / 60));
-  const kind = run.workout.kind === 'flare' ? 'flare' : run.workout.kind === 'posture' ? 'posture' : run.workout.kind === 'desk' ? 'micro' : 'live';
-  logSession({ kind, title: run.workout.kind === 'flare' ? 'Relief session' : run.workout.kind === 'desk' ? `Desk break · ${run.workout.title}` : run.workout.kind === 'posture' ? `Posture session · ${run.opts.mins} min` : `Live workout · ${run.opts.mins} min`, pain, mins, exerciseIds: ids });
+  const kind = run.workout.kind === 'flare' ? 'flare' : run.workout.kind === 'posture' ? 'posture' : run.workout.kind === 'desk' ? 'micro' : run.workout.kind === 'winddown' ? 'winddown' : 'live';
+  logSession({ kind, title: run.workout.kind === 'flare' ? 'Relief session' : run.workout.kind === 'desk' ? `Desk break · ${run.workout.title}` : run.workout.kind === 'posture' ? `Posture session · ${run.opts.mins} min` : run.workout.kind === 'winddown' ? 'Evening wind-down' : `Live workout · ${run.opts.mins} min`, pain, mins, exerciseIds: ids });
   update(S => { S.livePrefs = { ...(S.livePrefs || {}), mins: run.opts.mins, energy: run.opts.energy, caveats: run.opts.caveats }; if (leg != null) S.log[S.log.length - 1].leg = leg; if (run.pain.length) S.log[S.log.length - 1].painEvents = run.pain; S.liveRun = null; });
   const summary = { mins, moves: ids.length, regressions: run.player.regressed.size, ids };
   end(false);

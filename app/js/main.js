@@ -10,6 +10,7 @@ import { Icon, Logo } from './ui/icons.js';
 import { Today } from './screens/today.js';
 import { LiveSetup, LivePlayer } from './screens/live.js';
 import { Moves } from './screens/moves.js';
+import { Food } from './screens/food.js';
 import { Progress } from './screens/progress.js';
 import { You } from './screens/you.js';
 import { Checkups } from './screens/checkups.js';
@@ -20,7 +21,7 @@ import * as live from './live/session.js';
 import { fmtTime } from './ui/kit.js';
 import { pinCheck, pinLockMs as lockMs } from './engine/vault.js';
 
-const NAV = [['today', 'Today', 'today'], ['live', 'Live', 'live'], ['moves', 'Moves', 'moves'], ['progress', 'Progress', 'progress'], ['you', 'You', 'you']];
+const NAV = [['today', 'Today', 'today'], ['live', 'Live', 'live'], ['food', 'Food', 'food'], ['progress', 'Progress', 'progress'], ['you', 'You', 'you']];
 
 function applyPrefs() {
   const p = uiPrefs(), root = document.documentElement;
@@ -47,12 +48,13 @@ function Shell() {
   const r = route(), top = r.top;
   const playing = r.parts[0] === 'live' && r.parts[1] === 'play';
   const snap = !playing && live.snapshot();
-  const Screen = playing ? LivePlayer : { today: Today, live: LiveSetup, moves: Moves, progress: Progress, you: You, checkup: Checkups, desk: Desk, learn: Learn }[top] || Today;
+  const Screen = playing ? LivePlayer : { today: Today, live: LiveSetup, food: Food, moves: Moves, progress: Progress, you: You, checkup: Checkups, desk: Desk, learn: Learn }[top] || Today;
   return html`
     <nav class="sidenav glass" aria-label="Main">
       <div class="brand"><${Logo} s=${34} /><b>BackForge</b></div>
       <a class="start" href="#/live" aria-label="Start a Live session"><${Icon} n="play" fill /><span>Start a session</span></a>
       ${NAV.map(([k, l, ic]) => html`<a class="nav" href=${'#/' + k} aria-current=${top === k ? 'page' : undefined}><${Icon} n=${ic} /><span>${l}</span></a>`)}
+      <a class="nav" href="#/moves" aria-current=${top === 'moves' ? 'page' : undefined}><${Icon} n="moves" /><span>Moves</span></a>
       <a class="nav" href="#/checkup" aria-current=${top === 'checkup' ? 'page' : undefined}><${Icon} n="check" /><span>Check-ups</span></a>
       <a class="nav" href="#/desk" aria-current=${top === 'desk' ? 'page' : undefined}><${Icon} n="desk" /><span>Desk</span></a>
       <a class="nav" href="#/learn" aria-current=${top === 'learn' ? 'page' : undefined}><${Icon} n="info" /><span>Learn</span></a>
@@ -109,7 +111,7 @@ function App() {
     });
     matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyPrefs);
     document.addEventListener('visibilitychange', () => document.documentElement.toggleAttribute('data-hidden', document.hidden));
-    render(html`<${App} />`, document.getElementById('app'));
+    { const root = document.getElementById('app'); root.textContent = ''; render(html`<${App} />`, root); }
     startDeskTimer();
     // phones only allow sound that starts inside a tap: unlock on every tap until it's running
     const unlock = () => { unlockAudio(); if (audioReady()) ['pointerdown', 'touchend', 'click', 'keydown'].forEach(t => removeEventListener(t, unlock, true)); };

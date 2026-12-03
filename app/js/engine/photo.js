@@ -1,7 +1,10 @@
 // Photo posture check — the Muse bridge contract (pure; storage is in ../media.js).
 // Request v2 carries the test grades so Muse can say whether the photos agree,
 // and (optionally) the previous photos so Muse can describe change over time.
-// Results v1 (classic) and v2 are both accepted; every field is validated.
+// v3 (v4.9): the request carries the full physio-reviewer prompt (engine/physio.js,
+// agents/physio/PROMPT.md) and the landmark spec; the result may carry landmarks and
+// drawn annotations per view, which BackForge measures itself (engine/landmarks.js).
+// Results v1 (classic), v2 and v3 are accepted; every field is validated.
 import { GSEV } from './posture.js';
 
 export const VIEWS = [
@@ -12,11 +15,10 @@ export const VIEWS = [
 ];
 export const STANCE = ['Barefoot, feet hip-width', 'Stand naturally — do not pose straight', 'Fitted clothes', 'Camera at waist height, level, 2.5–3 m away', 'Plain background, same spot as last time'];
 
-export const PHOTO_PATTERNS = ['pelvicTilt', 'forwardHead', 'shoulderRound', 'thoracicKyphosis', 'shoulderAsymmetry', 'pelvicObliquity', 'lateralShift'];
-export const PHOTO_LABEL = { pelvicTilt: 'Pelvic tilt', forwardHead: 'Forward head', shoulderRound: 'Rounded shoulders', thoracicKyphosis: 'Hunched upper back', shoulderAsymmetry: 'Shoulder height difference', pelvicObliquity: 'Pelvis level', lateralShift: 'Sideways shift' };
-/** photo pattern → posture-check pattern */
-export const TO_TEST = { pelvicTilt: 'apt', forwardHead: 'head', thoracicKyphosis: 'back', shoulderRound: 'shoulders' };
-export const PGRADES = ['clear', 'mild', 'moderate', 'marked', 'not-assessable'];
+import { PHOTO_PATTERNS, PHOTO_LABEL, TO_TEST, PGRADES } from './photo-patterns.js';
+import { landmarksFor, cleanPoints, measuredPatterns } from './landmarks.js';
+import { PHYSIO_PROMPT } from './physio.js';
+export { PHOTO_PATTERNS, PHOTO_LABEL, TO_TEST, PGRADES };
 const PSEV = { clear: 0, mild: 1, moderate: 2, marked: 3 };
 
 export const PROMPT_V2 = 'You are screening standing posture from photos for a back-rehab app. SCREENING ONLY — not diagnosis, no medical claims. ' +
@@ -33,13 +35,15 @@ export function buildRequest({ capture, prevCapture, S, today }) {
   const ck = (S.checkins || []).at(-1);
   const reqId = 'pos_' + today + '_' + Math.random().toString(36).slice(2, 6);
   return {
-    kind: 'backforge-posture-request', version: 2, requestId: reqId, createdAt: new Date().toISOString(),
+    kind: 'backforge-posture-request', version: 3, requestId: reqId, createdAt: new Date().toISOString(),
     appContext: { knownPatterns: [...(S.results || []).map(f => f.t), ...(S.posture?.findings || []).map(f => f.t)], painToday: ck ? ck.pain : null },
     assessment: last ? { date: last.date, patterns: { pelvicTilt: last.summary?.apt || null, forwardHead: last.summary?.head || last.summary?.upper || null, thoracicKyphosis: last.summary?.back || null, shoulderRound: last.summary?.shoulders || last.summary?.upper || null }, tests: last.grades } : null,
     images: VIEWS.filter(v => have.includes(v.id)).map(v => ({ view: v.id, file: v.id + '.jpg', ...(capture.viewMeta?.[v.id] || {}) })),
     previous: prevCapture ? { date: prevCapture.date, images: VIEWS.filter(v => prevCapture.views?.[v.id]).map(v => ({ view: v.id, file: 'prev-' + v.id + '.jpg' })) } : null,
     missing: VIEWS.filter(v => !have.includes(v.id)).map(v => v.id),
-    prompt: PROMPT_V2,
+    landmarkSpec: Object.fromEntries(VIEWS.filter(v => have.includes(v.id)).map(v => [v.id, landmarksFor(v.id).map(l => ({ id: l.id, label: l.label, optional: !!l.optional }))])),
+    reply: 'Reply with ONE JSON object: kind "backforge-posture-result", version 3 (see prompt).',
+    prompt: PHYSIO_PROMPT,
   };
 }
 
@@ -47,7 +51,7 @@ export function buildRequest({ capture, prevCapture, S, today }) {
 export function parseResult(json, today) {
   const r = typeof json === 'string' ? JSON.parse(json) : json;
   if (!r || r.kind !== 'backforge-posture-result') throw new Error('That is not a BackForge posture result (kind must be "backforge-posture-result").');
-  if (r.version !== 1 && r.version !== 2) throw new Error(`Unsupported posture-result version (${r.version}).`);
+  if (![1, 2, 3].includes(r.version)) throw new Error(`Unsupported posture-result version (${r.version}).`);
   const viewIds = VIEWS.map(v => v.id); const pats = {}; let dropped = 0;
   for (const k of PHOTO_PATTERNS) {
     const p = r.patterns?.[k]; if (!p) continue;
@@ -63,7 +67,23 @@ export function parseResult(json, today) {
       progress: ['better', 'same', 'worse', 'not-assessable'].includes(p.progress) ? p.progress : null,
     };
   }
+  const views = {}; const ANN = ['line', 'angle', 'arrow', 'point', 'text'];
+  const pt = p => { const a = Array.isArray(p) ? p : p && typeof p === 'object' ? [p.x, p.y] : null; return a && a.slice(0, 2).every(v => typeof v === 'number' && isFinite(v) && v >= -0.05 && v <= 1.05) ? [Math.min(1, Math.max(0, a[0])), Math.min(1, Math.max(0, a[1]))] : null; };
+  for (const [vid, v] of Object.entries(r.views && typeof r.views === 'object' ? r.views : {})) {
+    if (!viewIds.includes(vid) || !v || typeof v !== 'object') continue;
+    const anns = (Array.isArray(v.annotations) ? v.annotations : []).filter(a => a && ANN.includes(a.type)).slice(0, 12).map(a => {
+      const o = { type: a.type, label: typeof a.label === 'string' ? a.label.slice(0, 40) : '' };
+      for (const k of ['from', 'to', 'a', 'vertex', 'b', 'at']) if (a[k] != null) { const q = pt(a[k]); if (!q) return null; o[k] = q; }
+      const need = { line: ['from', 'to'], arrow: ['from', 'to'], angle: ['a', 'vertex', 'b'], point: ['at'], text: ['at'] }[a.type];
+      return need.every(k => o[k]) ? o : null;
+    }).filter(Boolean);
+    const sz = v.imageSize && isFinite(v.imageSize.w) && isFinite(v.imageSize.h) && v.imageSize.w > 0 && v.imageSize.h > 0 ? { w: Math.round(v.imageSize.w), h: Math.round(v.imageSize.h) } : null;
+    views[vid] = { landmarks: cleanPoints(vid, v.landmarks), annotations: anns, imageSize: sz,
+      quality: { usable: v.quality?.usable !== false, issues: Array.isArray(v.quality?.issues) ? v.quality.issues.filter(x => typeof x === 'string').slice(0, 5).map(x => x.slice(0, 120)) : [] } };
+  }
+  const measured = measuredPatterns(Object.fromEntries(Object.entries(views).filter(([, v]) => Object.keys(v.landmarks).length).map(([k, v]) => [k, { points: v.landmarks, w: v.imageSize?.w || 900, h: v.imageSize?.h || 1200 }])));
   return {
+    views, measured,
     date: today, requestId: typeof r.requestId === 'string' ? r.requestId.slice(0, 40) : null, version: r.version, patterns: pats,
     summary: typeof r.summary === 'string' ? r.summary.slice(0, 500) : '', notes: String(r.notes || '').slice(0, 400),
     suggestedFocus: Array.isArray(r.suggestedFocus) ? r.suggestedFocus.filter(x => typeof x === 'string').slice(0, 5).map(x => x.slice(0, 80)) : [],
@@ -78,7 +98,8 @@ export function parseResult(json, today) {
 export function consistency(photoAssessment, check) {
   const out = [];
   for (const [pk, tk] of Object.entries(TO_TEST)) {
-    const p = photoAssessment?.patterns?.[pk];
+    const ms = photoAssessment?.measured?.[pk];
+    const p = photoAssessment?.patterns?.[pk] || (ms ? { grade: ms.grade, measured: true } : null);
     const tg = check?.summary?.[tk] || (tk === 'head' || tk === 'shoulders' ? check?.summary?.upper : null);
     if (!p && !tg) continue;
     let verdict = 'not-assessable';

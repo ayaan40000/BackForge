@@ -1,9 +1,12 @@
 /* Generates data/demo/demo-state.json — a believable 120-day BackForge history
-   (check-ins, sessions, exercise log, assessment, band levels) plus Health
+   (check-ins, sessions, exercise log, assessment, band levels, 6 weeks of food
+   logs + nutrition targets, measured posture photo sets) plus Health
    Connect days as Google Fit / Samsung Health would deliver them through Muse.
    Deterministic (seeded). Dates are anchored to ANCHOR; the app shifts every
    date so the demo always ends "today". Run: node tools/make_demo_data.mjs */
 import fs from 'fs';
+import { portion, coach } from '../app/js/engine/nutrition.js';
+import { measure } from '../app/js/engine/landmarks.js';
 const ANCHOR = '2026-11-23', DAYS = 120;
 let seed = 20261123; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -99,6 +102,37 @@ for (let n = DAYS - 1; n >= 0; n--) {
   if (n % 7 === 0) S.waist.push({ date: d, cm: r1(lerp(98, 92.5, t) + gauss() * 0.4) });
   if (logged) S.protein[d] = Math.round(lerp(95, 132, t) + gauss() * 18);
 }
+
+// ---- food: 6 weeks of logs (some days incomplete), goal + weekly targets, morning weigh-ins ----
+const FOODS = Object.fromEntries(JSON.parse(fs.readFileSync(new URL('../data/foods.json', import.meta.url))).foods.map(f => [f.id, f]));
+const MENU = {
+  breakfast: [[['oats', 60], ['milk-toned', 250], ['banana', 120], ['whey', 30]], [['poha', 220], ['chai', 150], ['egg', 100]], [['besan-chilla', 200], ['curd', 150]], [['idli', 200], ['sambar', 200], ['coconut-chutney', 30]], [['egg-bhurji', 180], ['roti', 80], ['chai', 150]]],
+  lunch: [[['roti', 120], ['dal-tadka', 250], ['mixed-veg', 150], ['curd', 100]], [['rice-basmati', 200], ['rajma', 250], ['salad', 100]], [['chicken-curry', 220], ['roti', 120], ['raita', 100]], [['rice-white', 180], ['chole', 220], ['cucumber', 100]], [['paneer', 100], ['roti', 120], ['palak-paneer', 150]]],
+  dinner: [[['chicken-tikka', 200], ['roti', 80], ['salad', 150]], [['dal-tadka', 250], ['rice-brown', 150], ['bhindi', 150]], [['fish-curry', 250], ['rice-basmati', 150]], [['khichdi', 350], ['curd', 150]], [['tandoori-chicken', 220], ['mixed-veg', 200], ['roti', 80]]],
+  snacks: [[['greek-yogurt', 170], ['almonds', 20]], [['whey', 30], ['milk-toned', 250]], [['cottage-cheese', 150], ['apple', 150]], [['apple', 180], ['peanut-butter', 20]], [['makhana', 30], ['chai', 150]], [['protein-bar', 60]], [['sprouts', 150], ['guava', 150]]],
+};
+const pick = a => a[Math.floor(rnd() * a.length)];
+const entry = (id, g, meal, i) => { const f = FOODS[id]; if (!f) throw new Error('demo food ' + id); return { id: `demo-${i}`, t: 0, foodId: id, name: f.name, meal, grams: g, amount: `${g} ${f.unit || 'g'}`, ...portion(f, g) }; };
+S.nutrition = { profile: { goal: 'lose', ratePct: 0.5, sex: 'male', heightCm: 178, birthYear: 1996, activity: 'light', proteinGPerKg: 1.6, macroStyle: 'balanced', startKg: 92.4, setOn: day(41) }, days: {}, custom: [], recent: [], fav: ['oats', 'dal-tadka', 'chicken-tikka', 'greek-yogurt'], history: [], targets: null };
+S.body = { weights: {} };
+let ei = 0;
+for (let n = 41; n >= 0; n--) {
+  const d = day(n), es = [];
+  const scale = 0.92 + rnd() * 0.22 + (new Date(2026, 10, 23 - n).getDay() === 6 ? 0.2 : 0);
+  for (const meal of ['breakfast', 'lunch', 'dinner', 'snacks']) { if (meal === 'snacks' && rnd() < 0.15) continue; for (const [id, g] of pick(MENU[meal])) es.push(entry(id, Math.round(g * scale / 5) * 5, meal, ei++)); }
+  if (rnd() < 0.55 && !(n <= 68 && n >= 63)) S.log.push({ date: d, kind: 'posture', title: 'Posture block', pain: null, mins: 8 });
+  if (rnd() < 0.4) S.log.push({ date: d, kind: 'winddown', title: 'Evening wind-down', pain: null, mins: 6 });
+  const partial = rnd() < 0.1;
+  S.nutrition.days[d] = { entries: partial ? es.filter(e => e.meal !== 'dinner') : es, ...(partial ? { complete: false } : {}) };
+  if (S.health.days[d]) S.health.days[d].caloriesIn = null; // the food log is the source now
+  if (S.health.days[d]?.weightKg == null && rnd() < 0.6) S.body.weights[d] = r1(weight + gauss() * 0.3 + (n / 41) * 1.6);
+}
+S.nutrition.recent = ['oats', 'roti', 'dal-tadka', 'chicken-tikka', 'greek-yogurt', 'banana', 'curd', 'rice-basmati'];
+for (const n of [41, 34, 27, 20, 13, 6]) {
+  const c = coach(S, day(n)); const t = c.suggested;
+  S.nutrition.targets = { kcal: t.kcal, p: t.p, c: t.c, f: t.f, fiber: t.fiber, tdee: t.tdee, setOn: day(n === 6 ? 7 : n) };
+  S.nutrition.history.push({ date: day(n === 6 ? 7 : n), kcal: t.kcal, p: t.p, c: t.c, f: t.f, tdee: t.tdee });
+}
 // ---- posture history: three posture checks (improving) + two Muse photo reviews ----
 const chk = (n, grades, summary) => ({ date: day(n), bandLevel: 'light', grades, inputs: n < 20 ? { 'hip-ir-band': { rR: '1', rL: '2', quality: 'still', pain: 'none' } } : {}, painFlag: false, carried: {}, carriedPain: {}, v: 3, summary });
 S.posture = {
@@ -119,8 +153,19 @@ S.posture = {
       patterns: { pelvicTilt: { grade: 'mild', confidence: 0.7, viewsUsed: ['side-right', 'side-left'], observations: ['Smaller low-back curve than last set'], consistency: 'agrees', consistencyWhy: 'Mild tilt in photos, Mild in tests.', progress: 'better' }, forwardHead: { grade: 'mild', confidence: 0.75, viewsUsed: ['side-right'], observations: ['Ear closer to the shoulder line (side-right)'], consistency: 'agrees', consistencyWhy: 'Photos and neck tests both mild.', progress: 'better' }, thoracicKyphosis: { grade: 'moderate', confidence: 0.6, viewsUsed: ['side-left'], observations: ['Upper back still rounded (side-left)'], consistency: 'agrees', consistencyWhy: 'Occiput-to-wall test also moderate.', progress: 'same' }, shoulderRound: { grade: 'moderate', confidence: 0.65, viewsUsed: ['front'], observations: ['Some inward rotation remains (front)'], consistency: 'photo-shows-more', consistencyWhy: 'Photos look a step worse than the Mild test grade — worth retesting pull-aparts.', progress: 'better' } } },
   ],
 };
+
+// Two measured photo sets (landmarks only — the demo ships no images). Head and pelvis improve.
+const sideMarks = (cva, tilt) => { const R = cva * Math.PI / 180, c7 = [0.5, 0.26], ear = [0.5 + (140 * Math.cos(R)) / 900, 0.26 - (140 * Math.sin(R)) / 1200];
+  return { points: { tragus: ear, c7, acromion: [0.52, 0.31], thoracicApex: [0.455, 0.38], asis: [0.6, 0.55 + (162 * Math.tan(tilt * Math.PI / 180)) / 1200], psis: [0.42, 0.55], trochanter: [0.51, 0.6], knee: [0.52, 0.77], malleolus: [0.51, 0.95] }, w: 900, h: 1200, by: 'ai' }; };
+const frontMarks = (sh, pv) => ({ points: { eyeR: [0.46, 0.12], eyeL: [0.54, 0.12], acromionR: [0.36, 0.26], acromionL: [0.64, 0.26 - sh], asisR: [0.43, 0.53], asisL: [0.57, 0.53 - pv], ankleR: [0.45, 0.95], ankleL: [0.55, 0.95] }, w: 900, h: 1200, by: 'ai' });
+S.posture.captures = [
+  { id: 'cap-demo-1', date: day(108), status: 'reviewed', views: {}, viewMeta: {}, requestId: 'pos_demo_1', checks: {}, marks: { 'side-right': sideMarks(44, 14), front: frontMarks(0.022, 0.012) } },
+  { id: 'cap-demo-2', date: day(52), status: 'reviewed', views: {}, viewMeta: {}, requestId: null, checks: {}, marks: { 'side-right': { ...sideMarks(47, 11), by: 'you' }, front: { ...frontMarks(0.016, 0.009), by: 'you' } } },
+  { id: 'cap-demo-3', date: day(8), status: 'reviewed', views: {}, viewMeta: {}, requestId: 'pos_demo_2', checks: {}, marks: { 'side-right': sideMarks(50, 9), front: frontMarks(0.01, 0.006) } },
+];
 for (let n = 40; n >= 1; n -= 3) for (const id of ['openbook', 'chintuck', 'deepneckflexor', 'pullapart', 'row']) S.posture.formLog.push({ date: day(n), id, r: id === 'deepneckflexor' && n > 25 ? 'hard' : n < 12 || id !== 'row' ? 'clean' : 'shaky' });
 S.profile.displayName = 'Ayaan';
 S.profile.extIntolerant = { since: day(118) };
 fs.writeFileSync(new URL('../data/demo/demo-state.json', import.meta.url), JSON.stringify({ _about: 'Demo data only — loaded by the app in Demo mode into its own storage key; never mixed with real data. Regenerate: node tools/make_demo_data.mjs', anchor: ANCHOR, state: S }) + '\n');
+console.log('food days', Object.keys(S.nutrition.days).length, 'targets', S.nutrition.targets.kcal, 'photo sets', S.posture.captures.map(c => measure('side-right', c.marks['side-right']).filter(m => ['cva', 'pelvicTilt'].includes(m.id)).map(m => m.id + ' ' + m.value).join(', ')).join(' | '));
 console.log('days', Object.keys(S.health.days).length, 'checkins', S.checkins.length, 'sessions', S.log.length, 'exLog', S.exLog.length);
