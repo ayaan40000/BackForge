@@ -15,6 +15,7 @@ import { dayStr, daysBetween } from '../engine/dates.js';
 import { VIEWS, STANCE, buildRequest, parseResult, consistency, PHOTO_LABEL, VERDICT_TEXT, TO_TEST } from '../engine/photo.js';
 import * as media from '../media.js';
 import { Measure, GradeTag } from './measure.js';
+import { PtPhotos } from './ptphotos.js';
 import { PhotoMarks } from '../ui/overlay.js';
 import { measure, METRIC, change } from '../engine/landmarks.js';
 
@@ -30,6 +31,7 @@ export function Checkups() {
   if (sub === 'posture') return html`<${PostureWizard} />`;
   if (sub === 'photos') return html`<${PhotoCheck} />`;
   if (sub === 'measure') return html`<${Measure} />`;
+  if (sub === 'pt') return html`<${PtPhotos} />`;
   return html`<${Hub} />`;
 }
 
@@ -54,6 +56,9 @@ function Hub() {
       <p class="callout mt-2">An AI physio (Muse or any AI you use) places landmarks; BackForge draws the lines, measures head, shoulder and pelvis angles, and tracks them photo set to photo set. Photos stay on this device until you send them.</p>
       ${cons.length > 0 && html`<div class="list mt-3">${cons.map(x => html`<div><span class="grow"><span class="t">${PHOTO_LABEL[x.pattern]}</span><br/><span class="d">${VERDICT_TEXT[x.verdict]}</span></span><${Verdict} v=${x.verdict} /></div>`)}</div>`}
       <a class="btn ${photo ? 'ghost' : 'primary'} mt-3" href="#/checkup/photos">Open photo check</a></section>
+    <section class="card glass"><div class="kicker">Seeing a physical therapist?</div><div class="headline">Photos for your visit</div>
+      <p class="callout mt-2">A checklist of poses to photograph, plus notes, ready to share. Stays on this device until you send it.</p>
+      <a class="btn ghost mt-3" href="#/checkup/pt">Open PT photos</a></section>
     <section class="card glass-thin"><p class="caption">Encrypt photo sets for backup in <a href="#/you/privacy">You → Privacy & data</a>.</p></section>
   </div></div>`;
 }
