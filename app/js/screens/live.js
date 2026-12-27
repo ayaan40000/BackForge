@@ -39,7 +39,8 @@ export function LiveSetup() {
         <p class="callout mt-2">${flare ? 'Pain is 7 or higher today, so Live runs the relief protocol only: slow, unloaded moves. It still counts for your streak.' : 'Relief protocol only: slow, unloaded moves.'}</p>
         ${!flare && html`<button class="btn text" style="padding:0" onClick=${() => setRelief(false)}>Back to a normal session</button>`}</section>`
       : html`<section class="card glass" aria-label="Session type"><div class="kicker mb-3">Session</div>
-        <${Seg} label="Session type" value=${variant} onChange=${setVariant} options=${[['standard', "Today's plan"], ['posture', 'Posture plan'], ['desk', 'Desk reset']]} />
+        <${Seg} fit label="Session type" value=${variant} onChange=${setVariant} options=${[['standard', "Today's plan"], ['impactful', 'Most impactful'], ['posture', 'Posture plan'], ['desk', 'Desk reset']]} />
+        ${variant === 'impactful' && html`<p class="caption mt-2">The few moves that matter most for today's findings, ranked with scores. Pick 5 min for the small version — it counts.</p>`}
         ${variant === 'posture' && html`<p class="caption mt-2">Built from your posture check: the weakest areas first, at their current phase.${!(S.posture?.bandChecks?.length) ? ' Take the posture check for a fully personal plan.' : ''}</p>`}</section>
       <section class="card glass" aria-label="How long">
         <div class="kicker mb-3">1 · How long have you got?</div>
@@ -64,7 +65,7 @@ export function LiveSetup() {
         <div class="row between"><div><div class="kicker">Your session</div><div class="title2">${fmtTime(tl.totalSec)}</div></div><span class="caption">${tl.units.length} moves</span></div>
         <${TimelineBar} tl=${tl} />
         <div class="legend mt-2"><span><i style="background:var(--c-phase-warm)"></i>Warm-up ${phaseMin('warm')}</span><span><i style="background:var(--c-phase-main)"></i>Main ${phaseMin('main')}</span><span><i style="background:var(--c-phase-cool)"></i>Cool-down ${phaseMin('cool')}</span><span><i style="background:var(--c-phase-rest)"></i>Rest</span></div>
-        <div class="list mt-4">${tl.units.map(u => html`<a href=${`#/moves/${u.id}`}><span class="glyph"><${Icon} n=${glyphFor(lib().get(u.id))} s=${20} /></span><span class="grow"><span class="t">${u.name}</span><br/><span class="d">${u.dose}${u.sets !== +(/(\d+)\s*×/.exec(u.dose)?.[1] || 1) ? ` · ${u.sets} sets today` : ''}</span></span><span class="tag" style=${`color:${PHASE[u.section]}`}>${u.section}</span></a>`)}</div>
+        <div class="list mt-4">${tl.units.map(u => html`<a href=${u.id.startsWith('sv-') ? `#/moves/saved/${u.id}` : `#/moves/${u.id}`}><span class="glyph"><${Icon} n=${glyphFor(lib().get(u.id))} s=${20} /></span><span class="grow"><span class="t">${u.name}</span><br/><span class="d">${u.dose}${u.sets !== +(/(\d+)\s*×/.exec(u.dose)?.[1] || 1) ? ` · ${u.sets} sets today` : ''}</span></span><span class="tag" style=${`color:${PHASE[u.section]}`}>${u.section}</span></a>`)}</div>
         <details class="more mt-3"><summary>Why this workout?</summary><ul class="callout" style="padding-left:18px;display:grid;gap:4px">${workout.reasons.map(x => html`<li>${x}</li>`)}</ul></details>
       </section>
       <div class="sticky-start">

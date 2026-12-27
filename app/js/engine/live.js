@@ -7,6 +7,9 @@ import { streak, exerciseResponse } from './progress.js';
 import { daysBetween, weekday } from './dates.js';
 import { buildPostureWorkout } from './corrective.js';
 import { fitToKit, useWhatYouHave, available } from './kit.js';
+import { buildImpactful } from './impactful.js';
+import { buildPanelMicro } from './panel.js';
+import { savedPrescribable, savedItem, savedAsExercise } from './saved.js';
 
 // warm-up = dynamic only; cool-down = static stretches of what was trained (physio syllabus §3)
 export const LIVE_WARM = ['catcamel', 'breathing360', 'foam-roller-thoracic', 'adductor-rockback', 'quadruped-hip-ir-rock', 'ankle-dorsiflexion-wall', 'kneechest', 'chintuck'];
@@ -60,7 +63,7 @@ const named = (lib, ctx, items) => items.map(i => { const ex = lib.safeGet(i.id,
 /**
  * @param {{mins:number, energy:'great'|'ok'|'low'|'flare', caveats:string[], variant?:'standard'|'desk'}} opts
  */
-export function buildLive(lib, ctx, { mins, energy = 'ok', caveats = [], variant = 'standard', S = null, ids = null, title = null }) {
+export function buildLive(lib, ctx, { mins, energy = 'ok', caveats = [], variant = 'standard', S = null, ids = null, title = null, saved = [] }) {
   if (flareActive(ctx) || energy === 'flare') {
     return {
       title: 'Relief session', kind: 'flare', mins, reasons: ['Pain is at flare level, so today is the relief protocol only. This is the plan working — and it still protects the streak.'],
@@ -72,10 +75,20 @@ export function buildLive(lib, ctx, { mins, energy = 'ok', caveats = [], variant
     const items = fitToKit(lib, ctx, WIND_DOWN.filter(id => lib.get(id) && lib.safeGet(id, ctx.flags)).map(id => ({ id, dose: capSets(lib.get(id).dose, mins >= 10 ? 2 : 1) }))).items;
     return { title: 'Evening wind-down', kind: 'winddown', mins, reasons: ['Gentle, unloaded moves and slow breathing to unwind the hips, upper back and neck before bed.'], sections: [{ name: 'Wind-down', tag: 'cool', items: named(lib, ctx, items) }] };
   }
-  // a chosen list of moves (desk micro-breaks, tutorial demo): still safety- and kit-filtered
+  if (variant === 'impactful' && S) return buildImpactful(lib, ctx, S, { mins, energy, caveats, saved });
+  if (variant === 'panel' && S) return buildPanelMicro(lib, ctx, S, saved);
+  // a chosen list of moves (desk micro-breaks, tutorial demo, saved-move try):
+  // still safety- and kit-filtered; saved moves only when prescribable
+  // (safe/modify and not dismissed — avoid/unreviewed never enter).
   if (variant === 'custom' && ids?.length) {
-    const items = fitToKit(lib, ctx, ids.filter(id => lib.safeGet(id, ctx.flags)).map(id => ({ id, dose: lib.get(id).dose }))).items;
-    return { title: title || 'Quick break', kind: 'desk', mins, reasons: ['A short break chosen for you.'], sections: [{ name: 'Break', tag: 'main', items: named(lib, ctx, items.map(i => ({ ...i, dose: capSets(i.dose, 1) }))) }] };
+    const savedBy = Object.fromEntries((saved || []).filter(e => e && e.id).map(e => [e.id, e]));
+    const items = [...new Set(ids)].slice(0, 12).flatMap(id => {
+      if (savedBy[id]) return savedPrescribable(savedBy[id], S) && (!ctx.kit || available(savedAsExercise(savedBy[id]), ctx.kit)) ? [{ ...savedItem(savedBy[id]), dose: capSets(savedBy[id].dose, 1), capped: true }] : [];
+      const e = lib.safeGet(id, ctx.flags);
+      return e && (!ctx.kit || available(e, ctx.kit)) ? [{ id: e.id, name: e.name, dose: capSets(e.dose, 1), capped: true }] : [];
+    });
+    if (!items.length) return { title: 'Relief session', kind: 'flare', mins, reasons: ['None of those picks are prescribable for you, so here is relief instead.'], sections: [{ name: 'Relief', tag: 'cool', items: named(lib, ctx, FLARE_ITEMS.map(([id, dose]) => ({ id, dose }))) }] };
+    return { title: title || 'Quick break', kind: items.some(i => savedBy[i.id]) ? 'saved' : 'desk', mins, reasons: ['A short break chosen for you, safety-checked.'], sections: [{ name: 'Break', tag: 'main', items }] };
   }
   if (variant === 'posture' && S) {
     const w = buildPostureWorkout(lib, ctx, S, { mins, caveats });

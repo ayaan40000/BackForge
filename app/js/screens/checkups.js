@@ -16,6 +16,7 @@ import { VIEWS, STANCE, buildRequest, parseResult, consistency, PHOTO_LABEL, VER
 import * as media from '../media.js';
 import { Measure, GradeTag } from './measure.js';
 import { PtPhotos } from './ptphotos.js';
+import { PanelSection } from './panel.js';
 import { PhotoMarks } from '../ui/overlay.js';
 import { measure, METRIC, change } from '../engine/landmarks.js';
 
@@ -52,8 +53,8 @@ function Hub() {
     <section class="card glass"><div class="row between"><div><div class="kicker">Movement assessment · 13 tests</div><div class="headline">Direction, glutes, hips, core</div></div><span class="caption">${fmtD(S.assessHistory.at(-1)?.date)}</span></div>
       <p class="callout mt-2">${S.results?.length ? `${S.results.filter(f => f.sev !== 'ok').length} findings shape every session.` : 'Finds your direction preference, glute firing, hip rotation and endurance gaps — the plan is built from these.'}</p>
       <a class="btn ${S.results?.length ? 'ghost' : 'primary'} mt-3" href="#/checkup/movement">${S.results?.length ? 'Retake' : 'Start'} · ~12 min</a></section>
-    <section class="card glass"><div class="row between"><div><div class="kicker">Photo check · physio review</div><div class="headline">Four photos, measured</div></div><span class="caption">${fmtD(photo?.date)}</span></div>
-      <p class="callout mt-2">An AI physio (Muse or any AI you use) places landmarks; BackForge draws the lines, measures head, shoulder and pelvis angles, and tracks them photo set to photo set. Photos stay on this device until you send them.</p>
+    <section class="card glass"><div class="row between"><div><div class="kicker">Photo check · physio + expert panel</div><div class="headline">Four photos, measured</div></div><span class="caption">${fmtD(photo?.date)}</span></div>
+      <p class="callout mt-2">An AI physio (Muse or any AI you use) places landmarks; BackForge draws the lines, measures head, shoulder and pelvis angles, and tracks them photo set to photo set. Or run the 3-expert panel: physio, posture and exercise specialists debate, mark up the photos and build a plan. Photos stay on this device until you send them.</p>
       ${cons.length > 0 && html`<div class="list mt-3">${cons.map(x => html`<div><span class="grow"><span class="t">${PHOTO_LABEL[x.pattern]}</span><br/><span class="d">${VERDICT_TEXT[x.verdict]}</span></span><${Verdict} v=${x.verdict} /></div>`)}</div>`}
       <a class="btn ${photo ? 'ghost' : 'primary'} mt-3" href="#/checkup/photos">Open photo check</a></section>
     <section class="card glass"><div class="kicker">Seeing a physical therapist?</div><div class="headline">Photos for your visit</div>
@@ -248,6 +249,7 @@ function PhotoCheck() {
       <span class="grow"><span class="t">${fmtD(c.date)}</span><br/><span class="d">${Object.keys(c.marks || {}).length} of ${Object.keys(c.views).length} measured${c.status === 'waiting' ? ' · waiting for the physio reply' : ''}</span></span>
       <span class="chips">${VIEWS.filter(v => c.views[v.id]).map(v => html`<a class="chip sm" href=${`#/checkup/measure/${c.id}/${v.id}`}>${c.marks?.[v.id] ? html`<${Icon} n="check" s=${14} />` : html`<${Icon} n="ruler" s=${14} />`}${v.label}</a>`)}</span></div>`)}</div></section>`}
   </div><div class="col">
+    <${PanelSection} cap=${cap} prev=${prev} ready=${ready} refresh=${refresh} />
     ${lastA ? html`<section class="card glass"><div class="row between"><div class="kicker">Physio read · ${fmtD(lastA.date)}</div>${lastCheck && html`<span class="caption">vs tests ${fmtD(lastCheck.date)}</span>`}</div>
       ${lastA.summary && html`<p class="mt-2">${lastA.summary}</p>`}
       ${cons.length > 0 && html`<div class="kicker mt-4 mb-2">Photos vs your tests</div><div class="list">${cons.map(x => html`<div style="align-items:flex-start"><span class="grow"><span class="t">${PHOTO_LABEL[x.pattern]}</span><br/><span class="d">Photo: ${x.photo || '—'} · Tests: ${x.test || '—'}${x.progress ? ` · ${x.progress === 'better' ? 'better than last photos' : x.progress === 'worse' ? 'worse than last photos' : x.progress === 'same' ? 'no visible change' : ''}` : ''}</span>${x.muse && x.muse !== x.verdict && html`<br/><span class="d" style="color:var(--c-warn)">Physio's read: ${VERDICT_TEXT[x.muse]?.toLowerCase()}</span>`}${x.why && html`<br/><span class="d" style="color:var(--c-ink-2)">${x.why}</span>`}</span><${Verdict} v=${x.verdict} /></div>`)}</div>

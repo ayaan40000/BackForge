@@ -52,7 +52,11 @@ The classic app retired, a natural neural voice for the coach, equipment-aware p
 
 BackForge becomes the one place for back, posture, food and weight. **Daily 30** on Today (check-in, session, posture block, food, weigh-in, wind-down, about 30 minutes, ticking itself); a **Food** tab with an adaptive calorie and macro coach (trend weight, measured expenditure, weekly check-ins, 221 foods incl. Indian staples, barcode scan); **posture photos you can measure** (landmarks, plumb line, head/shoulder/pelvic angles, then-vs-now with lines); an **expert-physio AI brief** in `agents/physio/` any AI can run; and a **weekly scorecard** that puts training, posture, food, body and recovery side by side. Details: `CHANGELOG.md`.
 
-## v4.10 — THE COACH SEES AND HEARS *(target: Mar 2027)*
+## v4.11 — SAVED MOVES, MOST IMPACTFUL, EXPERT PANEL *(shipped 2026-12-27)*
+
+Saved Instagram/Facebook exercise posts reviewed into the catalogue (3 modify / 3 avoid / 9 unreviewed, hard-excluded from every builder), a deterministic Most Impactful ranking with a 2-minute micro headline, and a 3-expert panel photo review extending the physio contract (debate, marked-up images, safe-catalogue-only plan, bounded 28-day focus). Note: v4.10 shipped as PT photos, so the coach release below slides to v4.12.
+
+## v4.12 — THE COACH SEES AND HEARS *(target: Mar 2027)*
 
 *(Was v4.9; moved back one release. Photo landmarks from v4.9 are the base for camera-guided check-ups.)*
 
@@ -105,5 +109,6 @@ BackForge becomes the one place for back, posture, food and weight. **Daily 30**
 | v4.6 | Assess & correct | Band + bodyweight posture check → phased corrective plan → form ratings → Muse photo confirmation |
 | v4.8 | One app, natural voice | Neural coach voice, equipment-aware plans, 124-move syllabus library, Desk, Learn |
 | v4.9 | Whole body | Daily 30, adaptive calorie coach, measured posture photos + physio AI brief, weekly scorecard |
-| v4.10 | The coach sees and hears | On-device form tracking, hands-free voice, live heart rate |
+| v4.11 | Saved Moves, Most Impactful, Expert Panel | Reviewed saved posts, ranked micro-first sessions, 3-expert photo panel |
+| v4.12 | The coach sees and hears | On-device form tracking, hands-free voice, live heart rate |
 | v5.0 | The platform | Encrypted sync across devices, clinician mode, periodisation, open schema, published outcomes |

@@ -19,6 +19,6 @@ export function makeCtx(S, today = dayStr()) {
     kit: kitOf(S), swaps: S.swaps || {}, bandLevel: S.bandLevel || {}, deloadUntil: S.deloadUntil || null,
     health: S.health && !S.health.paused ? (S.health.days || {}) : {},
     has: txt => findings.some(f => (f.t || '').includes(txt)),
-    todaysCheckin: () => { const c = checkins[checkins.length - 1]; return c && c.date === today ? c : null; },
+    todaysCheckin: () => [...checkins].reverse().find(c => c && c.date === today) || null,
   };
 }

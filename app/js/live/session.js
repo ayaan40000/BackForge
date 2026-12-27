@@ -9,7 +9,7 @@ import { LivePlayer } from './player.js';
 import { cue, ensureAudio, startBed, stopBed, setCueVolume, unlockAudio, audioReady, onAudioState } from './audio.js';
 import { speak, stop as stopVoice, configureVoice, pickVoice, packActive, covers as packCovers, durationOf, prefetch } from './voice.js';
 import { transcript } from './coach.js';
-import { lib, voiceLines, ctx } from '../data.js';
+import { lib, voiceLines, ctx, savedMoves } from '../data.js';
 import { state, update, uiPrefs, logSession } from '../store.js';
 import { dayStr } from '../engine/dates.js';
 import { formMode, patternGrades, MENU } from '../engine/corrective.js';
@@ -25,7 +25,7 @@ function weakSide(c) { const t = c.findings.map(f => f.t).join(' '); return /Rig
 /** Pure preview: build + compile + script. Used by Live setup (recompiles on every change). */
 export function prepare(opts) {
   const c = ctx(); const S = state();
-  const workout = buildLive(lib(), c, { ...opts, S });
+  const workout = buildLive(lib(), c, { ...opts, S, saved: savedMoves() });
   const ws = weakSide(c);
   const r = readiness(c), ck = c.todaysCheckin();
   const script = target => scriptSession(compile(lib(), workout, { targetMin: target, firstSide: ws || undefined }), voiceLines(), { name: (S.profile?.displayName || S.profile?.name || '').split(' ')[0], mins: opts.mins, readiness: r?.level, pain: ck?.pain, sleep: ck?.sleep, weakSide: ws, chattiness: uiPrefs().chattiness || 'standard', seed: hash(dayStr() + opts.mins), ...(packActive() ? { covers: packCovers, durationOf, name: (S.profile?.displayName || S.profile?.name || '').split(' ')[0] === 'Ayaan' ? 'Ayaan' : '' } : {}) });
@@ -136,8 +136,8 @@ export function finish({ pain = null, leg = null } = {}) {
   if (!run) return null;
   const ids = run.player.completedIds();
   const mins = Math.max(1, Math.round(run.player.elapsed / 60));
-  const kind = run.workout.kind === 'flare' ? 'flare' : run.workout.kind === 'posture' ? 'posture' : run.workout.kind === 'desk' ? 'micro' : run.workout.kind === 'winddown' ? 'winddown' : 'live';
-  logSession({ kind, title: run.workout.kind === 'flare' ? 'Relief session' : run.workout.kind === 'desk' ? `Desk break · ${run.workout.title}` : run.workout.kind === 'posture' ? `Posture session · ${run.opts.mins} min` : run.workout.kind === 'winddown' ? 'Evening wind-down' : `Live workout · ${run.opts.mins} min`, pain, mins, exerciseIds: ids });
+  const kind = ['flare', 'posture', 'winddown', 'impactful', 'panel', 'saved'].includes(run.workout.kind) ? run.workout.kind : run.workout.kind === 'desk' ? 'micro' : 'live';
+  logSession({ kind, title: ['impactful', 'panel', 'saved'].includes(run.workout.kind) ? run.workout.title : run.workout.kind === 'flare' ? 'Relief session' : run.workout.kind === 'desk' ? `Desk break · ${run.workout.title}` : run.workout.kind === 'posture' ? `Posture session · ${run.opts.mins} min` : run.workout.kind === 'winddown' ? 'Evening wind-down' : `Live workout · ${run.opts.mins} min`, pain, mins, exerciseIds: ids });
   update(S => { S.livePrefs = { ...(S.livePrefs || {}), mins: run.opts.mins, energy: run.opts.energy, caveats: run.opts.caveats }; if (leg != null) S.log[S.log.length - 1].leg = leg; if (run.pain.length) S.log[S.log.length - 1].painEvents = run.pain; S.liveRun = null; });
   const summary = { mins, moves: ids.length, regressions: run.player.regressed.size, ids };
   end(false);

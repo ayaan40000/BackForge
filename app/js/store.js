@@ -7,7 +7,7 @@ import { dayStr, addDays, daysBetween } from './engine/dates.js';
 export const KEY = 'backforge_v1', DEMO_KEY = 'backforge_demo', UI_KEY = 'backforge_ui';
 const ls = (() => { try { const k = '__bf'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; } })();
 
-const DEFAULTS = () => ({ v: 1, schema: 3, answers: {}, results: null, assessHistory: [], log: [], checkins: [], bandLevel: {}, swaps: {}, player: null, reminder: null, livePrefs: null, exLog: [], livePlayer: null, protein: {}, bodyweightKg: null, deloadUntil: null, health: { days: {}, meta: null, paused: false, lastSyncAt: null }, waist: [], backup: { destination: '', lastExportAt: null } });
+const DEFAULTS = () => ({ v: 1, schema: 3, answers: {}, results: null, assessHistory: [], log: [], checkins: [], bandLevel: {}, swaps: {}, player: null, reminder: null, livePrefs: null, exLog: [], livePlayer: null, protein: {}, bodyweightKg: null, deloadUntil: null, health: { days: {}, meta: null, paused: false, lastSyncAt: null }, waist: [], backup: { destination: '', lastExportAt: null }, saved: { status: {}, hideAvoid: false, lastSweepAt: '2026-12-27' }, panel: { requests: [], results: [], activePlan: null }, impactful: { lastVariant: null, lastRunAt: null } });
 
 /** Repair types without dropping unknown fields. */
 export function normalise(raw) {
@@ -33,6 +33,37 @@ export function normalise(raw) {
   const since = (S.assessHistory || []).at(-1)?.date || null;
   if (found('Extension-intolerant') && !S.profile?.extIntolerant) S.profile = { ...(S.profile || {}), extIntolerant: { since, migrated: true } };
   if (found('Flexion-intolerant') && !S.profile?.flexIntolerant) S.profile = { ...(S.profile || {}), flexIntolerant: { since, migrated: true } };
+  // v4.11 additive: Saved Moves + Expert Panel + Most Impactful. Corrupt
+  // subfields repaired to empty; everything else preserved losslessly.
+  const obj = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+  S.saved = obj(S.saved); S.saved.status = obj(S.saved.status);
+  for (const k of Object.keys(S.saved.status)) S.saved.status[k] = obj(S.saved.status[k]);
+  S.saved.hideAvoid = !!S.saved.hideAvoid;
+  if (typeof S.saved.lastSweepAt !== 'string') S.saved.lastSweepAt = '2026-12-27';
+  S.panel = obj(S.panel);
+  S.panel.requests = Array.isArray(S.panel.requests) ? S.panel.requests.filter(x => x && typeof x === 'object') : [];
+  S.panel.results = Array.isArray(S.panel.results) ? S.panel.results.filter(x => x && typeof x === 'object' && x.patterns && typeof x.patterns === 'object' && x.plan && typeof x.plan === 'object') : [];
+  const planItems = (list, max) => (Array.isArray(list) ? list : []).filter(x => x && typeof x.id === 'string').slice(0, max)
+    .map(x => ({ id: x.id, dose: typeof x.dose === 'string' ? x.dose.slice(0, 40) : '', why: typeof x.why === 'string' ? x.why.slice(0, 200) : '' }));
+  for (const r of S.panel.results) {
+    r.debate = Array.isArray(r.debate) ? r.debate.filter(d => d && typeof d === 'object' && typeof d.text === 'string') : [];
+    r.priorities = Array.isArray(r.priorities) ? r.priorities.filter(x => typeof x === 'string').slice(0, 3) : [];
+    r.annotated = obj(r.annotated); r.plan = obj(r.plan);
+    r.patterns = Object.fromEntries(Object.entries(obj(r.patterns)).filter(([, p]) => p && typeof p === 'object'));
+    r.plan.micro = planItems(r.plan.micro, 3);
+    r.plan.daily = planItems(r.plan.daily, 10);
+  }
+  if (S.panel.activePlan != null) {
+    const ap = obj(S.panel.activePlan);
+    ap.micro = planItems(ap.micro, 3);
+    ap.daily = planItems(ap.daily, 10);
+    ap.priorities = Array.isArray(ap.priorities) ? ap.priorities.filter(x => typeof x === 'string').slice(0, 3) : [];
+    // 28-day bound holds on load too, not just on the accept path
+    const maxExpiry = addDays(dayStr(), 28);
+    if (typeof ap.expiresAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ap.expiresAt) && ap.expiresAt > maxExpiry) ap.expiresAt = maxExpiry;
+    S.panel.activePlan = typeof ap.expiresAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ap.expiresAt) ? ap : null;
+  }
+  S.impactful = obj(S.impactful);
   return S;
 }
 

@@ -19,7 +19,9 @@ _KV_KEYS = ("answers", "results", "assessHistory", "bandLevel", "swaps",
             # empty DB exports exactly as before; they survive import ->
             # export only when present in the imported state.
             "protein", "bodyweightKg", "deloadUntil",
-            "schema", "health", "waist", "backup", "migratedFrom")
+            "schema", "health", "waist", "backup", "migratedFrom",
+            # v4.11 passthrough: Saved Moves, Expert Panel, Most Impactful
+            "saved", "panel", "impactful")
 
 
 def default_state() -> dict:

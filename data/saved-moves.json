@@ -1,0 +1,428 @@
+{
+  "entries": [
+    {
+      "addedIn": "v4.11",
+      "band": "loop",
+      "cat": "Hips",
+      "claim": "Limited hip internal rotation is linked to low back pain; strengthen the rotators isometrically, including in deep IR, starting gently.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "@the_back_pain_guy",
+      "cues": [
+        "Block squeeze between knees while feet push out; then feet together, knees out against the band",
+        "Enter deep internal rotation, never force it — right side first, stop at groin pinch",
+        "Pelvis stays level and still; the hip works, the low back does not"
+      ],
+      "dose": "2 × 20 sec / side",
+      "duplicateOf": null,
+      "id": "sv-backpainguy-hip-isometrics",
+      "modification": "Skip the prone band push-out (prone can drift into extension — you are extension-intolerant) and the standing cable-machine drill (equipment). Do, in order: 1) block squeeze + feet push-out, 2) feet squeeze + knees out vs band, 3) band pull-in in deep IR (enter, never force), 4) side-lying abductor hold with pelvis stacked — no trunk side-flexion to cheat. Creator stated no dose; the dose shown is BackForge's conservative starting dose per drill.",
+      "n": "Hip Rotator Isometrics (driving asymmetry set)",
+      "pattern": "hip-ir",
+      "reg": "Half effort, smaller range, seated versions only",
+      "source": "instagram",
+      "substituteId": "seatedhipir",
+      "targets": [
+        "hip-ir",
+        "glute-weak"
+      ],
+      "url": "https://www.instagram.com/reel/Dg3Gpypv2tC/",
+      "verdict": "modify",
+      "verdictWhy": "Isometrics are spine-friendly and target your right hip IR deficit, but the set includes a prone drill and deep-IR loading on your restricted side."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "none",
+      "cat": "Posture",
+      "claim": "Open the front ribcage first so the pelvis can rotate out of anterior tilt; fix breathing before attacking the pelvis.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "@conor_harris_",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": null,
+      "id": "sv-conorharris-ribcage-pressup",
+      "modification": "",
+      "n": "Ribcage Breathing Reset (prone press-up over support)",
+      "pattern": "apt",
+      "reg": "",
+      "source": "instagram",
+      "substituteId": "breathing360",
+      "targets": [
+        "apt",
+        "core-endurance"
+      ],
+      "url": "https://www.instagram.com/reel/Dg0dGajPG7e/",
+      "verdict": "avoid",
+      "verdictWhy": "Concept only: the drill is a prone press-up over a support, which breaks your extension-intolerance rule (press-ups were removed from your program). The ribcage/posterior-tilt idea is sound; the position is not for you."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "none",
+      "cat": "Posture",
+      "claim": "Right shoulder-blade pain is a thorax rotation problem, not a stretching problem: de-rotate the thorax and re-engage the scapula.",
+      "contexts": [
+        "home",
+        "desk"
+      ],
+      "creator": "@amanratnaik",
+      "cues": [
+        "Left arm forward, right arm back, hold 3–5 sec, release on a full exhale — 10 reps",
+        "Then scapular set: shoulder blade down into posterior tilt, squeeze the rhomboids 3–5 sec — 10 reps",
+        "Ribs turn, pelvis and low back stay completely still; small range only"
+      ],
+      "dose": "1 × 10",
+      "duplicateOf": null,
+      "id": "sv-amanratnaik-thorax-derotation",
+      "modification": "",
+      "n": "Thorax De-Rotation + Scapular Set (right rhomboid)",
+      "pattern": "upper-crossed",
+      "reg": "Half range, 5 reps, seated with feet planted",
+      "source": "instagram",
+      "substituteId": "wallslide",
+      "targets": [
+        "upper-crossed",
+        "posture"
+      ],
+      "url": "https://www.instagram.com/reel/Dewt20NyeRx/",
+      "verdict": "unreviewed",
+      "verdictWhy": "Rotation is the drill itself and torsion can trigger your spasms; exact arm positions were only medium-confidence from extraction. Unreviewed until form is confirmed from the video and a physio/panel clears thoracic rotation for you — not prescribable yet."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "other",
+      "cat": "Posture",
+      "claim": "APT, duck feet, tight legs and a stiff lower back are one force-distribution pattern; pitches a paid 28-day alignment protocol, 15 min/day.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Venus Gabby",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": null,
+      "id": "sv-venusgabby-apt-protocol",
+      "modification": "",
+      "n": "Anterior Pelvic Tilt Alignment Protocol (promo)",
+      "pattern": "apt",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "hipflexorstretch",
+      "targets": [
+        "apt",
+        "hip-flexor"
+      ],
+      "url": "https://www.facebook.com/reel/1921313575967170/",
+      "verdict": "unreviewed",
+      "verdictWhy": "Sales-funnel promo: no drills are named or visible in the caption, so there is nothing reviewed to prescribe. Visible for reference; excluded from every builder until the actual movements are reviewed."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "other",
+      "cat": "Mobility",
+      "claim": "Back/hip pain after side-sleeping in unfamiliar beds; stretching can worsen it when hips/back are stuck; moves to relieve pressure and engage supporting muscles.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Mat Frankel",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": null,
+      "id": "sv-matfrankel-side-sleeper",
+      "modification": "",
+      "n": "Side-Sleeper Back/Hip Pain Moves (coaching promo)",
+      "pattern": "sciatica",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "figure4",
+      "targets": [
+        "sciatica",
+        "glute-weak"
+      ],
+      "url": "https://www.facebook.com/reel/1120124651073155/",
+      "verdict": "unreviewed",
+      "verdictWhy": "No drills named in the caption and it is a coaching funnel; the movements live only in the video and have not been reviewed against your extension intolerance. Excluded from builders."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "other",
+      "cat": "Hips",
+      "claim": "For sacroiliac joint pain, activate the inner thighs/adductors — important and often ignored (step 2 of a series; step 1 is not in your saves).",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Kelly Ruther PT",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": "adductorsqueeze",
+      "id": "sv-kellyruther-si-adductors",
+      "modification": "",
+      "n": "SI Joint — Adductor Activation (step 2)",
+      "pattern": "lateral-gap",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "adductorsqueeze",
+      "targets": [
+        "lateral-gap",
+        "glute-weak"
+      ],
+      "url": "https://www.facebook.com/reel/1697663898634937/",
+      "verdict": "unreviewed",
+      "verdictWhy": "The one adductor drill is not named in the caption, so it has not been reviewed. Your library already covers this pattern with the side-lying adductor squeeze."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "other",
+      "cat": "Hips",
+      "claim": "Persistent back pain may be a hip-rotation problem rather than the back itself; one exercise to try, five more in a paid mini-course. Video is mirrored — follow verbal cues.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Kelly Ruther PT",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": "hipir9090",
+      "id": "sv-kellyruther-hip-rotation",
+      "modification": "",
+      "n": "Hip Rotation Exercise for Back Pain (mini-course promo)",
+      "pattern": "hip-ir",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "hipir9090",
+      "targets": [
+        "hip-ir"
+      ],
+      "url": "https://www.facebook.com/reel/3083698028632049/",
+      "verdict": "unreviewed",
+      "verdictWhy": "The drill is not named in the caption and the video is mirrored; unreviewed movements do not enter your plan. Your IR block already covers this pattern."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "other",
+      "cat": "Pattern",
+      "claim": "Getting into a deep squat holding on vs controlling it unassisted are different capacities; train the range you have — ankle dorsiflexion under load, front-of-shin strength, squat balance/control.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Christina Nicci",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": "march9090",
+      "id": "sv-nicci-deep-squat-control",
+      "modification": "",
+      "n": "Deep Squat Control Training",
+      "pattern": "hinge",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "wallsquat",
+      "targets": [
+        "hinge",
+        "glute-weak"
+      ],
+      "url": "https://www.facebook.com/reel/1799126294519891/",
+      "verdict": "unreviewed",
+      "verdictWhy": "Capacities are named but the specific drills are only in the video; deep-squat bottom positions can drift into lumbar flexion, so this needs a drill-by-drill review before it is prescribed. Nicci's Reset-Control-Integrate work is already in your program in reviewed form."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "other",
+      "cat": "Mobility",
+      "claim": "Strengthening your back in bed with sciatica, a pinched nerve and a herniated disc — episode 3 of a series.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Jeremiah Daniel Johnson",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": null,
+      "id": "sv-jeremiah-inbed-sciatica",
+      "modification": "",
+      "n": "Back Strengthening in Bed — Sciatica/Disc (Episode 3)",
+      "pattern": "sciatica",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "kneechest",
+      "targets": [
+        "sciatica",
+        "core-endurance"
+      ],
+      "url": "https://www.facebook.com/reel/2201466920805661/",
+      "verdict": "unreviewed",
+      "verdictWhy": "No drills named in the caption; in-bed sciatica routines often include prone extension work, which is out for you — unreviewed until the movements are seen. Your in-bed relief block already covers this slot."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "none",
+      "cat": "Mobility",
+      "claim": "Restore lumbar extension to reduce disc pressure on the nerve; part of a 3-exercise set to fix the disc.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Grant Elliott",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": null,
+      "id": "sv-grantelliott-quadruped-extension",
+      "modification": "",
+      "n": "Quadruped Lumbar Extensions (disc reel, drill 1 of 3)",
+      "pattern": "sciatica",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "catcamel",
+      "targets": [
+        "sciatica"
+      ],
+      "url": "https://www.facebook.com/reel/1120522844314881/",
+      "verdict": "avoid",
+      "verdictWhy": "Extension-loading drill. You are extension-intolerant — press-ups and prone/quadruped extension were removed from your program. This breaks that invariant directly, whatever it does for extension-tolerant backs."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "none",
+      "cat": "Core",
+      "claim": "Core/hip/spine stability: forearm bear plank with alternating leg extensions.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Grant Elliott",
+      "cues": [
+        "Knees hover barely off the floor, ribs down, pelvis level",
+        "Slide one leg back long — the low back does not arch to lift it",
+        "Exhale as the leg extends; stop the set when the pelvis starts to roll"
+      ],
+      "dose": "2 × 6 / side",
+      "duplicateOf": null,
+      "id": "sv-grantelliott-bear-plank-leg-ext",
+      "modification": "Ribs down, glute finishes the leg extension, never a low-back arch. Short lever first (knees down) and only hover when the pelvis stays dead level. Creator dose not stated; dose shown is BackForge's starting dose.",
+      "n": "Forearm Bear Plank Leg Extensions (disc reel, drill 2 of 3)",
+      "pattern": "core-endurance",
+      "reg": "Knees down, leg slides only (no hover)",
+      "source": "facebook",
+      "substituteId": "birddog",
+      "targets": [
+        "core-endurance",
+        "glute-weak"
+      ],
+      "url": "https://www.facebook.com/reel/1120522844314881/",
+      "verdict": "modify",
+      "verdictWhy": "Anti-extension core work in the bird-dog family, which suits you — but leg extension can drift into lumbar arch, your extension-intolerant direction."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "none",
+      "cat": "Pattern",
+      "claim": "Glutes and lower back: seated wide-stance hinges to rebuild forward-bend tolerance.",
+      "contexts": [
+        "home",
+        "desk"
+      ],
+      "creator": "Grant Elliott",
+      "cues": [
+        "Hinge from the hips with a long, neutral spine — chest leads, back stays flat",
+        "Small range: stop well before the low back rounds",
+        "Drive back up with glutes, ribs down at the top"
+      ],
+      "dose": "2 × 8",
+      "duplicateOf": null,
+      "id": "sv-grantelliott-seated-hinge",
+      "modification": "Neutral spine only, unloaded, range capped before any lumbar rounding; any leg pain spreading ends the drill. Creator dose not stated; dose shown is BackForge's starting dose.",
+      "n": "Seated Wide-Stance Forward Hinges (disc reel, drill 3 of 3)",
+      "pattern": "hinge",
+      "reg": "Standing dowel hinge, smaller range",
+      "source": "facebook",
+      "substituteId": "hiphinge",
+      "targets": [
+        "hinge",
+        "glute-weak"
+      ],
+      "url": "https://www.facebook.com/reel/1120522844314881/",
+      "verdict": "modify",
+      "verdictWhy": "Unloaded hinge patterning is already in your program, but a forward-hinge drill aimed at bend tolerance must never become loaded or rounded spinal flexion for an L4-L5 back."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "other",
+      "cat": "Core",
+      "claim": "Strengthen the muscles around the spine like any other muscle group: spinal flexion, extension and lateral movements, 2×10 progressing to 3–4 sets.",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Whealth (Andrew Dettelbach)",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": null,
+      "id": "sv-whealth-spinal-loading",
+      "modification": "",
+      "n": "Spinal Flexion/Extension/Lateral Strengthening (2×10)",
+      "pattern": "core-endurance",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "sideplank",
+      "targets": [
+        "core-endurance",
+        "lateral-gap"
+      ],
+      "url": "https://www.facebook.com/reel/999036256126331/",
+      "verdict": "avoid",
+      "verdictWhy": "The package loads spinal flexion and extension and side-bending. Extension loading breaks your extension intolerance, loaded flexion breaks the L4-L5 rule, and loaded side-flexion is a known spasm trigger for you. Three invariants in one reel."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "loop",
+      "cat": "Glutes",
+      "claim": "Banded exercises for hips, glutes and core strength (caption is title-only).",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Alejandro Matias",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": "clamshell",
+      "id": "sv-alejandro-banded-hip-glute-core",
+      "modification": "",
+      "n": "Banded Hips, Glutes & Core (title-only reel)",
+      "pattern": "glute-weak",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "clamshell",
+      "targets": [
+        "glute-weak",
+        "core-endurance"
+      ],
+      "url": "https://www.facebook.com/reel/1313166240850543/",
+      "verdict": "unreviewed",
+      "verdictWhy": "Specific exercises exist only in the video and are unnamed in text; unreviewed band work does not enter the plan. Your band activation block covers this pattern in reviewed form."
+    },
+    {
+      "addedIn": "v4.11",
+      "band": "other",
+      "cat": "Mobility",
+      "claim": "Lower side-back pain relief routine to do before bed (caption is title + hashtags only).",
+      "contexts": [
+        "home"
+      ],
+      "creator": "Christina Nicci",
+      "cues": [],
+      "dose": "—",
+      "duplicateOf": "qlreach",
+      "id": "sv-nicci-sideback-bedtime",
+      "modification": "",
+      "n": "Lower Side-Back Pain Relief Before Bed",
+      "pattern": "lateral-gap",
+      "reg": "",
+      "source": "facebook",
+      "substituteId": "qlreach",
+      "targets": [
+        "lateral-gap",
+        "sciatica"
+      ],
+      "url": "https://www.facebook.com/reel/1512743567185697/",
+      "verdict": "unreviewed",
+      "verdictWhy": "Routine contents are only in the video; side-back work can involve side-flexion, your spasm trigger, so it stays unreviewed until the movements are seen. Gentle QL reach is the reviewed equivalent."
+    }
+  ],
+  "note": "15 catalogue entries (4 modify at design time; thorax de-rotation reclassified unreviewed on adversarial review, leaving 3 modify / 3 avoid / 9 unreviewed) from 13 posts: Grant Elliott's reel names 3 drills, split into 3 entries with separate verdicts. Facebook captions mostly name no drills, so those entries are saved-post entries (link out, pattern + verdict only) — no exercise names or doses invented. Verdicts are against Ayaan's invariants: extension-intolerant, no loaded flexion/twisting, never both knees to chest, torsion/side-flexion spasm trigger, right hip IR deficit.",
+  "postsReviewed": 13,
+  "sweepDate": "2026-12-27"
+}

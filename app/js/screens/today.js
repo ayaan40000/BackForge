@@ -17,6 +17,7 @@ import { retestDue } from '../engine/posture.js';
 import { daily, streak30, days30, weekScore } from '../engine/daily.js';
 import { coach, entryTotals } from '../engine/nutrition.js';
 import { WeighIn, activeTargets } from './food.js';
+import { ImpactfulCard, FocusCard } from './saved.js';
 
 const STATE = { full: ['Ready', 'var(--c-good)'], trimmed: ['Steady', 'var(--c-info)'], micro: ['Easy', 'var(--c-warn)'], relief: ['Relief', 'var(--c-calm)'] };
 const CUES = [
@@ -70,6 +71,8 @@ export function Today() {
         <div class="row between mt-2"><a class="btn text" href="#/live">Change time or adjust</a><button class="btn text" onClick=${() => setDetail(!detail)} aria-expanded=${detail}>${detail ? 'Hide' : 'See'} moves</button></div>
         ${detail && html`<div class="list mt-2">${moves.map(u => html`<a href=${`#/moves/${u.id}`}><span class="glyph"><${Icon} n=${glyphFor(lib().get(u.id))} s=${20} /></span><span class="grow"><span class="t">${u.name}</span><br/><span class="d">${u.dose} · ${u.sets} set${u.sets > 1 ? 's' : ''}</span></span><span class="tag">${u.section}</span></a>`)}</div>`}
       </section>
+      <${ImpactfulCard} />
+      <${FocusCard} />
       <${PlanCard} plan=${buildCorrectivePlan(lib(), c, S)} compact />
       <${Cues} />
     </div>

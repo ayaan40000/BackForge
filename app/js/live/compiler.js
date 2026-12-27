@@ -31,7 +31,7 @@ function workSeconds(rx, cat) {
 /** Expand one exercise into its per-set/per-side work units (no rests yet). */
 export function expandExercise(lib, item, sectionTag, opts = {}) {
   const ex = lib.get(item.id);
-  const cat = ex?.category || 'mobility';
+  const cat = ex?.category || item.category || 'mobility';
   const rx = prescribe(item.dose);
   const sides = rx.perSide && !rx.alternating ? sideOrder(opts.firstSide) : [null];
   const work = workSeconds(rx, cat);
@@ -79,7 +79,7 @@ function layout(units, scale) {
 export function compile(lib, workout, { targetMin, firstSide } = {}) {
   let units = [];
   for (const sec of workout.sections) for (const it of sec.items) units.push(expandExercise(lib, it, sec.tag, { firstSide }));
-  const target = Math.max(3, targetMin || 20) * 60;
+  const target = Math.max(1, targetMin || 20) * 60;
   let scale = 1, out = layout(units, scale);
   // 1) shrink/stretch rests (binary search on scale)
   let lo = 0.2, hi = 2.2;
@@ -100,7 +100,7 @@ export function compile(lib, workout, { targetMin, firstSide } = {}) {
   guard = 60;
   while (out.total < target * 0.9 && guard--) {
     const pool = mains().length ? mains() : units;
-    const cand = pool.filter(u => u.sets < 4).sort((a, b) => a.sets - b.sets)[0];
+    const cand = pool.filter(u => u.sets < 4 && !u.item.capped).sort((a, b) => a.sets - b.sets)[0]; // capped doses (micro/deload/panel) are never re-inflated
     if (!cand) break;
     cand.sets++;
     const next = layout(units, scale);
@@ -121,8 +121,8 @@ export function compile(lib, workout, { targetMin, firstSide } = {}) {
         exId: u.item.id, name: u.item.name || u.ex?.name || u.item.id, dose: u.item.dose, note: u.item.note || null,
         section: u.sectionTag, sets: u.sets, sides: u.sides, reps: u.rx.reps, holdSec: u.rx.holdSec || u.rx.durationSec || null,
         repHoldSec: u.rx.repHoldSec, repSec: u.repSec, alternating: u.rx.alternating, exIndex: s.unit, exCount,
-        setupCue: u.ex?.coach?.setupCue || '', focusCue: u.ex?.coach?.focusCue || '', glyph: u.ex?.category || 'mobility',
-        cues: u.ex?.cues || [], mistakes: u.ex?.mistakes || [], regression: u.ex?.regression || '', category: u.cat,
+        setupCue: u.ex?.coach?.setupCue || u.item.setupCue || '', focusCue: u.ex?.coach?.focusCue || u.item.focusCue || '', glyph: u.ex?.category || u.item.category || 'mobility',
+        cues: u.ex?.cues?.length ? u.ex.cues : (u.item.cues || []), mistakes: u.ex?.mistakes || u.item.mistakes || [], regression: u.ex?.regression || u.item.regression || '', category: u.cat,
       });
     }
   });

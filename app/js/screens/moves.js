@@ -2,9 +2,10 @@
 import { html, useState, useMemo } from '../../vendor/htm-preact.mjs';
 import { HelpFor } from './learn.js';
 import { Icon, glyphFor } from '../ui/icons.js';
-import { Sheet } from '../ui/kit.js';
+import { Sheet, Seg } from '../ui/kit.js';
 import { Demo, hasDemo } from '../ui/demo.js';
-import { lib, ctx, photosFor, videosFor } from '../data.js';
+import { lib, ctx, photosFor, videosFor, savedMoves } from '../data.js';
+import { SavedSegment, SavedDetail, ImpactfulSegment } from './saved.js';
 import { exclusionReason, hasBand } from '../engine/library.js';
 import { available } from '../engine/kit.js';
 import { exerciseResponse } from '../engine/progress.js';
@@ -18,8 +19,11 @@ const FILTERS = [['all', 'All'], ['core', 'Core'], ['hip', 'Hips'], ['duck', 'Du
 
 export function Moves() {
   const [q, setQ] = useState(''), [f, setF] = useState('all');
+  const parts = route().parts;
+  const seg = parts[1] === 'saved' ? 'saved' : parts[1] === 'impactful' ? 'impactful' : 'library';
+  const savedId = parts[1] === 'saved' ? parts[2] : null;
   const c = ctx(), resp = useMemo(() => exerciseResponse(c), [state().exLog.length]);
-  const id = route().parts[1];
+  const id = seg === 'library' ? parts[1] : null;
   const items = lib().all.filter(e => {
     if (q && !(e.name + ' ' + e.targets.join(' ')).toLowerCase().includes(q.toLowerCase())) return false;
     if (f === 'band') return hasBand(e); if (f === 'noband') return !hasBand(e);
@@ -40,15 +44,21 @@ export function Moves() {
     ${resp[e.id]?.verdict === 'helps' && html`<span class="tag good">Helps</span>`}${resp[e.id]?.verdict === 'watch' && html`<span class="tag warn">Watch</span>`}
     <${Icon} n="chevron" s=${16} /></a>`;
   return html`
-  <header class="screen-head"><div><div class="sub">${lib().all.length} exercises · band-first</div><h1>Moves</h1></div></header>
+  <header class="screen-head"><div><div class="sub">${lib().all.length} exercises · ${savedMoves().length} saved posts reviewed</div><h1>Moves</h1></div></header>
+  <div class="mb-4"><${Seg} fit label="Moves section" value=${seg} onChange=${v => go(v === 'library' ? '/moves' : '/moves/' + v)}
+    options=${[['library', 'Library'], ['saved', 'Saved posts'], ['impactful', 'Most impactful']]} /></div>
+  ${seg === 'saved' && html`<${SavedSegment} />`}
+  ${seg === 'impactful' && html`<${ImpactfulSegment} />`}
+  ${seg === 'library' && html`
   <div class="glass-thin" style="position:sticky;top:8px;z-index:4;padding:10px;border-radius:var(--r-lg);margin-bottom:16px">
     <label class="row" style="gap:8px"><${Icon} n="search" /><input type="search" placeholder="Search moves or targets" value=${q} onInput=${e => setQ(e.target.value)} aria-label="Search moves" style="background:transparent;box-shadow:none;padding:0" /></label>
     <div class="chips mt-2" style="flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none">${FILTERS.map(([k, l]) => html`<button class="chip sm" aria-pressed=${f === k} onClick=${() => setF(k)}>${l}</button>`)}</div>
   </div>
   ${f === 'all' && !q && html`<a class="card glass row between mb-4" href="#/moves/curlup"><span><span class="kicker">Start here</span><br/><span class="headline">McGill Big 3</span><br/><span class="callout">Curl-up, bird-dog, side plank — with video</span></span><${Icon} n="video" /></a>`}
   <div class="grid-2"><div class="list">${safe.slice(0, Math.ceil(safe.length / 2)).map(row)}</div><div class="list">${safe.slice(Math.ceil(safe.length / 2)).map(row)}</div></div>
-  ${blocked.length > 0 && html`<h2 class="kicker mt-6 mb-3">Not in your plan (safety rules)</h2><div class="list">${blocked.map(row)}</div>`}
-  <${Sheet} open=${!!id} onClose=${() => go('/moves')} label="Exercise detail">${id && html`<${Detail} id=${id} resp=${resp} />`}</${Sheet}>`;
+  ${blocked.length > 0 && html`<h2 class="kicker mt-6 mb-3">Not in your plan (safety rules)</h2><div class="list">${blocked.map(row)}</div>`}` }
+  <${Sheet} open=${!!id} onClose=${() => go('/moves')} label="Exercise detail">${id && html`<${Detail} id=${id} resp=${resp} />`}</${Sheet}>
+  <${Sheet} open=${!!savedId} onClose=${() => go('/moves/saved')} label="Saved move detail">${savedId && html`<${SavedDetail} id=${savedId} />`}</${Sheet}>`;
 }
 
 function Detail({ id, resp }) {

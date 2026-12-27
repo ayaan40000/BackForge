@@ -11,7 +11,7 @@ export function parseDose(d) {
   return { sets, perSide: d.includes('/ side'), hold };
 }
 export const estMins = dose => { const p = parseDose(dose); const per = p.hold ? p.hold + 20 : 45; return p.sets * (p.perSide ? 2 : 1) * per / 60 + 0.4; };
-export const capSets = (dose, max) => dose.replace(SETS_RE, (_, n) => `${Math.min(+n, max)} ×`);
+export const capSets = (dose, max) => String(dose || '').replace(SETS_RE, (_, n) => `${Math.min(+n, max)} ×`);
 
 /**
  * Read a dose for real-time coaching.
