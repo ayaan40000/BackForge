@@ -2,6 +2,10 @@
 
 All notable changes to BackForge. Versions follow the roadmap in `docs/ROADMAP.md`.
 
+## v4.10.0 — PT photos
+
+- **Check-ups → PT photos.** A checklist of 20 poses to photograph before a physical therapy visit (standing, upper body, desk, floor), two short videos to record, and a notes box. Share sends the photos and notes together. Everything stays on the device until you share it. These photos are not measured or graded, are not part of the photo check, and are not included in the encrypted vault or data export. The arch-back pose is hidden for extension-intolerant backs.
+
 ## v4.9.0 — Whole body: Daily 30, Food, measured posture photos (2026-12-03)
 
 BackForge is now one place for your back, posture, food and weight, built around about 30 minutes a day.

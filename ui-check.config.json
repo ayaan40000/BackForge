@@ -32,6 +32,10 @@
       "hash": "#/checkup/photos"
     },
     {
+      "name": "checkup-pt",
+      "hash": "#/checkup/pt"
+    },
+    {
       "name": "desk",
       "hash": "#/desk"
     },
