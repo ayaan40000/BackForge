@@ -88,6 +88,7 @@
       ],
       "url": "https://www.instagram.com/reel/Dewt20NyeRx/",
       "verdict": "unreviewed",
+      "reviewState": "modify-candidate-gated",
       "verdictWhy": "Rotation is the drill itself and torsion can trigger your spasms; exact arm positions were only medium-confidence from extraction. Unreviewed until form is confirmed from the video and a physio/panel clears thoracic rotation for you — not prescribable yet."
     },
     {
@@ -115,6 +116,7 @@
       ],
       "url": "https://www.facebook.com/reel/1921313575967170/",
       "verdict": "unreviewed",
+      "reviewState": "avoid-until-watched",
       "verdictWhy": "Sales-funnel promo: no drills are named or visible in the caption, so there is nothing reviewed to prescribe. Visible for reference; excluded from every builder until the actual movements are reviewed."
     },
     {
@@ -142,6 +144,7 @@
       ],
       "url": "https://www.facebook.com/reel/1120124651073155/",
       "verdict": "unreviewed",
+      "reviewState": "avoid-until-watched",
       "verdictWhy": "No drills named in the caption and it is a coaching funnel; the movements live only in the video and have not been reviewed against your extension intolerance. Excluded from builders."
     },
     {
@@ -169,6 +172,7 @@
       ],
       "url": "https://www.facebook.com/reel/1697663898634937/",
       "verdict": "unreviewed",
+      "reviewState": "redundant-substitute",
       "verdictWhy": "The one adductor drill is not named in the caption, so it has not been reviewed. Your library already covers this pattern with the side-lying adductor squeeze."
     },
     {
@@ -195,6 +199,7 @@
       ],
       "url": "https://www.facebook.com/reel/3083698028632049/",
       "verdict": "unreviewed",
+      "reviewState": "redundant-substitute",
       "verdictWhy": "The drill is not named in the caption and the video is mirrored; unreviewed movements do not enter your plan. Your IR block already covers this pattern."
     },
     {
@@ -222,6 +227,7 @@
       ],
       "url": "https://www.facebook.com/reel/1799126294519891/",
       "verdict": "unreviewed",
+      "reviewState": "modify-candidate-gated",
       "verdictWhy": "Capacities are named but the specific drills are only in the video; deep-squat bottom positions can drift into lumbar flexion, so this needs a drill-by-drill review before it is prescribed. Nicci's Reset-Control-Integrate work is already in your program in reviewed form."
     },
     {
@@ -249,6 +255,7 @@
       ],
       "url": "https://www.facebook.com/reel/2201466920805661/",
       "verdict": "unreviewed",
+      "reviewState": "avoid-until-watched",
       "verdictWhy": "No drills named in the caption; in-bed sciatica routines often include prone extension work, which is out for you — unreviewed until the movements are seen. Your in-bed relief block already covers this slot."
     },
     {
@@ -392,6 +399,7 @@
       ],
       "url": "https://www.facebook.com/reel/1313166240850543/",
       "verdict": "unreviewed",
+      "reviewState": "redundant-substitute",
       "verdictWhy": "Specific exercises exist only in the video and are unnamed in text; unreviewed band work does not enter the plan. Your band activation block covers this pattern in reviewed form."
     },
     {
@@ -419,10 +427,11 @@
       ],
       "url": "https://www.facebook.com/reel/1512743567185697/",
       "verdict": "unreviewed",
+      "reviewState": "avoid-until-watched",
       "verdictWhy": "Routine contents are only in the video; side-back work can involve side-flexion, your spasm trigger, so it stays unreviewed until the movements are seen. Gentle QL reach is the reviewed equivalent."
     }
   ],
-  "note": "15 catalogue entries (4 modify at design time; thorax de-rotation reclassified unreviewed on adversarial review, leaving 3 modify / 3 avoid / 9 unreviewed) from 13 posts: Grant Elliott's reel names 3 drills, split into 3 entries with separate verdicts. Facebook captions mostly name no drills, so those entries are saved-post entries (link out, pattern + verdict only) — no exercise names or doses invented. Verdicts are against Ayaan's invariants: extension-intolerant, no loaded flexion/twisting, never both knees to chest, torsion/side-flexion spasm trigger, right hip IR deficit.",
+  "note": "15 catalogue entries (4 modify at design time; thorax de-rotation reclassified unreviewed on adversarial review, leaving 3 modify / 3 avoid / 9 unreviewed) from 13 posts: Grant Elliott's reel names 3 drills, split into 3 entries with separate verdicts. Facebook captions mostly name no drills, so those entries are saved-post entries (link out, pattern + verdict only) — no exercise names or doses invented. Verdicts are against Ayaan's invariants: extension-intolerant, no loaded flexion/twisting, never both knees to chest, torsion/side-flexion spasm trigger, right hip IR deficit. Dec 29 audit sub-states (reviewState) classify the 9 unreviewed: 2 modify-candidate-gated, 3 redundant-substitute, 4 avoid-until-watched; verdict stays unreviewed and hard-exclusion is unchanged.",
   "postsReviewed": 13,
   "sweepDate": "2026-12-27"
 }

@@ -4,7 +4,7 @@ import { loadData, BASE } from './data.js';
 import { loadPack, loadPronunciation, loadPackIndex } from './live/voice.js';
 import * as voiceMod from './live/voice.js';
 import { unlockAudio, audioReady } from './live/audio.js';
-import { load, subscribe, uiPrefs, state, update, isDemo, enterDemo, setUi } from './store.js';
+import { load, subscribe, uiPrefs, state, update, isDemo, enterDemo, setUi, lastSaveError } from './store.js';
 import { route, onRoute, go } from './router.js';
 import { Icon, Logo } from './ui/icons.js';
 import { Today } from './screens/today.js';
@@ -50,6 +50,8 @@ function Shell() {
   const snap = !playing && live.snapshot();
   const Screen = playing ? LivePlayer : { today: Today, live: LiveSetup, food: Food, moves: Moves, progress: Progress, you: You, checkup: Checkups, desk: Desk, learn: Learn }[top] || Today;
   return html`
+    <a class="skip-link" href="#main">Skip to content</a>
+    ${lastSaveError() && html`<p class="save-banner" role="alert">Couldn't save on this device (${lastSaveError()}). Export a backup from You → Privacy, then free some space.</p>`}
     <nav class="sidenav glass" aria-label="Main">
       <div class="brand"><${Logo} s=${34} /><b>BackForge</b></div>
       <a class="start" href="#/live" aria-label="Start a Live session"><${Icon} n="play" fill /><span>Start a session</span></a>
@@ -61,11 +63,12 @@ function Shell() {
       <div class="grow"></div>
       ${isDemo() && html`<span class="tag" style="justify-content:center;color:var(--c-reward)">Demo</span>`}
     </nav>
-    <main class="main" id="main">${html`<${Screen} key=${playing ? 'player' : top} />`}</main>
-    ${snap && !snap.done && html`<a class="mini-player glass-thick" href="#/live/play">
+    <main class="main" id="main" tabindex="-1">${html`<${Screen} key=${playing ? 'player' : top} />`}</main>
+    ${snap && !snap.done && html`<div class="mini-player glass-thick">
+      <a class="grow row" href="#/live/play" aria-label=${'Open Live session: ' + (snap.seg.name || 'Live session')}>
       <span class="glyph" style="color:var(--c-accent)"><${Icon} n=${snap.running ? 'live' : 'pause'} s=${22} /></span>
-      <span class="grow"><span class="t">${snap.seg.name || 'Live session'}</span><br/><span class="caption">${fmtTime(snap.left)} left</span></span>
-      <button class="icon-btn" aria-label=${snap.running ? 'Pause' : 'Play'} onClick=${e => { e.preventDefault(); live.toggle(); }}><${Icon} n=${snap.running ? 'pause' : 'play'} fill=${!snap.running} /></button></a>`}
+      <span class="grow"><span class="t">${snap.seg.name || 'Live session'}</span><br/><span class="caption">${fmtTime(snap.left)} left</span></span></a>
+      <button class="icon-btn" aria-label=${snap.running ? 'Pause' : 'Play'} onClick=${() => live.toggle()}><${Icon} n=${snap.running ? 'pause' : 'play'} fill=${!snap.running} /></button></div>`}
     ${!playing && html`<${DeskBreakCard} />`}
     ${!playing && html`<${FirstRun} />`}
     <nav class="tabbar glass" aria-label="Main">${NAV.map(([k, l, ic]) => html`<a href=${'#/' + k} aria-current=${top === k ? 'page' : undefined}><${Icon} n=${ic} fill=${top === k && k === 'live'} /><span>${l}</span></a>`)}</nav>`;
@@ -118,7 +121,12 @@ function App() {
     ['pointerdown', 'touchend', 'click', 'keydown'].forEach(t => addEventListener(t, unlock, true));
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
   } catch (e) {
-    document.getElementById('app').innerHTML = `<div class="empty"><h1 class="title2">BackForge couldn't start</h1><p class="callout">${String(e.message || e)}</p><p><a href="classic/index.html">Open the classic app</a></p></div>`;
+    const box = document.createElement('div'); box.className = 'empty';
+    const h = document.createElement('h1'); h.className = 'title2'; h.textContent = "BackForge couldn't start";
+    const p = document.createElement('p'); p.className = 'callout'; p.textContent = String(e.message || e);
+    const a = document.createElement('a'); a.href = 'classic/index.html'; a.textContent = 'Open the classic app';
+    const p2 = document.createElement('p'); p2.append(a); box.append(h, p, p2);
+    document.getElementById('app').replaceChildren(box);
     console.error(e);
   }
 })();

@@ -74,6 +74,18 @@
     {
       "name": "progress-posture",
       "hash": "#/progress/posture"
+    },
+    {
+      "name": "moves",
+      "hash": "#/moves"
+    },
+    {
+      "name": "moves-saved",
+      "hash": "#/moves/saved"
+    },
+    {
+      "name": "moves-impactful",
+      "hash": "#/moves/impactful"
     }
   ]
 }

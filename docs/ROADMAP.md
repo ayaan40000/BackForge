@@ -54,9 +54,17 @@ BackForge becomes the one place for back, posture, food and weight. **Daily 30**
 
 ## v4.11 — SAVED MOVES, MOST IMPACTFUL, EXPERT PANEL *(shipped 2026-12-27)*
 
-Saved Instagram/Facebook exercise posts reviewed into the catalogue (3 modify / 3 avoid / 9 unreviewed, hard-excluded from every builder), a deterministic Most Impactful ranking with a 2-minute micro headline, and a 3-expert panel photo review extending the physio contract (debate, marked-up images, safe-catalogue-only plan, bounded 28-day focus). Note: v4.10 shipped as PT photos, so the coach release below slides to v4.12.
+Saved Instagram/Facebook exercise posts reviewed into the catalogue (3 modify / 3 avoid / 9 unreviewed, hard-excluded from every builder), a deterministic Most Impactful ranking with a 2-minute micro headline, and a 3-expert panel photo review extending the physio contract (debate, marked-up images, safe-catalogue-only plan, bounded 28-day focus). Note: v4.10 shipped as PT photos, v4.12 as the Saved Moves audit + January micro and v4.13 as the offline shell, so the coach release below slides to v4.14.
 
-## v4.12 — THE COACH SEES AND HEARS *(target: Mar 2027)*
+## v4.12 — SAVED MOVES AUDIT + JANUARY MICRO *(shipped 2026-12-29)*
+
+The 9 unreviewed saved posts classified (2 modify candidates gated, 3 already covered, 4 avoid-until-watched — still never prescribed) and a fixed January 2-minute micro (figure-4, single knee-to-chest, bird-dog) that counts as done; pain 7+ makes it relief only. Details: `CHANGELOG.md`.
+
+## v4.13 — OFFLINE SHELL + HARDENING *(shipped 2026-12-29)*
+
+Precached app shell/data for true offline use, corrupt-state migration repairs, a visible save-failure banner, skip link and keyboard-operable Live timeline. Details: `CHANGELOG.md`.
+
+## v4.14 — THE COACH SEES AND HEARS *(target: Mar 2027)*
 
 *(Was v4.9; moved back one release. Photo landmarks from v4.9 are the base for camera-guided check-ups.)*
 
@@ -109,6 +117,9 @@ Saved Instagram/Facebook exercise posts reviewed into the catalogue (3 modify / 
 | v4.6 | Assess & correct | Band + bodyweight posture check → phased corrective plan → form ratings → Muse photo confirmation |
 | v4.8 | One app, natural voice | Neural coach voice, equipment-aware plans, 124-move syllabus library, Desk, Learn |
 | v4.9 | Whole body | Daily 30, adaptive calorie coach, measured posture photos + physio AI brief, weekly scorecard |
+| v4.10 | PT photos | Pose checklist and notes to share with a physical therapist |
 | v4.11 | Saved Moves, Most Impactful, Expert Panel | Reviewed saved posts, ranked micro-first sessions, 3-expert photo panel |
-| v4.12 | The coach sees and hears | On-device form tracking, hands-free voice, live heart rate |
+| v4.12 | Saved Moves audit + January micro | Audit sub-states for the 9 unreviewed posts; fixed 2-minute micro that counts as done |
+| v4.13 | Offline shell + hardening | Precached shell/data, corrupt-state repair, save banner, accessibility |
+| v4.14 | The coach sees and hears | On-device form tracking, hands-free voice, live heart rate |
 | v5.0 | The platform | Encrypted sync across devices, clinician mode, periodisation, open schema, published outcomes |

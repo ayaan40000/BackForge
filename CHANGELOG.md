@@ -2,6 +2,19 @@
 
 All notable changes to BackForge. Versions follow the roadmap in `docs/ROADMAP.md`.
 
+## v4.13.0 — Offline shell, migration hardening, accessibility (2026-12-29)
+
+- **Works offline from first install.** The service worker now precaches the app shell, code and data (83 files; the 163 MB voice pack stays runtime-cached), never caches an error page or a voice range request, and serves the shell for offline navigation.
+- **Corrupt state can't crash a screen.** Migration drops malformed log/check-in entries, clamps pain to 0–10, and repairs a corrupt profile — unknown fields still survive untouched.
+- **Save failures are visible.** If the device refuses a save (storage full), a banner says so and points at the backup export instead of silently losing the session.
+- **Accessibility.** Skip-to-content link, the mini-player is no longer a link wrapping a button, and the Live timeline slider works from the keyboard (arrows move a segment, Home/End jump) with spoken position text.
+
+## v4.12.0 — Saved Moves audit states, January micro (2026-12-29)
+
+- **Saved posts, classified.** The 9 not-yet-reviewed entries now carry the Dec 29 audit sub-state: 2 modify candidates (gated — thorax de-rotation and deep-squat control, only after the video is watched and the pattern cleared), 3 already covered by a reviewed library substitute, and 4 avoid-until-watched. The verdict stays "not yet reviewed" for all 9, so none of them enters a workout or a panel plan — the sub-state only explains why, grouped in the Unreviewed filter.
+- **January micro.** A fixed 2-minute daily — figure-4, single knee-to-chest, bird-dog — from Moves → Most impactful. It counts as done. Pain 7+ turns it into relief only, as everywhere. Progress one variable only after two weeks with pain average at or below baseline and no spreading leg symptoms.
+- **Small repairs.** Saved-move notes autosave as you type; "tried" is marked when a session finishes, not when you tap Try; entries without a dose no longer show a dash. Catalogue validation now checks substitutes for every verdict and scans modification text for banned movements.
+
 ## v4.11.0 — Saved Moves, Most Impactful, Expert Panel (2026-12-27)
 
 - **Moves → Saved posts.** The exercise posts saved on Instagram and Facebook (13 posts, 15 entries) are now in the app, each reviewed against your safety rules before it can be prescribed: 3 to do with written modifications, 3 to avoid (shown dimmed, with the reason and a substitute — press-ups and loaded spinal work stay out for an extension-intolerant back), and 9 not yet reviewed because the exact drill is inside the video and has not been watched, so they are not prescribed. Creator claims are labelled "not evidence". Avoid/unreviewed/dismissed moves never enter a workout or a panel plan, and there is no override — re-review happens in chat. Each entry links back to the saved post; you can mark tried/dismissed and keep a note.

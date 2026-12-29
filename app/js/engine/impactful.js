@@ -159,3 +159,28 @@ export function buildImpactful(lib, ctx, S, { mins = 2, energy = 'ok', caveats =
   if (energy === 'low') reasons.push('Low energy: sets capped at 2. Finishing small beats skipping.');
   return { title: `Most impactful — ${mins <= 2 ? 'micro · ~2 min' : mins + ' min'}`, kind: 'impactful', mins, reasons, sections: sections.filter(s => s.items.length) };
 }
+
+// January 2-minute micro (Dec 29 audit): the smallest viable daily —
+// figure-4 + single knee-to-chest + bird-dog, counts as done. Flare
+// (pain >= 7) stays relief-only, here as everywhere.
+export const JANUARY_MICRO = [
+  ['figure4', '1 × 30 sec / side'],
+  ['kneechest', '4 reps alternating · 10-sec holds'],
+  ['birddog', '1 × 4 / side · 5-sec holds'],
+];
+export const JANUARY_MICRO_GATE = 'Progress one variable only after two weeks with pain average at or below baseline and no spreading leg symptoms.';
+export function buildJanuaryMicro(lib, ctx) {
+  if (flareActive(ctx)) {
+    return {
+      title: 'January micro — relief only today', kind: 'flare', mins: 2,
+      reasons: ['Pain is at flare level (7+), so today is relief only. It still counts as done.', JANUARY_MICRO_GATE],
+      sections: [{ name: 'Relief', tag: 'cool', items: named(lib, ctx, FLARE_ITEMS.map(([id, dose]) => ({ id, dose }))) }],
+    };
+  }
+  const items = named(lib, ctx, JANUARY_MICRO.map(([id, dose]) => ({ id, dose, capped: true })));
+  return {
+    title: 'January micro · ~2 min', kind: 'janmicro', mins: 2,
+    reasons: ['Figure-4, single knee-to-chest, bird-dog. The 2-minute version counts as done.', JANUARY_MICRO_GATE],
+    sections: [{ name: 'January micro', tag: 'main', items }],
+  };
+}

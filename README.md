@@ -2,7 +2,11 @@
 
 **Live:** https://ayaan40000.github.io/BackForge/ · **Demo with 120 days of data:** https://ayaan40000.github.io/BackForge/?demo=1 · **Classic v4.0 app:** `/classic/`
 
-**Latest (v4.11, 2026-12-27): Saved Moves, Most Impactful, Expert Panel.** Exercise posts saved on Instagram/Facebook are in **Moves → Saved posts**, each reviewed against your safety rules (3 modify, 3 avoid, 9 unreviewed until watched — avoid/unreviewed never enter a workout). **Most Impactful** ranks the few moves that matter most today, micro version first (1 move, ~2 min, counts as done). The **Expert Panel** extends the photo check to three debating experts (physio with safety veto, posture, exercise) who mark up your photos and plan from your safe catalogue only; BackForge is a static page and cannot message Muse directly, so one tap copies the panel prompt and shares/downloads the packet for you to paste/attach in Muse chat. Accepting a panel plan weights Most Impactful for 28 days; your assessed plan never changes from photos.
+**Latest (v4.13, 2026-12-29): offline shell + hardening.** Precached app shell/data for true offline use, corrupt-state migration repairs, visible save-failure banner, skip link and keyboard-operable Live timeline.
+
+**v4.12 (2026-12-29): Saved Moves audit states + January micro.** The 9 unreviewed saved posts are classified (2 modify candidates gated, 3 already covered, 4 avoid-until-watched) — still never prescribed. A fixed January 2-minute micro (figure-4, single knee-to-chest, bird-dog) counts as done; pain 7+ makes it relief only.
+
+**v4.11 (2026-12-27): Saved Moves, Most Impactful, Expert Panel.** Exercise posts saved on Instagram/Facebook are in **Moves → Saved posts**, each reviewed against your safety rules (3 modify, 3 avoid, 9 unreviewed until watched — avoid/unreviewed never enter a workout). **Most Impactful** ranks the few moves that matter most today, micro version first (1 move, ~2 min, counts as done). The **Expert Panel** extends the photo check to three debating experts (physio with safety veto, posture, exercise) who mark up your photos and plan from your safe catalogue only; BackForge is a static page and cannot message Muse directly, so one tap copies the panel prompt and shares/downloads the packet for you to paste/attach in Muse chat. Accepting a panel plan weights Most Impactful for 28 days; your assessed plan never changes from photos.
 
 **v4.10: PT photos** — a pose checklist and notes to share before a physical therapy visit (Check-ups → PT photos).
 
@@ -18,14 +22,14 @@
 
 An assessment-led, resistance-band-first back-strength trainer. No account, no server, no build step: everything lives on your device.
 
-## The app (v4.11)
+## The app (v4.13)
 
 | Place | What you do there |
 |---|---|
 | **Today** | **Daily 30** checklist (check-in, session, posture block, food, weigh-in, wind-down; minutes ring and 30-minute streak) · readiness · today's session with one **Start** · food today · posture cues · health strip · this week's scorecard |
 | **Live** | Three pre-filled choices (length, energy, adjustments) → a preview of the timeline → **Start** → the full-screen player |
 | **Food** | The day's calories and macros, meals (search 221 foods, scan a barcode, quick add, your own foods, copy yesterday), weigh-in, weekly check-in with new targets · `#/food/setup` goal · `#/food/coach` expenditure, trend weight, history |
-| **Moves** (`#/moves`, You → More) | Library: 124 exercises, search and filters, detail sheet with cues, easier/harder, videos · **Saved posts**: 15 reviewed entries from your saved Instagram/Facebook posts (verdict, reason/substitute, link back, tried/dismissed/notes) · **Most impactful**: ranked list with scores and reasons, micro first |
+| **Moves** (`#/moves`, You → More) | Library: 124 exercises, search and filters, detail sheet with cues, easier/harder, videos · **Saved posts**: 15 reviewed entries from your saved Instagram/Facebook posts (verdict + audit sub-state, reason/substitute, link back, tried/dismissed/notes) · **Most impactful**: ranked list with scores and reasons, micro first |
 | **Progress** | **Week** (5-pillar scorecard, this week vs last, photo-angle changes) · Trends (pain, consistency map, sessions, progression gate, insights) · Body (trend weight, eaten vs burned, waist, protein, progress photos) · Posture (angles measured from photos, grades over time, findings) · Health |
 | **Check-ups** (`#/checkup`) | Movement assessment (13 tests) · posture check (8 band + 5 bodyweight tests, graded per area) · your posture plan (phase per weak area, Start posture session) · photo check: measure each photo (`#/checkup/measure/<set>/<view>`), send it for a physio-AI review (`agents/physio/`) or a 3-expert panel review (debate, marked-up images, safe-catalogue plan; packet prepared for Muse chat — no direct connection from a static page), compare then vs now with lines · PT photos (`#/checkup/pt`): a pose checklist and notes to share with a physical therapist |
 | **Desk** (`#/desk`) | Sitting/slouching problems with one-tap fixes, 1–2 min coached breaks, a setup checklist, work-hours reminders and a calendar export |
@@ -58,7 +62,7 @@ Landmarks are stored per photo as fractions of the image (`capture.marks[view] =
 ## Tests
 
 ```bash
-npm test               # 82 tests: nutrition engine, photo landmarks, Daily 30, safety for every Live build, duration fit, coach timing and wording rules, data files, health import (no installs)
+npm test               # 89 tests: nutrition engine, photo landmarks, Daily 30, safety for every Live build, duration fit, coach timing and wording rules, data files, health import (no installs)
 npm run test:browser   # 89 real-browser checks at phone / tablet / desktop (needs Playwright; serve the repo on :8765 first)
 cd backend && python3 -m pytest -q   # 81 backend tests
 ```
@@ -104,4 +108,4 @@ The UI follows the shared **Pocket App System** (`docs/frontend-system/`): app s
 
 ## Roadmap
 
-**[docs/ROADMAP.md](docs/ROADMAP.md)** — v4.5 Live Studio (shipping) → v4.7 The coach sees and hears (on-device form tracking, hands-free voice, live heart rate, classic retired) → v5.0 The platform (encrypted sync across devices, clinician mode, periodisation, open schema, published outcomes).
+**[docs/ROADMAP.md](docs/ROADMAP.md)** — v4.13 offline shell + hardening (shipping) → v4.14 The coach sees and hears (on-device form tracking, hands-free voice, live heart rate) → v5.0 The platform (encrypted sync across devices, clinician mode, periodisation, open schema, published outcomes).

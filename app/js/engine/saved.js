@@ -8,6 +8,15 @@ import { parseDose } from './dose.js';
 
 export const VERDICTS = ['safe', 'modify', 'avoid', 'unreviewed'];
 export const VERDICT_LABEL = { safe: 'Safe for you', modify: 'Modify', avoid: 'Avoid for you', unreviewed: 'Not yet reviewed' };
+// Dec 29 audit sub-states for unreviewed entries. Informational only: the
+// verdict stays 'unreviewed', so hard-exclusion from builders is unchanged.
+export const REVIEW_STATES = ['modify-candidate-gated', 'redundant-substitute', 'avoid-until-watched'];
+export const REVIEW_STATE_LABEL = { 'modify-candidate-gated': 'Modify candidate — gated', 'redundant-substitute': 'Already covered', 'avoid-until-watched': 'Avoid until watched' };
+export const REVIEW_STATE_WHY = {
+  'modify-candidate-gated': 'Could become a modified move, but only after the video is watched and the gated pattern is cleared.',
+  'redundant-substitute': 'Your library already covers this pattern in reviewed form — do the substitute instead.',
+  'avoid-until-watched': 'Treat as avoid until the actual movements are watched and re-reviewed.',
+};
 // Closed target taxonomy shared with the library (join key for ranking).
 export const SAVED_TARGETS = ['apt', 'core-endurance', 'glute-weak', 'hinge', 'hip-flexor', 'hip-ir', 'lateral-gap', 'posture', 'sciatica', 'upper-crossed'];
 const BANNED = /press-up|pressup|sphinx|jefferson|russian twist|both knees|double knees/i;
@@ -64,13 +73,15 @@ export function validateSavedCatalogue(entries, lib) {
     for (const t of e.targets || []) if (!SAVED_TARGETS.includes(t)) problems.push(`${at}: target ${t} outside the closed taxonomy`);
     if (!(e.targets || []).length) problems.push(`${at}: no targets`);
     if (e.verdict === 'avoid' && !(e.verdictWhy?.length > 20)) problems.push(`${at}: avoid without a reason`);
-    if (e.verdict === 'avoid' && e.substituteId && lib && !lib.get(e.substituteId)) problems.push(`${at}: substitute ${e.substituteId} not in library`);
+    if (e.substituteId && lib && !lib.get(e.substituteId)) problems.push(`${at}: substitute ${e.substituteId} not in library`);
+    if (e.verdict === 'unreviewed' && !REVIEW_STATES.includes(e.reviewState)) problems.push(`${at}: unreviewed without a valid reviewState`);
+    if (e.verdict !== 'unreviewed' && e.reviewState) problems.push(`${at}: reviewState on a ${e.verdict} entry`);
     if (e.duplicateOf && lib && !lib.get(e.duplicateOf)) problems.push(`${at}: duplicateOf ${e.duplicateOf} not in library`);
     if (savedEligible(e)) {
       if (!(e.cues || []).length) problems.push(`${at}: prescribable without cues`);
       if (!e.reg) problems.push(`${at}: prescribable without a regression (modify, don't stop)`);
       if (parseDose(e.dose || '').sets < 1 || !/\d/.test(e.dose || '')) problems.push(`${at}: dose does not parse: ${e.dose}`);
-      if (BANNED.test(`${e.n} ${(e.cues || []).join(' ')}`)) problems.push(`${at}: prescribable entry matches a banned movement`);
+      if (BANNED.test(`${e.n} ${(e.cues || []).join(' ')} ${e.modification || ''}`)) problems.push(`${at}: prescribable entry matches a banned movement`);
     }
     if (e.verdict === 'modify' && !(e.modification?.length > 20)) problems.push(`${at}: modify without the modification written out`);
   }

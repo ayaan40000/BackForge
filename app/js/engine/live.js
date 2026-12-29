@@ -7,7 +7,7 @@ import { streak, exerciseResponse } from './progress.js';
 import { daysBetween, weekday } from './dates.js';
 import { buildPostureWorkout } from './corrective.js';
 import { fitToKit, useWhatYouHave, available } from './kit.js';
-import { buildImpactful } from './impactful.js';
+import { buildImpactful, buildJanuaryMicro } from './impactful.js';
 import { buildPanelMicro } from './panel.js';
 import { savedPrescribable, savedItem, savedAsExercise } from './saved.js';
 
@@ -76,6 +76,7 @@ export function buildLive(lib, ctx, { mins, energy = 'ok', caveats = [], variant
     return { title: 'Evening wind-down', kind: 'winddown', mins, reasons: ['Gentle, unloaded moves and slow breathing to unwind the hips, upper back and neck before bed.'], sections: [{ name: 'Wind-down', tag: 'cool', items: named(lib, ctx, items) }] };
   }
   if (variant === 'impactful' && S) return buildImpactful(lib, ctx, S, { mins, energy, caveats, saved });
+  if (variant === 'janmicro') return buildJanuaryMicro(lib, ctx);
   if (variant === 'panel' && S) return buildPanelMicro(lib, ctx, S, saved);
   // a chosen list of moves (desk micro-breaks, tutorial demo, saved-move try):
   // still safety- and kit-filtered; saved moves only when prescribable

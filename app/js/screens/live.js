@@ -80,7 +80,18 @@ export function LiveSetup() {
 export function TimelineBar({ tl, elapsed = null, onSeek }) {
   const ref = useRef();
   const seek = e => { if (!onSeek) return; const b = ref.current.getBoundingClientRect(); const t = ((e.clientX - b.left) / b.width) * tl.totalSec; const seg = [...tl.segments].reverse().find(s => s.start <= t) || tl.segments[0]; onSeek(seg.start + 0.01); };
-  return html`<div class="tlbar" ref=${ref} onClick=${seek} role=${onSeek ? 'slider' : 'img'} aria-label="Session timeline" aria-valuemin="0" aria-valuemax=${Math.round(tl.totalSec)} aria-valuenow=${elapsed != null ? Math.round(elapsed) : undefined}>
+  // Keyboard: arrows move one segment, Home/End jump to the ends (slider pattern).
+  const keys = e => {
+    if (!onSeek) return;
+    const starts = tl.segments.map(s => s.start), cur = elapsed ?? 0;
+    let t = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') t = starts.find(x => x > cur + 0.5) ?? starts.at(-1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') t = [...starts].reverse().find(x => x < cur - 0.5) ?? 0;
+    else if (e.key === 'Home') t = 0;
+    else if (e.key === 'End') t = starts.at(-1);
+    if (t != null) { e.preventDefault(); onSeek(t + 0.01); }
+  };
+  return html`<div class="tlbar" ref=${ref} onClick=${seek} onKeyDown=${keys} tabindex=${onSeek ? 0 : undefined} role=${onSeek ? 'slider' : 'img'} aria-label="Session timeline" aria-valuemin="0" aria-valuemax=${Math.round(tl.totalSec)} aria-valuenow=${elapsed != null ? Math.round(elapsed) : undefined} aria-valuetext=${elapsed != null ? fmtTime(elapsed) + ' of ' + fmtTime(tl.totalSec) : undefined}>
     ${tl.segments.map(s => html`<i style=${`flex:${s.sec};background:${PHASE[phaseOf(s)]};opacity:${s.type === 'work' ? 1 : s.type === 'rest' || s.type === 'switch' ? .45 : .25}`} data-done=${elapsed != null && s.start + s.sec <= elapsed}></i>`)}
     ${elapsed != null && html`<b class="playhead" style=${`left:${(elapsed / tl.totalSec) * 100}%`}></b>`}</div>`;
 }

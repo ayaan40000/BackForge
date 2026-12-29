@@ -11,8 +11,15 @@ const DEFAULTS = () => ({ v: 1, schema: 3, answers: {}, results: null, assessHis
 
 /** Repair types without dropping unknown fields. */
 export function normalise(raw) {
-  const S = { ...DEFAULTS(), ...(raw && typeof raw === 'object' ? raw : {}) };
+  const S = { ...DEFAULTS(), ...(raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}) };
   for (const k of ['log', 'checkins', 'exLog', 'assessHistory', 'waist']) if (!Array.isArray(S[k])) S[k] = [];
+  // Corrupt ENTRIES (nulls, strings, bad dates) crash screens that read .date;
+  // drop them, keep every well-formed record and unknown field untouched.
+  const day = x => x && typeof x === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(x.date || '');
+  S.log = S.log.filter(day); S.exLog = S.exLog.filter(x => day(x) && typeof x.id === 'string');
+  S.assessHistory = S.assessHistory.filter(day); S.waist = S.waist.filter(day);
+  S.checkins = S.checkins.filter(day).map(c => ({ ...c, pain: Math.min(10, Math.max(0, +c.pain || 0)) }));
+  if (!S.profile || typeof S.profile !== 'object' || Array.isArray(S.profile)) S.profile = {};
   for (const k of ['answers', 'bandLevel', 'swaps', 'protein']) if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {};
   if (!S.health || typeof S.health !== 'object') S.health = DEFAULTS().health;
   if (!S.health.days || typeof S.health.days !== 'object') S.health.days = {};
@@ -95,7 +102,15 @@ export function load() {
   return S;
 }
 export const state = () => S || load();
-export function save() { try { ls.setItem(isDemo() ? DEMO_KEY : KEY, JSON.stringify(S)); } catch {} emit(); }
+let saveError = null;
+/** Last persistence failure (e.g. storage quota), or null. Surfaced in the shell
+ *  so a full device never silently eats a logged session. */
+export const lastSaveError = () => saveError;
+export function save() {
+  try { ls.setItem(isDemo() ? DEMO_KEY : KEY, JSON.stringify(S)); saveError = null; }
+  catch (e) { saveError = String(e?.name || e || 'storage error'); }
+  emit();
+}
 export function update(fn) { fn(state()); save(); }
 
 export async function enterDemo(base = '') {
